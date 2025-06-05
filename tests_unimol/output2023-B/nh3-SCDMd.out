@@ -1,0 +1,458 @@
+ **********************************************************************
+ **                               ANT                                **
+ **              Adiabatic and Nonadiabatic Trajectories             **
+ **                                                                  **
+ **                          Version 2023                            **
+ **                          Mar. 6, 2023                            **
+ **                                                                  **
+ **      Y. Shu, L. Zhang, J. Zheng, R. Meana-Paneda, Z. H. Li,      **
+ **            A. W. Jasper, D. A. Bonhommeau, R. Valero,            **
+ **             S. L. Mielke, Z. Varga, and D. G. Truhlar            **
+ **                      University of Minnesota                     **
+ **********************************************************************
+   
+ Calculation run on 10/12/2023 at 14:54:38  
+...entering READIN...
+
+ Your inputfile:
+$control potflag=3 bulstointhack nve temp0=1000.0                                                                                                                                                       
+diabatic ranseed=314159205 hstep0=1.0 eps=1.d-8                                                                                                                                                         
+$end                                                                                                                                                                                                    
+$output outflag=5                                                                                                                                                                                       
+10 11 20 21 29                                                                                                                                                                                          
+maxprint nprint=10                                                                                                                                                                                      
+$end                                                                                                                                                                                                    
+$cell cubic                                                                                                                                                                                             
+200.0                                                                                                                                                                                                   
+$end                                                                                                                                                                                                    
+$surface nsurf0=2 nsurft=2 methflag=3 $end                                                                                                                                                              
+$termcon termflag=0 t_nstep=300                                                                                                                                                                         
+$end                                                                                                                                                                                                    
+$traject ntraj=1 tflag1=0 $end                                                                                                                                                                          
+$data                                                                                                                                                                                                   
+nmol=1                                                                                                                                                                                                  
+natom=4 initx=0 initp=-1 vibselect=2                                                                                                                                                                    
+0 1                                                                                                                                                                                                     
+   n  14.0067400        .00000000      .00000000      .00000000                                                                                                                                         
+   h   1.0079400       1.03922459      .00000000      .00000000                                                                                                                                         
+   h   1.0079400       -.51961230      .89999490      .00000000                                                                                                                                         
+   h   1.0079400       -.51961230     -.89999490      .00000000                                                                                                                                         
+$end                                                                                                                                                                                                    
+ ERROR: Fixed energy for each mode must use 
+ vibsel=4, 5, 6, or 7
+ --------------------------------------------------------------------------
+ Potential information
+ --------------------------------------------------------------------------
+ POTFLAG =            3
+ Using the NH3 interface
+ REPFLAG=            1
+ The diabatic representation will be used.
+ --------------------------------------------------------------------------
+ Integrator information
+ --------------------------------------------------------------------------
+ INTFLAG =            6
+ Using the Bulirsch-Stoer integrator with Hack's method
+ with initial time step    1.00000000000000       fs
+ and with integrator tolerance   1.000000000000000E-008
+ 
+ --------------------------------------------------------------------------
+ Periodic and cell information
+ --------------------------------------------------------------------------
+ Doing a            1  AG calculation
+ The simulation is in a cubic cell with a =   0.20000000E+03 A
+ The initial volume of the cell =   0.80000000E+07 A^3
+ 
+ --------------------------------------------------------------------------
+ Random number generator information
+ --------------------------------------------------------------------------
+ Random number seed is    314159205
+ 
+ --------------------------------------------------------------------------
+ Electronic surfaces
+ --------------------------------------------------------------------------
+ Initial electronic suface =            2
+ Initial condition prepared from electronic  surface          1
+ WARNING: Frank-Condon effect cannot fix the total initial energy exactly
+ Number of electronic surfaces =            2
+ METHFLAG = 3: Electronically nonadiabatic calculation with
+ Self consistent decay of mixing method
+ Using traditional Hessian for initial normal mode analysis
+ TRAPZ is not used for the dynamics
+ 
+ --------------------------------------------------------------------------
+ Atom group (AG) specification
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ AG            1
+ --------------------------------------------------------------------------
+ This AG has          4 atoms (atoms          1 to          4
+ )
+ Initial conditions prepared using INITx =          0 and INITp =         -1
+     # symb  mass (amu)       x (A)       y (A)       z (A)
+     1   n     14.00674     0.00000     0.00000     0.00000
+     2   h      1.00794     0.00000     1.03922     0.00000
+     3   h      1.00794     0.89999    -0.51961     0.00000
+     4   h      1.00794    -0.89999    -0.51961     0.00000
+ INITp =-1:  Initial momenta determined by INITx
+ 
+ Vibrational state randomly selected
+ Using classical HO distribution to prepare initial coordinates and momentum
+ Rotational state (energy) randomly decided
+ --------------------------------------------------------------------------
+ AG initial orientation and translation motion
+ --------------------------------------------------------------------------
+ Single AG simulation. No orientation
+ --------------------------------------------------------------------------
+ Trajectory control flags
+ --------------------------------------------------------------------------
+ Running            1  trajectories
+ No special options for tflag1
+ Remove CoM motion every step
+ Move the CoM back to origin every step
+ Translation momentum will be removed before entering DRIVE.
+ Overall CoM angular momentum will be removed before entering DRIVE.
+ 
+ --------------------------------------------------------------------------
+ Termination condition information
+ --------------------------------------------------------------------------
+ TERMFLAG = 0:  Fixed number of steps per trajectory
+ Maximum number of steps per trajectory is             300
+ Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+ 
+ --------------------------------------------------------------------------
+ Output write to units:
+ --------------------------------------------------------------------------
+ OUTFLAG=          5: Write output to units
+  specified by user:
+          10          11          20          21          29
+ Print out maximum information
+ Print general information every           10  steps
+ NVE ensemble
+ 
+...exiting READIN...
+
+...entering PREMOL...
+
+ Precomputing info for AG            1
+ ------------------------------
+ Normal mode analysis
+  Exact geometry used in the normal mode analysis 
+n        0.000000       0.000000       0.000000
+h        0.000000       1.963850       0.000000
+h        1.700744      -0.981925       0.000000
+h       -1.700744      -0.981925       0.000000
+ Energy at this geometry =    5.92291529946598     
+ 
+       Atom      x,y,z      Gradient (eV/A)
+          1         1       -0.0000000000
+          1         2        0.0000002798
+          1         3        0.0000000000
+          2         1        0.0000000000
+          2         2        1.6430990442
+          2         3        0.0000000000
+          3         1        1.4229657230
+          3         2       -0.8215496620
+          3         3        0.0000000000
+          4         1       -1.4229657230
+          4         2       -0.8215496620
+          4         3        0.0000000000
+ Maximum gradient =    1.64309904415461       eV/A
+ RMS of gradient  =   0.821549605963062       eV/A
+ WARNING: Gradient too large, the structure does not seem to be a minimum
+
+Computing and diagonalizing the Hessian...
+
+    Index   Force Const (mass-scaled Eh/a0^2)
+          1-0.15966E-01
+          2-0.62904E-10
+          3-0.12154E-10
+          4 0.53528E-10
+          5 0.16143E-01
+          6 0.16143E-01
+          7 0.16143E-01
+          8 0.10396E+00
+          9 0.10396E+00
+         10 0.37540E+00
+         11 0.42887E+00
+         12 0.42887E+00
+ 
+ The lowest 5 or 6 frequencies (cm-1) deemed as translation and rotation:
+      0.03761    -0.01792    -0.04077  -649.55081
+ Keeping     8 modes with largest frequencies.
+ 
+ WARNING: The structure seems not a local minimum!
+ A negative frequency lower than 150.0 cm-1 has been found!
+                                   1                    2                    3
+    Freq (cm-1)            3366.4620            3366.4620            3149.5881
+    Freq (1/fs)               0.6341               0.6341               0.5933
+    Freq (ev)                 0.4174               0.4174               0.3905
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     n   -0.00  -0.32   0.00   0.32  -0.00   0.00  -0.00  -0.00  -0.00
+       2     h    0.00   0.77   0.00  -0.01   0.00  -0.00  -0.00  -0.58  -0.00
+       3     h   -0.33   0.20   0.00  -0.58   0.33  -0.00  -0.50   0.29  -0.00
+       4     h    0.33   0.20   0.00  -0.58  -0.33   0.00   0.50   0.29  -0.00
+                                   4                    5                    6
+    Freq (cm-1)            1657.4254            1657.4254             653.1231
+    Freq (1/fs)               0.3122               0.3122               0.1230
+    Freq (ev)                 0.2055               0.2055               0.0810
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     n   -0.00  -0.28  -0.00   0.28  -0.00  -0.00   0.00  -0.00   0.00
+       2     h    0.00  -0.09   0.00  -0.78  -0.00   0.00  -0.00   0.00   0.00
+       3     h    0.38   0.56  -0.00  -0.13  -0.37   0.00   0.00   0.00  -0.71
+       4     h   -0.38   0.56  -0.00  -0.13   0.38  -0.00   0.00  -0.00   0.71
+                                   7                    8
+    Freq (cm-1)             653.1231             653.1231
+    Freq (1/fs)               0.1230               0.1230
+    Freq (ev)                 0.0810               0.0810
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     n    0.00  -0.00   0.00  -0.00   0.00   0.00
+       2     h   -0.58  -0.00   0.00   0.00   0.00   0.82
+       3     h    0.29   0.50  -0.00  -0.00  -0.00  -0.41
+       4     h    0.29  -0.50  -0.00  -0.00   0.00  -0.41
+ 
+ Zero-point vibrational energy for AG          1 is:      0.93960
+...exiting PREMOL...
+
+ CPU time in PREMOL is    0.00926 s
+
+ ***TRAJECTORY            1  OUT OF            1 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000  0.000000000000000E+000  0.000000000000000E+000
+  0.000000000000000E+000  0.000000000000000E+000  0.000000000000000E+000
+  0.000000000000000E+000  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.20869     0.18912
+          7     0.00000     0.04049     0.42936
+          3     0.00000     0.19525     0.19552
+          2     0.00000     0.20869     0.18912
+          8     0.00000     0.04049     0.42936
+          5     0.00000     0.10275     0.26953
+          4     0.00000     0.10275     0.26953
+          6     0.00000     0.03695     0.41015
+         HO approximation to the internal energy =           0.93605588 eV
+         Thermal vibrational energy              =          27.10399439 eV
+         HO approximation to the total energy    =           6.85897118 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =   1954.11086  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove     15.33423  au
+ Overall angular motion removed
+ Calculated temp =   2177.85151  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   n           -0.00113           0.00025           0.00009
+     2   h            0.80077           0.74986          -0.00041
+     3   h            0.36621          -0.96720          -0.00041
+     4   h           -1.15122           0.21392          -0.00042
+ 
+ Vertical Excitation (eV)   5.02518267786231     
+ Info for this AG only
+ Initial kinetic energy  =      0.56302  eV
+ Initial potential energy=      6.10121  eV
+ Initial total energy    =      6.66422  eV
+ Initial temp            =   2177.85151  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   n            7.51606          -4.83790          -1.19971
+     2   h           -3.88637           1.15117           0.39805
+     3   h            1.35636          -1.30084           0.39973
+     4   h           -4.98605           4.98757           0.40193
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ This potential is not added in adtod subroutine
+  so the diabatic representation is still used for initial condition
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.56301881  eV
+ Initial potential energy   =           6.10120490  eV
+ Initial total energy       =           6.66422371  eV
+ Initial temp               =        2177.85151423  K
+ Total angular momentum     =           0.00000000  au
+ 
+ 
+ Total degrees of freedom:            6
+ Vibrational degrees of freedom:            6
+ Initial structure of trajectory:            1
+   n      -0.0011340      0.0002466      0.0000890
+   h       0.8007699      0.7498629     -0.0004101
+   h       0.3662100     -0.9672047     -0.0004098
+   h      -1.1512214      0.2139152     -0.0004169
+ 
+ Initial momenta of trajectory:            1
+   n      14.0067400      7.5160620     -4.8378983     -1.1997108
+   h       1.0079400     -3.8863742      1.1511727      0.3980546
+   h       1.0079400      1.3563607     -1.3008415      0.3997271
+   h       1.0079400     -4.9860486      4.9875671      0.4019291
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00     2020.62  0.52237238       6.1418513       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.72577448E-05  0.99999274       2.0000000    
+         6.28     3764.69  0.97324754       5.6909762       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.17492173E-02  0.99825078       2.0000000    
+        10.41     6109.33   1.5793859       5.0848378       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.30154600E-01  0.96984540       2.0000000    
+        12.33     5840.57   1.5099068       5.1543169       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.38227002E-02  0.99617730       2.0000000    
+        15.10     5442.02   1.4068728       5.2573509       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.24715248E-03  0.99975285       2.0000000    
+        21.40     6295.65   1.6275532       5.0366705       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.32749589E-04  0.99996725       2.0000000    
+        31.80     6080.16   1.5718438       5.0923800       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.98152641E-06  0.99999902       2.0000000    
+        53.94     6366.62   1.6459009       5.0183228       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.10976982E-11   1.0000000       2.0000000    
+        79.48     5522.06   1.4275645       5.2366592       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.53551024E-17   1.0000000       2.0000000    
+       106.16     6242.35   1.6137749       5.0504488       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.21255397E-24   1.0000000       2.0000000    
+       131.79     5629.60   1.4553661       5.2088576       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.97238698E-34   1.0000000       2.0000000    
+       156.49     5564.06   1.4384221       5.2258016       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.98199102E-46   1.0000000       2.0000000    
+       181.87     6060.52   1.5667672       5.0974565       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.41617954E-58   1.0000000       2.0000000    
+       205.04     5386.28   1.3924635       5.2717602       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.11915274E-69   1.0000000       2.0000000    
+       229.49     6083.00   1.5725783       5.0916454       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.61205615E-82   1.0000000       2.0000000    
+       254.60     6156.44   1.5915641       5.0726596       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.11410959E-94   1.0000000       2.0000000    
+       280.19     5846.49   1.5114369       5.1527868       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.11730660-107   1.0000000       2.0000000    
+       305.32     5529.56   1.4295035       5.2347202       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.43466900-120   1.0000000       2.0000000    
+       330.80     5606.63   1.4494264       5.2147973       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.33846497-132   1.0000000       2.0000000    
+       354.52     6005.50   1.5525429       5.1116809       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.11422946-143   1.0000000       2.0000000    
+       381.57     5557.80   1.4368048       5.2274189       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.29166990-157   1.0000000       2.0000000    
+       404.64     5378.04   1.3903315       5.2738923       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.82362152-169   1.0000000       2.0000000    
+       431.65     6319.65   1.6337571       5.0304666       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.14415772-182   1.0000000       2.0000000    
+       458.67     5585.28   1.4439073       5.2203164       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.25601353-195   1.0000000       2.0000000    
+       485.03     6288.79   1.6257804       5.0384434       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.57959722-208   1.0000000       2.0000000    
+       509.21     5601.41   1.4480770       5.2161467       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.39068831-220   1.0000000       2.0000000    
+       532.71     6137.57   1.5866858       5.0775379       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.58024102-232   1.0000000       2.0000000    
+       555.65     5599.31   1.4475353       5.2166884       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.16869309-243   1.0000000       2.0000000    
+       579.10     6097.92   1.5764373       5.0877864       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.27990289-255   1.0000000       2.0000000    
+       605.61     5951.83   1.5386679       5.1255559       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.12920335-268   1.0000000       2.0000000    
+       630.43     5383.09   1.3916376       5.2725862       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.83843542-281   1.0000000       2.0000000    
+ 
+ Final information for trajectory           1
+       630.43     5383.09   1.3916376       5.2725862       6.6642237       0.0000000       0.0000000       0.0000000       0.0000000      0.83843542-281   1.0000000       2.0000000    
+ 
+       Lowest potential energy (eV):          5.01832283
+ Lowest energy structure (A):
+   n       0.4493455     -0.3620241      0.0214066
+   h      -0.1097615      0.5033169     -0.0727105
+   h       1.4113023     -0.0235613     -0.2017453
+   h      -7.5458267      4.5510766     -0.0230192
+
+      Highest potential energy (eV):      6.18250505E+00
+Highest energy structure (A):
+   n       0.0196170     -0.0121711     -0.0030861
+   h       0.6307057      0.7709064      0.0142639
+   h       0.4183585     -1.0053620      0.0141904
+   h      -1.3216697      0.4035902      0.0144318
+ 
+ Final structure (A):
+   n       5.0886461     -3.2586172      0.0172972
+   h       5.8815179     -3.8543944      0.1512697
+   h       4.2927872     -3.7217679      0.1733361
+   h     -80.8881793     52.8592184     -0.5649751
+ Final momenta (au):
+   n      14.0067400      5.9685386     -6.8633241      0.6001854
+   h       1.0079400      2.5355593      1.7708915     -0.1898614
+   h       1.0079400      2.1806199     -1.9452318     -0.3313703
+   h       1.0079400    -10.6847179      7.0376644     -0.0789537
+ Total angular momentum   =           0.00000000  au
+  Thermal properties at temperature        5810.77463119 statistic on        299 steps
+      Potential energy minimum (eV):          5.01832283
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       6.66422372       0.00000000       0.00000000
+Averaged decoherence time to target state  9.93682E+03 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  4.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         6.66422371 eV
+                  Final total energy   =         6.66422373 eV
+                    Converged to       =     2.24707530E-08 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     1.19494263E-09 au
+ 
+ Electronic state population conservation
+                                  total              1              2
+ Initial populations  =         1.00000        0.00000        1.00000
+ Final populations    =         1.00000        0.00000        1.00000
+ Converged to         =    -0.56270855E-09
+ 
+ Initial electronic state  =           2
+ Final electronic state    =           2
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        n     5.08864606   -3.25861718    0.01729723
+          2         2        h     5.88151795   -3.85439443    0.15126970
+          3         3        h     4.29278716   -3.72176788    0.17333612
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         4        h   -80.88817926   52.85921842   -0.56497513
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     16.022620    5.08845815   -3.32523149    0.03554107
+        2      1.007940  -80.88817926   52.85921842   -0.56497513
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.076257    0.00036583   -0.00024096    0.00000270
+        2      1.212216   -0.00581539    0.00383040   -0.00004297
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1      9.030687    0.39634376    0.70264452    8.99458191
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2  102.70849630    0.16192683   -0.13522593    0.08906877   -0.00099924
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ CPU time for all trajectories is                  4.2 s or                  4.2 s per trajectory.
+
+ Calculation ended on 10/12/2023 at 14:54:42  
+Well done!

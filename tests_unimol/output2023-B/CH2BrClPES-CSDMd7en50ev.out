@@ -1,0 +1,510 @@
+ **********************************************************************
+ **                               ANT                                **
+ **              Adiabatic and Nonadiabatic Trajectories             **
+ **                                                                  **
+ **                          Version 2023                            **
+ **                          Mar. 6, 2023                            **
+ **                                                                  **
+ **      Y. Shu, L. Zhang, J. Zheng, R. Meana-Paneda, Z. H. Li,      **
+ **            A. W. Jasper, D. A. Bonhommeau, R. Valero,            **
+ **             S. L. Mielke, Z. Varga, and D. G. Truhlar            **
+ **                      University of Minnesota                     **
+ **********************************************************************
+   
+ Calculation run on 10/12/2023 at 14:54:42  
+...entering READIN...
+
+ Your inputfile:
+$control potflag=7 nve                                                                                                                                                                                  
+diabatic                                                                                                                                                                                                
+hstep0=1.0d0  eps=1.d-6                                                                                                                                                                                 
+te0fixed=2.7d0                                                                                                                                                                                          
+deltate=0.01                                                                                                                                                                                            
+bulstointhack                                                                                                                                                                                           
+ranseed=183452789                                                                                                                                                                                       
+$end                                                                                                                                                                                                    
+$output outflag=0                                                                                                                                                                                       
+nprint=50 minprinticon                                                                                                                                                                                  
+$end                                                                                                                                                                                                    
+$cell isolate                                                                                                                                                                                           
+$end                                                                                                                                                                                                    
+$surface repflgi=0 nsurf0=7 nsurfi=1 nsurft=24 methflag=4 $end                                                                                                                                          
+$termcon termflag=3 t_stime=20000.d0                                                                                                                                                                    
+nbondbreak=2                                                                                                                                                                                            
+1 2  10.d0                                                                                                                                                                                              
+2 3  10.d0                                                                                                                                                                                              
+$end                                                                                                                                                                                                    
+$analysis nstat=1 rbin=100.d0 $end                                                                                                                                                                      
+$traject ntraj=1 tflag1=0                                                                                                                                                                               
+keepangmom                                                                                                                                                                                              
+$end                                                                                                                                                                                                    
+$data                                                                                                                                                                                                   
+nmol=1                                                                                                                                                                                                  
+natom=5 initx=0 initp=-1 vibselect=1 vibdist=2                                                                                                                                                          
+0 1                                                                                                                                                                                                     
+   br     79.9040000      1.0322188     -0.0675340      0.0000000                                                                                                                                       
+   c      12.0000000     -0.6911443      0.8542751      0.0000004                                                                                                                                       
+   cl     35.4527000     -2.0512890     -0.2204329      0.0000000                                                                                                                                       
+   h       1.0079400     -0.7247190      1.4682845     -0.8956431                                                                                                                                       
+   h       1.0079400     -0.7247188      1.4682811      0.8956381                                                                                                                                       
+vibstates                                                                                                                                                                                               
+0 0 0 0 0 0 0 0 0                                                                                                                                                                                       
+$end                                                                                                                                                                                                    
+ Initial geometry is a local minimum
+ Choosing fixed initial total energy
+ Warning: currently only works for initial conditions prepared with normod analysis without other motions (trans. & rot.)
+ TE0 fixed to between   0.26900000E+01 eV and   0.99590669E-01 eV
+ --------------------------------------------------------------------------
+ Potential information
+ --------------------------------------------------------------------------
+ POTFLAG =            7
+ Using the CH2BrCl interface
+ REPFLAG=            1
+ The diabatic representation will be used.
+ --------------------------------------------------------------------------
+ Integrator information
+ --------------------------------------------------------------------------
+ INTFLAG =            6
+ Using the Bulirsch-Stoer integrator with Hack's method
+ with initial time step    1.00000000000000       fs
+ and with integrator tolerance   1.000000000000000E-006
+ 
+ --------------------------------------------------------------------------
+ Periodic and cell information
+ --------------------------------------------------------------------------
+ Doing a            1  AG calculation
+ Simulation for an isolated AG in vacuum
+ 
+ --------------------------------------------------------------------------
+ Random number generator information
+ --------------------------------------------------------------------------
+ Random number seed is    183452789
+ 
+ --------------------------------------------------------------------------
+ Electronic surfaces
+ --------------------------------------------------------------------------
+ Initial electronic suface =            7
+ Initial condition prepared from electronic  surface          1
+ Number of electronic surfaces =           24
+ METHFLAG = 4: Electronically nonadiabatic calculation with
+ Coherent switching with decay of mixing method
+ Using traditional Hessian for initial normal mode analysis
+ TRAPZ is not used for the dynamics
+ 
+ --------------------------------------------------------------------------
+ Atom group (AG) specification
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ AG            1
+ --------------------------------------------------------------------------
+ This AG has          5 atoms (atoms          1 to          5
+ )
+ Initial conditions prepared using INITx =          0 and INITp =         -1
+     # symb  mass (amu)       x (A)       y (A)       z (A)
+     1   br    79.90400     1.03184    -0.07315    -0.00000
+     2   c     12.00000    -0.68648     0.85803     0.00000
+     3   cl    35.45270    -2.05246    -0.20926    -0.00000
+     4   h      1.00794    -0.71671     1.47221    -0.89564
+     5   h      1.00794    -0.71671     1.47221     0.89564
+ INITp =-1:  Initial momenta determined by INITx
+ 
+ User provide vibrational states for each AG
+ Initial vibrational quantum numbers:
+  0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+ Using Wigner distribution to prepare initial coordinates and momentum
+ Rotational state (energy) randomly decided
+ --------------------------------------------------------------------------
+ AG initial orientation and translation motion
+ --------------------------------------------------------------------------
+ Single AG simulation. No orientation
+ --------------------------------------------------------------------------
+ Trajectory control flags
+ --------------------------------------------------------------------------
+ Running            1  trajectories
+ No special options for tflag1
+ Remove CoM motion every step
+ Move the CoM back to origin every step
+ Translation momentum will be removed before entering DRIVE.
+ Overall CoM angular momentum will be removed before entering DRIVE.
+ 
+ --------------------------------------------------------------------------
+ Termination condition information
+ --------------------------------------------------------------------------
+ Outcome label      Bond        Distance (A)
+ TERMFLAG = 3: Bond breaking termination conditions
+     1                1- 2       10.00000
+     2                2- 3       10.00000
+ Maximum number of steps per trajectory is            5000
+ Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+ 
+ --------------------------------------------------------------------------
+ Output write to units:
+ --------------------------------------------------------------------------
+ OUTFLAG=          0  : Write output to all units
+ Minimum printout of initial conditions
+ Print general information every           50  steps
+ NVE ensemble
+ 
+...exiting READIN...
+
+...entering PREMOL...
+
+ Precomputing info for AG            1
+ ------------------------------
+ Normal mode analysis
+  Exact geometry used in the normal mode analysis 
+br       1.949887      -0.138242      -0.000000
+c       -1.297262       1.621435       0.000002
+cl      -3.878586      -0.395441      -0.000000
+h       -1.354389       2.782074      -1.692519
+h       -1.354389       2.782066       1.692512
+ Energy at this geometry =    3.17968736374571     
+ 
+       Atom      x,y,z      Gradient (eV/A)
+          1         1        0.0000383364
+          1         2        0.0000010381
+          1         3        0.0000005796
+          2         1       -0.0000053111
+          2         2       -0.0000207495
+          2         3        0.0001619023
+          3         1       -0.0000260332
+          3         2        0.0000059086
+          3         3        0.0000001822
+          4         1       -0.0000037472
+          4         2        0.0000553493
+          4         3       -0.0000658785
+          5         1        0.0000025773
+          5         2       -0.0000570161
+          5         3       -0.0000967855
+ Maximum gradient =   1.619022799535359E-004  eV/A
+ RMS of gradient  =   5.709486292160330E-005  eV/A
+
+Computing and diagonalizing the Hessian...
+
+    Index   Force Const (mass-scaled Eh/a0^2)
+          1-0.73666E-08
+          2-0.40338E-08
+          3-0.31139E-09
+          4 0.92957E-09
+          5 0.84859E-08
+          6 0.15966E-06
+          7 0.16525E-02
+          8 0.16904E-01
+          9 0.22650E-01
+         10 0.32366E-01
+         11 0.59376E-01
+         12 0.69751E-01
+         13 0.86343E-01
+         14 0.32012E+00
+         15 0.33513E+00
+ 
+ The lowest 5 or 6 frequencies (cm-1) deemed as translation and rotation:
+      0.47354     0.15673    -0.09071    -0.32649    -0.44121
+ Keeping    10 modes with largest frequencies.
+ 
+                                   1                    2                    3
+    Freq (cm-1)            2975.8641            2908.4728            1510.5105
+    Freq (1/fs)               0.5605               0.5479               0.2845
+    Freq (ev)                 0.3690               0.3606               0.1873
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     br  -0.00   0.00  -0.00  -0.00   0.00   0.00  -0.01   0.00   0.00
+       2     c    0.00  -0.00  -0.32   0.01  -0.25   0.00   0.38   0.27   0.00
+       3     cl   0.00   0.00  -0.00   0.01   0.00   0.00  -0.08  -0.02  -0.00
+       4     h    0.02  -0.38   0.55  -0.02   0.41  -0.55  -0.34  -0.40  -0.35
+       5     h   -0.02   0.38   0.55  -0.02   0.41   0.55  -0.34  -0.40   0.35
+                                   4                    5                    6
+    Freq (cm-1)            1357.6379            1252.6069             924.8072
+    Freq (1/fs)               0.2557               0.2359               0.1742
+    Freq (ev)                 0.1683               0.1553               0.1147
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     br  -0.04   0.00   0.00  -0.00   0.00  -0.03   0.06  -0.04  -0.00
+       2     c    0.48  -0.15   0.00   0.00   0.00  -0.12  -0.56  -0.38  -0.00
+       3     cl  -0.07  -0.03  -0.00  -0.00  -0.00   0.09   0.35   0.32   0.00
+       4     h   -0.44   0.31   0.28   0.68   0.16   0.05  -0.37  -0.13   0.00
+       5     h   -0.44   0.31  -0.28  -0.68  -0.16   0.05  -0.37  -0.13  -0.00
+                                   7                    8                    9
+    Freq (cm-1)             773.6493             668.3431             208.9658
+    Freq (1/fs)               0.1457               0.1259               0.0394
+    Freq (ev)                 0.0959               0.0829               0.0259
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     br  -0.00   0.00  -0.07   0.30  -0.21  -0.00  -0.54  -0.08   0.00
+       2     c    0.00  -0.00   0.49  -0.43   0.69   0.00   0.08   0.33  -0.00
+       3     cl   0.00   0.00  -0.10  -0.13  -0.16  -0.00   0.75  -0.11   0.00
+       4     h    0.19  -0.53  -0.23  -0.20   0.21   0.00   0.01   0.08  -0.01
+       5     h   -0.19   0.53  -0.23  -0.20   0.21  -0.00   0.01   0.08   0.01
+                                  10
+    Freq (cm-1)               2.0540
+    Freq (1/fs)               0.0004
+    Freq (ev)                 0.0003
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     br  -0.00   0.00  -0.07
+       2     c    0.00   0.00   0.79
+       3     cl  -0.00   0.01  -0.09
+       4     h   -0.01   0.21   0.37
+       5     h    0.01  -0.21   0.37
+ 
+ Zero-point vibrational energy for AG          1 is:      0.78004
+...exiting PREMOL...
+
+ CPU time in PREMOL is    0.07014 s
+
+ ***TRAJECTORY            1  OUT OF            1 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   5.31522479648487     
+ Info for this AG only
+ Initial kinetic energy  =      0.34936  eV
+ Initial potential energy=      2.35988  eV
+ Initial total energy    =      2.70924  eV
+ Initial temp            =    900.91010  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ This potential is not added in adtod subroutine
+  so the diabatic representation is still used for initial condition
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.34935532  eV
+ Initial potential energy   =           2.94732811  eV
+ Initial total energy       =           3.29668342  eV
+ Initial temp               =         900.91009638  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         0.54      862.33  0.33439575       2.9622884       3.2966842       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.97951274      0.15476153E-02  0.89447161E-05   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.14111554E-01  0.46978233E-02  0.12132149E-03   0.0000000       0.0000000    
+         0.00        7.00
+ in setup
+ Electronic reinitialization!
+ DECO SWITCH from            7 -->          20
+        11.61     2297.14  0.89078693       2.4058943       3.2966812       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.67112979      0.10574341E-01  0.38283616E-02   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.44410762E-02  0.30990105      0.12519240E-03   0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->           7
+ Electronic reinitialization!
+ DECO SWITCH from            7 -->          19
+ DECO SWITCH from           19 -->          20
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+        18.81       40.02  0.15518311E-01   3.2811640       3.2966824       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.31884868      0.28790378E-01  0.92838880E-02   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.97941686E-01  0.22845597      0.31667846       0.0000000       0.0000000    
+         0.00       19.00
+ DECO SWITCH from           19 -->          21
+        25.21       35.50  0.13766124E-01   3.2829153       3.2966814       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.31251837      0.87422901E-02  0.24321112E-02   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.76300453E-01  0.29004496      0.30996087       0.0000000       0.0000000    
+         0.00       21.00
+ DECO SWITCH from           21 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          21
+ DECO SWITCH from           21 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+        31.79       20.01  0.77591978E-02   3.2889230       3.2966822       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.24019212      0.40371317E-01  0.19821377E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.66143232E-01  0.56974760      0.63723415E-01   0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+        38.99       11.33  0.43923339E-02   3.2922902       3.2966825       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.25001993      0.30183003E-01  0.20244887E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.35596669      0.21012933      0.13345523       0.0000000       0.0000000    
+         0.00       19.00
+ DECO SWITCH from           19 -->          21
+ DECO SWITCH from           21 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+        46.23       24.63  0.95497133E-02   3.2871332       3.2966829       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.21071001      0.27936796E-01  0.16677689E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.32391268      0.33879267      0.81969206E-01   0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          21
+        53.56       82.10  0.31835050E-01   3.2648480       3.2966831       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.16377899      0.62974960E-01  0.34498578E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.95259867E-01  0.24074367      0.40274297       0.0000000       0.0000000    
+         0.00       21.00
+ DECO SWITCH from           21 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          21
+ Electronic reinitialization!
+ DECO SWITCH from           21 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+        59.66      130.78  0.50714066E-01   3.2459692       3.2966832       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.13724906      0.36732634E-01  0.40616365E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.35596446      0.36966939      0.59767105E-01   0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+        66.55       33.14  0.12850521E-01   3.2838325       3.2966830       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.10026144      0.27540605E-01  0.33791873E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.62964392E-01  0.35328096      0.42215975       0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          21
+ Electronic reinitialization!
+ DECO SWITCH from           21 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          21
+        73.86      192.96  0.74824272E-01   3.2218579       3.2966822       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.31039510E-01  0.21766028E-01  0.57914674E-02   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.32918020E-01  0.36628447      0.54219950       0.0000000       0.0000000    
+         0.00       21.00
+ Electronic reinitialization!
+ DECO SWITCH from           21 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+        80.36      225.91  0.87604961E-01   3.2090756       3.2966805       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.79905336E-02  0.19667135E-01  0.97113675E-02   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.78848050      0.47914168E-01  0.12623528       0.0000000       0.0000000    
+         0.00       19.00
+ DECO SWITCH from           19 -->          21
+ DECO SWITCH from           21 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+        88.00      459.69  0.17825815       3.1184196       3.2966778       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.27975640E-02  0.93533578E-02  0.43587221E-02   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.80184669      0.65323718E-01  0.11631891       0.0000000       0.0000000    
+         0.00       19.00
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+        95.95      157.49  0.61070075E-01   3.2356062       3.2966763       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.23906321E-01  0.18600861E-01  0.10851724E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.35255249      0.59205539      0.20321735E-02   0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->           7
+ DECO SWITCH from            7 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+       106.13       85.14  0.33013804E-01   3.2636630       3.2966768       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.13829920      0.48338870E-01  0.17842679E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.34597970      0.43362583      0.15912665E-01   0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          21
+ DECO SWITCH from           21 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+       115.23      109.08  0.42300264E-01   3.2543777       3.2966780       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.86335750E-01  0.46965197E-01  0.10804844E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.21762578E-01  0.81174497      0.22385599E-01   0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+       127.31       32.22  0.12494992E-01   3.2841835       3.2966785       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.14360468      0.24024497E-01  0.44449441E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.29282885      0.35307102      0.14202040       0.0000000       0.0000000    
+         0.00       20.00
+ DECO SWITCH from           20 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          21
+ DECO SWITCH from           21 -->          19
+ Electronic reinitialization!
+ DECO SWITCH from           19 -->          20
+       136.26       15.48  0.60027696E-02   3.2906747       3.2966775       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.74161419E-01  0.18825274E-01  0.34000053E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.22410930      0.49912843      0.14977440       0.0000000       0.0000000    
+         0.00       20.00
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+ DECO SWITCH from           19 -->          20
+ Electronic reinitialization!
+ DECO SWITCH from           20 -->          19
+       144.20        8.84  0.34273667E-02   3.2932493       3.2966767       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.14512125E-02  0.16785416E-01  0.21130175E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.47137157      0.43622675      0.53033710E-01   0.0000000       0.0000000    
+         0.00       19.00
+ DECO SWITCH from           19 -->          21
+ Electronic reinitialization!
+ DECO SWITCH from           21 -->           9
+ DECO SWITCH from            9 -->           8
+ DECO SWITCH from            8 -->           7
+       151.68      277.01  0.10741791       3.1892588       3.2966767       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.11581634      0.47249248E-02  0.96323292E-02   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.30399303      0.36595038      0.19988181       0.0000000       0.0000000    
+         0.00        7.00
+ Electronic reinitialization!
+ DECO SWITCH from            7 -->           8
+ Electronic reinitialization!
+ DECO SWITCH from            8 -->           7
+ Electronic reinitialization!
+       160.77     3465.07   1.3436848       1.9529938       3.2966786       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.62506694      0.26028099      0.69549525E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.31525346E-01  0.66799297E-02  0.68960778E-02   0.0000000       0.0000000    
+         0.00        7.00
+       170.28     7393.71   2.8671376      0.42953267       3.2966702       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.80995860      0.17117105      0.18622056E-01   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.90748356E-04  0.14337859E-03  0.12984292E-04   0.0000000       0.0000000    
+         0.00        7.00
+ Electronic reinitialization!
+ Electronic reinitialization!
+ Electronic reinitialization!
+       198.47     7580.77   2.9396757      0.35697587       3.2966516       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.99919440      0.18238207E-03  0.62183096E-03   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.89905910E-07  0.72098841E-10  0.20037616E-08   0.0000000       0.0000000    
+         0.00        7.00
+ Electronic reinitialization!
+       295.78     7611.29   2.9515089      0.34520117       3.2967101       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.99981705      0.39519992E-19  0.18151157E-03   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.19337775E-25  0.28522004E-42  0.58323887E-13   0.0000000       0.0000000    
+         0.00        7.00
+       453.88     7808.11   3.0278315      0.26884904       3.2966805       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.99982731      0.92124190E-43  0.17125893E-03   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.17103861E-92  0.12181574E-81  0.39544517E-40   0.0000000       0.0000000    
+         0.00        7.00
+ 
+ Final information for trajectory           1
+       503.01     7962.43   3.0876759      0.20903066       3.2967065       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.99983078      0.41548252E-50  0.16778378E-03   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.24657771-122  0.60779291E-96  0.69995231E-52   0.0000000       0.0000000    
+         0.00        7.00
+  Thermal properties at temperature        4918.53808821 statistic on       1214 steps
+      Potential energy minimum (eV):         -0.37899258
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       3.29669197       0.00001472       0.00000447
+Averaged decoherence time to target state  9.18251E+01 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                 28.3 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         3.29668342 eV
+                  Final total energy   =         3.29670653 eV
+                    Converged to       =     2.31012029E-05 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00101795 au
+                     Converged to      =     1.01794525E-03 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12             13             14             15             16             17             18             19             20             21             22             23             24
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.99983        0.00000        0.00017        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.14358641E-05
+ 
+ Initial electronic state  =           7
+ Final electronic state    =           7
+ 
+ Final state analysis for TERMFLAG =            3
+ Broke a br-c  bond with atoms indices           1  and            2
+ No bond formation for this trajectory
+ Assigning fragment # based on bonding formation
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ CPU time for all trajectories is                 28.3 s or                 28.3 s per trajectory.
+
+ Calculation ended on 10/12/2023 at 14:55:10  
+Well done!

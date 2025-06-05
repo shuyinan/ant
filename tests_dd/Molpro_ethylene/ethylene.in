@@ -1,0 +1,25 @@
+$control 
+potflag=-1 qcpack=2
+ranseed=30255 hstep0=0.5 eps=1.d-7
+runkut4
+$end
+$output outflag=10
+23 22 10 11 20 21 27 221 222 223
+maxprint nprint=1
+$end
+$termcon termflag=1 t_stime=200 $end 
+$surface nsurfi=2 nsurf0=2 nsurft=3 methflag=4 tinyrho=1e-3 $end
+$traject ntraj=1 tflag1=0 $end
+$data
+nmol=1
+natom=6 initx=0 initp=-1 vibselect=6 vibdist=1
+0 1 
+ C  12.011        0.1253759125       -0.2973946268        0.0548520616
+ C  12.011        0.0457468876        0.0009727000        1.3551368234
+ H  1.008         1.0405529177       -0.6681691515       -0.3858045654
+ H  1.008        -0.7223227760       -0.1792792761       -0.6059533265
+ H  1.008        -0.8694303378        0.3717448374        1.7958029647
+ H  1.008        0.8934373960       -0.1170394830        2.0159700422
+vibene
+ 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1
+$end

@@ -1,0 +1,834 @@
+ **********************************************************************
+ **                               ANT                                **
+ **              Adiabatic and Nonadiabatic Trajectories             **
+ **                                                                  **
+ **                          Version 2025                            **
+ **                          Jan. 17, 2025                            **
+ **                                                                  **
+ **      Y. Shu, L. Zhang, J. Zheng, R. Meana-Paneda, Z. H. Li,      **
+ **            A. W. Jasper, D. A. Bonhommeau, R. Valero,            **
+ **             S. L. Mielke, Z. Varga, and D. G. Truhlar            **
+ **                      University of Minnesota                     **
+ **********************************************************************
+   
+ Calculation run on 01/17/2025 at 19:30:45  
+...entering READIN...
+
+ Your inputfile:
+$control potflag=3 nve temp0=2000.0d0                                                                                                                                                                   
+deltate=0.1d0                                                                                                                                                                                           
+hstep0=1.0d0  eps=1.d-8                                                                                                                                                                                 
+te0fixed=6.6924d0                                                                                                                                                                                       
+bulstointhack                                                                                                                                                                                           
+ranseed=123456789                                                                                                                                                                                       
+$end                                                                                                                                                                                                    
+$output outflag=5                                                                                                                                                                                       
+10 11 20 21 29                                                                                                                                                                                          
+nprint=1 minprinttrapz                                                                                                                                                                                  
+$end                                                                                                                                                                                                    
+$cell cubic                                                                                                                                                                                             
+1000.0d0                                                                                                                                                                                                
+$end                                                                                                                                                                                                    
+$surface                                                                                                                                                                                                
+nsurf0=2 nsurfi=2 nsurft=2 methflag=5 repflgi=0 ntrapz=3 nvers=1 stodecoflag=1                                                                                                                          
+$end                                                                                                                                                                                                    
+$termcon termflag=3 t_stime=100000.0d0                                                                                                                                                                  
+nbondbreak=3                                                                                                                                                                                            
+1 2  10.0d0                                                                                                                                                                                             
+1 3  10.0d0                                                                                                                                                                                             
+1 4  10.0d0                                                                                                                                                                                             
+$end                                                                                                                                                                                                    
+$analysis nstat=1 $end                                                                                                                                                                                  
+$traject ntraj=1 tflag1=0                                                                                                                                                                               
+$end                                                                                                                                                                                                    
+$data                                                                                                                                                                                                   
+nmol=1                                                                                                                                                                                                  
+natom=4 initx=0 initp=-1 vibselect=1 vibdist=2                                                                                                                                                          
+0 1                                                                                                                                                                                                     
+  n  14.0067400        .00000000      .00000000      .00000000                                                                                                                                          
+  h   1.0079400       1.03922459      .00000000      .00000000                                                                                                                                          
+  h   1.0079400       -.51961230      .89999490      .00000000                                                                                                                                          
+  h   1.0079400       -.51961230     -.89999490      .00000000                                                                                                                                          
+vibstates                                                                                                                                                                                               
+0 0 0 0 0 0                                                                                                                                                                                             
+$end                                                                                                                                                                                                    
+ Initial geometry is a local minimum
+ Choosing fixed initial total energy
+ Warning: currently only works for initial conditions prepared with normod analysis without other motions (trans. & rot.)
+ TE0 fixed to between   0.65924000E+01 eV and   0.24961611E+00 eV
+ --------------------------------------------------------------------------
+ Potential information
+ --------------------------------------------------------------------------
+ POTFLAG =            3
+ Using the NH3 interface
+ REPFLAG=            0
+ The adiabatic representation will be used.
+ --------------------------------------------------------------------------
+ Integrator information
+ --------------------------------------------------------------------------
+ INTFLAG =            6
+ Using the Bulirsch-Stoer integrator with Hack's method
+ with initial time step    1.00000000000000       fs
+ and with integrator tolerance   1.000000000000000E-008
+ 
+ --------------------------------------------------------------------------
+ Periodic and cell information
+ --------------------------------------------------------------------------
+ Doing a            1  AG calculation
+ The simulation is in a cubic cell with a =   0.10000000E+04 A
+ The initial volume of the cell =   0.10000000E+10 A^3
+ 
+ --------------------------------------------------------------------------
+ Random number generator information
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ Electronic surfaces
+ --------------------------------------------------------------------------
+ Initial electronic suface =            2
+ Initial condition prepared from electronic  surface          2
+ Number of electronic surfaces =            2
+ METHFLAG = 5: Electronically nonadiabatic calculation with
+ Fewest switches with time uncertainty method
+ STODECOFLAG = 1: Using Stochastic Decoherence
+ Using Projected Hessian for initial normal mode analysis
+ Using TRAPZ for the dynamics
+ Using the mTRAPZ method
+ 
+ --------------------------------------------------------------------------
+ Atom group (AG) specification
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ AG            1
+ --------------------------------------------------------------------------
+ This AG has          4 atoms (atoms          1 to          4
+ )
+ Initial conditions prepared using INITx =          0 and INITp =         -1
+     # symb  mass (amu)       x (A)       y (A)       z (A)
+     1   n     14.00674     0.00000     0.00000     0.00000
+     2   h      1.00794     0.00000     1.03922     0.00000
+     3   h      1.00794     0.89999    -0.51961     0.00000
+     4   h      1.00794    -0.89999    -0.51961     0.00000
+ INITp =-1:  Initial momenta determined by INITx
+ 
+ User provide vibrational states for each AG
+ Initial vibrational quantum numbers:
+  0.0 0.0 0.0 0.0 0.0 0.0
+ Using Wigner distribution to prepare initial coordinates and momentum
+ Rotational state (energy) randomly decided
+ --------------------------------------------------------------------------
+ AG initial orientation and translation motion
+ --------------------------------------------------------------------------
+ Single AG simulation. No orientation
+ --------------------------------------------------------------------------
+ Trajectory control flags
+ --------------------------------------------------------------------------
+ Running            1  trajectories
+ No special options for tflag1
+ Remove CoM motion every step
+ Move the CoM back to origin every step
+ Translation momentum will be removed before entering DRIVE.
+ Overall CoM angular momentum will be removed before entering DRIVE.
+ 
+ --------------------------------------------------------------------------
+ Termination condition information
+ --------------------------------------------------------------------------
+ Outcome label      Bond        Distance (A)
+ TERMFLAG = 3: Bond breaking termination conditions
+     1                1- 2       10.00000
+     2                1- 3       10.00000
+     3                1- 4       10.00000
+ Maximum number of steps per trajectory is            5000
+ Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+ 
+ --------------------------------------------------------------------------
+ Output write to units:
+ --------------------------------------------------------------------------
+ OUTFLAG=          5: Write output to units
+  specified by user:
+          10          11          20          21          29
+ Skipping intermediate info in TRAPZ
+ Print general information every            1  steps
+ NVE ensemble
+ 
+...exiting READIN...
+
+...entering PREMOL...
+
+ Precomputing info for AG            1
+ ------------------------------
+ Normal mode analysis
+  Exact geometry used in the normal mode analysis 
+n        0.000000       0.000000       0.000000
+h        0.000000       1.963850       0.000000
+h        1.700744      -0.981925       0.000000
+h       -1.700744      -0.981925       0.000000
+ Energy at this geometry =    5.92291529946598     
+ 
+       Atom      x,y,z      Gradient (eV/A)
+          1         1        0.0000000000
+          1         2        0.0000002296
+          1         3        0.0000000000
+          2         1        0.0000000000
+          2         2       -0.0001351950
+          2         3        0.0000000000
+          3         1       -0.0001169098
+          3         2        0.0000674827
+          3         3        0.0000000000
+          4         1        0.0001169098
+          4         2        0.0000674827
+          4         3        0.0000000000
+ Maximum gradient =  -1.351950008612289E-004  eV/A
+ RMS of gradient  =   6.752862165748864E-005  eV/A
+
+Computing and diagonalizing the Hessian...
+
+    Index   Force Const (mass-scaled Eh/a0^2)
+          1-0.80053E-16
+          2-0.22672E-16
+          3 0.30526E-17
+          4 0.20240E-16
+          5 0.29673E-16
+          6 0.71877E-16
+          7 0.36159E-01
+          8 0.66929E-01
+          9 0.66929E-01
+         10 0.29182E+00
+         11 0.35001E+00
+         12 0.35001E+00
+                                   1                    2                    3
+    Freq (cm-1)            3041.2238            3041.2237            2776.9249
+    Freq (1/fs)               0.5729               0.5729               0.5231
+    Freq (ev)                 0.3771               0.3771               0.3443
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     n   -0.00   0.32   0.00  -0.32  -0.00   0.00   0.00  -0.00  -0.00
+       2     h    0.00  -0.77  -0.00   0.03   0.00  -0.00  -0.00  -0.58   0.00
+       3     h    0.32  -0.22  -0.00   0.59  -0.32  -0.00  -0.50   0.29   0.00
+       4     h   -0.32  -0.22  -0.00   0.59   0.32  -0.00   0.50   0.29   0.00
+                                   4                    5                    6
+    Freq (cm-1)            1329.8882            1329.8882             977.5080
+    Freq (1/fs)               0.2505               0.2505               0.1841
+    Freq (ev)                 0.1649               0.1649               0.1212
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     n    0.04   0.27   0.00   0.27  -0.04   0.00  -0.00  -0.00   0.42
+       2     h   -0.11   0.11  -0.00  -0.77  -0.02  -0.00   0.00   0.00  -0.52
+       3     h   -0.40  -0.61  -0.00  -0.06  -0.30  -0.00  -0.00   0.00  -0.52
+       4     h    0.36  -0.50  -0.00  -0.17   0.46  -0.00  -0.00   0.00  -0.52
+ 
+ Zero-point vibrational energy for AG          1 is:      0.77469
+...exiting PREMOL...
+
+ CPU time in PREMOL is    0.00364 s
+
+ ***TRAJECTORY            1  OUT OF            1 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          5     0.00000     0.08244     0.30089
+          6     0.00000     0.05530     0.33526
+          4     0.00000     0.08244     0.30089
+          3     0.00000     0.17215     0.20823
+          2     0.00000     0.18853     0.19897
+          1     0.00000     0.18853     0.19897
+         HO approximation to the internal energy =           0.76939319 eV
+         Thermal vibrational energy              =           0.00000000 eV
+         HO approximation to the total energy    =           6.69230849 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =   1869.22098  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      1.17736  au
+ Overall angular motion removed
+ Calculated temp =   2800.40436  K
+ Total angular momentum after remove      0.00000  au
+ 
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          2     0.00000     0.18853     0.19897
+          5     0.00000     0.08244     0.30089
+          4     0.00000     0.08244     0.30089
+          6     0.00000     0.05530     0.33526
+          3     0.00000     0.17215     0.20823
+          1     0.00000     0.18853     0.19897
+         HO approximation to the internal energy =           0.76939319 eV
+         Thermal vibrational energy              =           0.00000000 eV
+         HO approximation to the total energy    =           6.69230849 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =    197.73304  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      1.56169  au
+ Overall angular motion removed
+ Calculated temp =    285.15280  K
+ Total angular momentum after remove      0.00000  au
+ 
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          3     0.00000     0.17215     0.20823
+          5     0.00000     0.08244     0.30089
+          4     0.00000     0.08244     0.30089
+          1     0.00000     0.18853     0.19897
+          6     0.00000     0.05530     0.33526
+          2     0.00000     0.18853     0.19897
+         HO approximation to the internal energy =           0.76939319 eV
+         Thermal vibrational energy              =           0.00000000 eV
+         HO approximation to the total energy    =           6.69230849 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =    391.08314  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      1.72456  au
+ Overall angular motion removed
+ Calculated temp =    576.94951  K
+ Total angular momentum after remove      0.00000  au
+ 
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          3     0.00000     0.17215     0.20823
+          5     0.00000     0.08244     0.30089
+          2     0.00000     0.18853     0.19897
+          1     0.00000     0.18853     0.19897
+          4     0.00000     0.08244     0.30089
+          6     0.00000     0.05530     0.33526
+         HO approximation to the internal energy =           0.76939319 eV
+         Thermal vibrational energy              =           0.00000000 eV
+         HO approximation to the total energy    =           6.69230849 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =    393.24604  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.71662  au
+ Overall angular motion removed
+ Calculated temp =    588.49384  K
+ Total angular momentum after remove      0.00000  au
+ 
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          6     0.00000     0.05530     0.33526
+          2     0.00000     0.18853     0.19897
+          1     0.00000     0.18853     0.19897
+          4     0.00000     0.08244     0.30089
+          3     0.00000     0.17215     0.20823
+          5     0.00000     0.08244     0.30089
+         HO approximation to the internal energy =           0.76939319 eV
+         Thermal vibrational energy              =           0.00000000 eV
+         HO approximation to the total energy    =           6.69230849 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =    566.38677  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      1.60143  au
+ Overall angular motion removed
+ Calculated temp =    842.84572  K
+ Total angular momentum after remove      0.00000  au
+ 
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          2     0.00000     0.18853     0.19897
+          1     0.00000     0.18853     0.19897
+          5     0.00000     0.08244     0.30089
+          4     0.00000     0.08244     0.30089
+          3     0.00000     0.17215     0.20823
+          6     0.00000     0.05530     0.33526
+         HO approximation to the internal energy =           0.76939319 eV
+         Thermal vibrational energy              =           0.00000000 eV
+         HO approximation to the total energy    =           6.69230849 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =   1268.26032  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      1.43275  au
+ Overall angular motion removed
+ Calculated temp =   1896.17456  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.49020  eV
+ Initial potential energy=      6.20229  eV
+ Initial total energy    =      6.69249  eV
+ Initial temp            =   1896.17456  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.49019961  eV
+ Initial potential energy   =           6.20228632  eV
+ Initial total energy       =           6.69248593  eV
+ Initial temp               =        1896.17456361  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         0.61     1079.07  0.27896148       6.4135244       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.35671729E-06  0.99999964       2.0000000    
+         1.21      253.42  0.65513613E-01   6.6269723       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.20174912E-05  0.99999798       2.0000000    
+         2.21      756.86  0.19566469       6.4968212       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.20953792E-05  0.99999791       2.0000000    
+         3.05     2185.59  0.56502026       6.1274657       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.20973322E-05  0.99999790       2.0000000    
+         4.10     2451.31  0.63371381       6.0587721       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.19954425E-05  0.99999801       2.0000000    
+         4.88     2165.72  0.55988329       6.1326026       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.19657209E-05  0.99999804       2.0000000    
+         5.20     2106.64  0.54460914       6.1478768       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.13037480E-04  0.99998696       2.0000000    
+         5.53     2017.90  0.52166749       6.1708184       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.22644006E-05  0.99999774       2.0000000    
+         6.02     1775.10  0.45890026       6.2335857       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.13917841E-04  0.99998608       2.0000000    
+         6.34     1474.36  0.38115306       6.3113329       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.79161869E-05  0.99999208       2.0000000    
+         7.23      476.04  0.12306508       6.5694209       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.77329265E-05  0.99999227       2.0000000    
+         7.88      236.82  0.61221889E-01   6.6312640       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.70715425E-05  0.99999293       2.0000000    
+         8.55      742.36  0.19191573       6.5005702       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.72523287E-05  0.99999275       2.0000000    
+         9.14     1450.73  0.37504415       6.3174418       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.80533397E-05  0.99999195       2.0000000    
+        10.17     2200.80  0.56895190       6.1235340       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.72925323E-05  0.99999271       2.0000000    
+        10.91     2190.59  0.56631118       6.1261747       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.75174040E-05  0.99999248       2.0000000    
+        12.24     1786.38  0.46181471       6.2306712       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.71879496E-05  0.99999281       2.0000000    
+        12.74     1623.33  0.41966366       6.2728223       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.21278579E-04  0.99997872       2.0000000    
+        12.90     1565.72  0.40477032       6.2877156       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.24049561E-04  0.99997595       2.0000000    
+        13.02     1522.79  0.39367259       6.2988133       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.17347236E-04  0.99998265       2.0000000    
+        13.31     1408.77  0.36419450       6.3282914       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.58467704E-06  0.99999942       2.0000000    
+        13.63     1266.76  0.32748256       6.3650034       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.22163892E-04  0.99997784       2.0000000    
+        14.09     1036.91  0.26806344       6.4244225       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.69932248E-05  0.99999301       2.0000000    
+        14.28      938.73  0.24268046       6.4498055       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.69735018E-06  0.99999930       2.0000000    
+        14.44      860.60  0.22248207       6.4700039       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.11251629E-04  0.99998875       2.0000000    
+        14.85      705.82  0.18246973       6.5100162       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.27097234E-04  0.99997290       2.0000000    
+        15.16      650.08  0.16805933       6.5244266       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.15651140E-05  0.99999843       2.0000000    
+        15.37      655.12  0.16936258       6.5231234       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.66922960E-05  0.99999331       2.0000000    
+        15.54      684.93  0.17706916       6.5154168       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.23099965E-04  0.99997690       2.0000000    
+        15.74      755.35  0.19527249       6.4972134       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.35134925E-04  0.99996486       2.0000000    
+        15.97      871.49  0.22529887       6.4671871       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.20404819E-04  0.99997959       2.0000000    
+        16.17      999.54  0.25840084       6.4340851       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.24141859E-05  0.99999758       2.0000000    
+        16.34     1120.76  0.28974044       6.4027455       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.21597687E-05  0.99999784       2.0000000    
+        16.48     1238.86  0.32027085       6.3722151       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.15336087E-04  0.99998466       2.0000000    
+        16.70     1423.48  0.36799808       6.3244878       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38774375E-04  0.99996122       2.0000000    
+        17.06     1729.55  0.44712289       6.2453630       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.24807065E-04  0.99997519       2.0000000    
+        17.85     2304.40  0.59573449       6.0967514       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.54297265E-04  0.99994570       2.0000000    
+        18.02     2394.11  0.61892716       6.0735588       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.61230256E-04  0.99993877       2.0000000    
+        18.14     2442.55  0.63144967       6.0610363       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.54085350E-04  0.99994591       2.0000000    
+        18.39     2508.94  0.64861176       6.0438742       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.29652881E-04  0.99997035       2.0000000    
+        18.79     2528.74  0.65373008       6.0387559       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.52400635E-04  0.99994760       2.0000000    
+        19.52     2232.14  0.57705419       6.1154317       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.20639177E-03  0.99979361       2.0000000    
+        20.08     1678.64  0.43396216       6.2585238       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.12834229E-03  0.99987166       2.0000000    
+        20.66     1533.62  0.39647294       6.2960130       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.43689512E-03  0.99956310       2.0000000    
+        21.68     3009.32  0.77796990       5.9145160       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.30996563E-02  0.99690034       2.0000000    
+        23.14     4211.33   1.0887133       5.6037726       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.31306668E-01  0.96869333       2.0000000    
+        25.27     2084.73  0.53894374       6.1535422       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.19394162      0.80605838       2.0000000    
+        25.91     1971.15  0.50958327       6.1829027       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.21331724      0.78668276       2.0000000    
+        25.94     1979.26  0.51167931       6.1808066       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.21339003      0.78660997       2.0000000    
+        25.98     1993.52  0.51536661       6.1771193       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.21336701      0.78663299       2.0000000    
+        26.00     2001.21  0.51735260       6.1751333       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.21329968      0.78670033       2.0000000    
+        26.20     2107.21  0.54475754       6.1477284       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.21064200      0.78935800       2.0000000    
+        27.06     2959.42  0.76507002       5.9274159       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.16360953      0.83639047       2.0000000    
+        29.03     3521.48  0.91037458       5.7821114       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.33304652E-02  0.99666953       2.0000000    
+        29.09     3439.40  0.88915490       5.8033310       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.30600615E-02  0.99693994       2.0000000    
+        29.12     3393.08  0.87718131       5.8153046       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.30842244E-02  0.99691578       2.0000000    
+        29.14     3370.66  0.87138330       5.8211026       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.31339762E-02  0.99686602       2.0000000    
+        29.30     3125.13  0.80790968       5.8845763       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.48522934E-02  0.99514771       2.0000000    
+        30.13     1598.46  0.41323376       6.2792522       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.28661046E-01  0.97133895       2.0000000    
+        30.60     1086.24  0.28081557       6.4116704       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.35780828E-01  0.96421917       2.0000000    
+        30.74     1042.71  0.26956216       6.4229238       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36101750E-01  0.96389825       2.0000000    
+        30.80     1039.70  0.26878376       6.4237022       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36021426E-01  0.96397857       2.0000000    
+        31.14     1187.00  0.30686321       6.3856227       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.33347271E-01  0.96665273       2.0000000    
+        32.20     2241.90  0.57957543       6.1129105       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.17833569E-01  0.98216643       2.0000000    
+        32.56     2412.37  0.62364729       6.0688386       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.15987442E-01  0.98401256       2.0000000    
+        32.60     2420.38  0.62571832       6.0667676       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.15991780E-01  0.98400822       2.0000000    
+        32.63     2424.54  0.62679181       6.0656941       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.16017850E-01  0.98398215       2.0000000    
+        32.90     2413.16  0.62385065       6.0686353       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.17215830E-01  0.98278417       2.0000000    
+        33.95     1647.79  0.42598784       6.2664981       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.26600174E-01  0.97339983       2.0000000    
+        34.10     1476.06  0.38159025       6.3108957       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.26947470E-01  0.97305253       2.0000000    
+        34.16     1409.49  0.36438225       6.3281037       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.26953324E-01  0.97304668       2.0000000    
+        34.19     1367.25  0.35346063       6.3390253       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.26920700E-01  0.97307930       2.0000000    
+        34.56      963.18  0.24900231       6.4434836       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.25173052E-01  0.97482695       2.0000000    
+        35.40      588.31  0.15209057       6.5403954       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.17754367E-01  0.98224563       2.0000000    
+        35.63      706.06  0.18253127       6.5099547       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.16944841E-01  0.98305516       2.0000000    
+        35.76      821.64  0.21240985       6.4800761       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.16919228E-01  0.98308077       2.0000000    
+        35.83      887.12  0.22933900       6.4631469       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.17025015E-01  0.98297499       2.0000000    
+        36.23     1437.38  0.37159206       6.3208939       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.19295917E-01  0.98070408       2.0000000    
+        37.42     3446.24  0.89092273       5.8015632       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.30321296E-01  0.96967870       2.0000000    
+        37.50     3551.53  0.91814186       5.7743441       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.30467106E-01  0.96953289       2.0000000    
+        37.86     3991.19   1.0318038       5.6606822       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.29274263E-01  0.97072574       2.0000000    
+        38.82     4558.92   1.1785725       5.5139134       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.10648487E-01  0.98935151       2.0000000    
+        39.14     4525.11   1.1698326       5.5226533       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.28564677E-02  0.99714353       2.0000000    
+        39.28     4475.77   1.1570778       5.5354081       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.99891466E-03  0.99900109       2.0000000    
+        39.32     4455.36   1.1518008       5.5406851       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.76170465E-03  0.99923830       2.0000000    
+        39.34     4449.40   1.1502613       5.5422247       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.73677606E-03  0.99926322       2.0000000    
+        39.34     4445.43   1.1492349       5.5432510       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.73054725E-03  0.99926945       2.0000000    
+        39.35     4442.63   1.1485111       5.5439748       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.73103623E-03  0.99926896       2.0000000    
+        39.38     4426.67   1.1443836       5.5481023       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.80822614E-03  0.99919177       2.0000000    
+        39.69     4221.07   1.0912315       5.6012544       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.11606940E-01  0.98839306       2.0000000    
+        40.55     3402.54  0.87962651       5.8128594       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.23831283      0.76168717       2.0000000    
+ Setting stodecotau to                      NaN  fs
+ HOP!           2  --->            1      42.0561415485943                   1  
+    0.604009598984437     
+        42.06     4749.96   1.2279605       5.4645254       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.54643972      0.45356029       1.0000000    
+        42.13     4727.38   1.2221243       5.4703616       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.55121682      0.44878318       1.0000000    
+        42.21     4704.07   1.2160963       5.4763896       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.55312039      0.44687961       1.0000000    
+        42.22     4702.03   1.2155710       5.4769149       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.55312289      0.44687711       1.0000000    
+        42.23     4700.51   1.2151761       5.4773098       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.55310732      0.44689269       1.0000000    
+        42.28     4685.36   1.2112602       5.4812257       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.55216470      0.44783530       1.0000000    
+        42.82     4494.03   1.1617981       5.5306878       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.49952279      0.50047721       1.0000000    
+        43.63     3819.33  0.98737559       5.7051103       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40574958      0.59425042       1.0000000    
+        43.97     3362.09  0.86916767       5.8233183       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38822001      0.61177999       1.0000000    
+        44.11     3145.39  0.81314616       5.8793398       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38558074      0.61441926       1.0000000    
+        44.16     3070.33  0.79374154       5.8987444       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38523656      0.61476345       1.0000000    
+        44.18     3028.54  0.78293906       5.9095469       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38515178      0.61484822       1.0000000    
+        44.22     2967.14  0.76706692       5.9254190       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38515363      0.61484637       1.0000000    
+        44.25     2920.79  0.75508352       5.9374024       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38524723      0.61475277       1.0000000    
+        44.53     2439.76  0.63072629       6.0617596       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38967473      0.61032528       1.0000000    
+        45.39     1139.88  0.29468153       6.3978044       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.41066990      0.58933011       1.0000000    
+        45.56     1000.60  0.25867668       6.4338093       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.41133770      0.58866231       1.0000000    
+        45.65      951.64  0.24601717       6.4464688       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.41098538      0.58901463       1.0000000    
+        46.03      943.88  0.24401305       6.4484729       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40550962      0.59449038       1.0000000    
+        46.55     1398.22  0.36146802       6.3310179       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.39695319      0.60304682       1.0000000    
+        46.69     1586.45  0.41012949       6.2823564       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.39647844      0.60352156       1.0000000    
+        46.76     1678.27  0.43386590       6.2586200       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.39659311      0.60340690       1.0000000    
+        47.17     2302.06  0.59512850       6.0973574       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40062129      0.59937872       1.0000000    
+        47.50     2790.79  0.72147588       5.9710100       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40398613      0.59601387       1.0000000    
+        47.63     2978.93  0.77011508       5.9223708       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40455322      0.59544678       1.0000000    
+        47.70     3078.78  0.79592805       5.8965579       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40462905      0.59537096       1.0000000    
+        47.75     3144.11  0.81281516       5.8796708       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40459193      0.59540807       1.0000000    
+        48.24     3727.74  0.96369636       5.7287896       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40202786      0.59797215       1.0000000    
+        49.01     4389.68   1.1348224       5.5576635       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40130819      0.59869181       1.0000000    
+        49.38     4579.19   1.1838129       5.5086730       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40204610      0.59795390       1.0000000    
+        50.63     4394.35   1.1360281       5.5564578       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40363868      0.59636132       1.0000000    
+        50.76     4314.69   1.1154362       5.5770498       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40368126      0.59631874       1.0000000    
+        50.81     4282.20   1.1070356       5.5854503       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40364189      0.59635811       1.0000000    
+        51.25     4052.72   1.0477094       5.6447765       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40223491      0.59776509       1.0000000    
+        51.98     4113.43   1.0634062       5.6290797       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.39988451      0.60011550       1.0000000    
+        52.08     4177.23   1.0798976       5.6125884       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.39985001      0.60014999       1.0000000    
+        52.36     4410.37   1.1401709       5.5523150       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40005010      0.59994990       1.0000000    
+        52.97     4978.39   1.2870155       5.4054704       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40175809      0.59824191       1.0000000    
+        53.60     5201.40   1.3446687       5.3478172       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40480459      0.59519541       1.0000000    
+        53.95     5050.06   1.3055427       5.3869432       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40570492      0.59429509       1.0000000    
+        53.99     5014.25   1.2962852       5.3962007       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40570971      0.59429029       1.0000000    
+        54.02     4988.90   1.2897312       5.4027548       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40569473      0.59430527       1.0000000    
+        54.32     4652.07   1.2026535       5.4898324       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.40464192      0.59535808       1.0000000    
+        55.36     2680.59  0.69298704       5.9994989       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.38742664      0.61257336       1.0000000    
+        56.13     1521.90  0.39344302       6.2990429       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.37308946      0.62691054       1.0000000    
+        56.45     1408.18  0.36404313       6.3284428       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.37085323      0.62914678       1.0000000    
+        56.71     1491.13  0.38548666       6.3069993       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.37073651      0.62926349       1.0000000    
+        56.88     1609.58  0.41611027       6.2763757       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.37119043      0.62880958       1.0000000    
+        57.65     2496.28  0.64533846       6.0471475       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.37433703      0.62566297       1.0000000    
+        57.89     2764.78  0.71475045       5.9777355       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.37461995      0.62538005       1.0000000    
+        58.60     3323.51  0.85919549       5.8332904       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.37217892      0.62782108       1.0000000    
+        59.00     3406.77  0.88071928       5.8117666       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36899373      0.63100627       1.0000000    
+        60.11     2899.06  0.74946522       5.9430207       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.35854144      0.64145856       1.0000000    
+        60.75     2670.02  0.69025378       6.0022321       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.35496717      0.64503283       1.0000000    
+        60.90     2707.58  0.69996349       5.9925224       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.35477712      0.64522288       1.0000000    
+        61.40     3179.85  0.82205658       5.8704293       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.35692505      0.64307495       1.0000000    
+        61.67     3647.00  0.94282321       5.7496627       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36001997      0.63998003       1.0000000    
+        62.41     5164.97   1.3352495       5.3572364       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36867982      0.63132018       1.0000000    
+        62.51     5350.56   1.3832296       5.3092563       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36901156      0.63098845       1.0000000    
+        62.54     5411.57   1.3989995       5.2934865       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36905275      0.63094725       1.0000000    
+        62.58     5470.98   1.4143604       5.2781256       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36905619      0.63094382       1.0000000    
+        62.60     5512.22   1.4250198       5.2674661       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36903572      0.63096428       1.0000000    
+        62.84     5869.66   1.5174271       5.1750588       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36786847      0.63213153       1.0000000    
+        63.17     6168.04   1.5945637       5.0979222       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36458844      0.63541156       1.0000000    
+        63.55     6228.06   1.6100810       5.0824049       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36164064      0.63835936       1.0000000    
+        63.63     6200.50   1.6029562       5.0895297       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36142552      0.63857449       1.0000000    
+        63.77     6123.80   1.5831259       5.1093601       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36149020      0.63850981       1.0000000    
+        63.95     5978.51   1.5455675       5.1469185       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36220240      0.63779761       1.0000000    
+        64.44     5320.37   1.3754228       5.3170632       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36532252      0.63467749       1.0000000    
+        64.78     4730.88   1.2230284       5.4694575       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36540581      0.63459419       1.0000000    
+        65.11     4162.93   1.0762028       5.6162831       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36355549      0.63644452       1.0000000    
+        65.34     3811.27  0.98529108       5.7071948       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36241165      0.63758835       1.0000000    
+        65.42     3689.32  0.95376404       5.7387219       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36221469      0.63778531       1.0000000    
+        65.46     3629.98  0.93842312       5.7540628       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36218105      0.63781896       1.0000000    
+        65.51     3571.76  0.92337328       5.7691126       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36219540      0.63780461       1.0000000    
+        65.53     3538.41  0.91475147       5.7777345       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36222694      0.63777307       1.0000000    
+        65.79     3249.94  0.84017522       5.8523107       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36334532      0.63665468       1.0000000    
+        66.17     2982.72  0.77109338       5.9213925       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36538074      0.63461926       1.0000000    
+        66.22     2958.73  0.76489202       5.9275939       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36547204      0.63452796       1.0000000    
+        66.30     2924.02  0.75591807       5.9365679       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36546956      0.63453045       1.0000000    
+        66.37     2903.91  0.75071887       5.9417671       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36534920      0.63465081       1.0000000    
+        66.83     2845.65  0.73565765       5.9568283       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36302686      0.63697315       1.0000000    
+        66.97     2850.29  0.73685736       5.9556286       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36276004      0.63723996       1.0000000    
+        67.02     2853.57  0.73770626       5.9547797       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36276805      0.63723195       1.0000000    
+        67.07     2858.08  0.73887200       5.9536139       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36285030      0.63714971       1.0000000    
+        67.61     2916.23  0.75390488       5.9385811       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36475491      0.63524509       1.0000000    
+        67.85     2941.01  0.76031009       5.9321758       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36447205      0.63552795       1.0000000    
+        67.97     2950.69  0.76281403       5.9296719       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36408707      0.63591293       1.0000000    
+        68.16     2963.96  0.76624319       5.9262427       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36347595      0.63652405       1.0000000    
+        68.24     2967.66  0.76719905       5.9252869       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36335658      0.63664343       1.0000000    
+        68.37     2972.67  0.76849443       5.9239915       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36334871      0.63665129       1.0000000    
+        68.46     2974.58  0.76898809       5.9234978       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36347394      0.63652606       1.0000000    
+        68.72     2973.74  0.76877238       5.9237135       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36412719      0.63587282       1.0000000    
+        68.85     2969.28  0.76762012       5.9248658       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36433895      0.63566105       1.0000000    
+        68.92     2965.50  0.76664300       5.9258429       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36438283      0.63561718       1.0000000    
+        68.95     2963.26  0.76606170       5.9264242       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36438341      0.63561659       1.0000000    
+        68.99     2960.71  0.76540325       5.9270827       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36437014      0.63562987       1.0000000    
+        69.34     2917.98  0.75435748       5.9381285       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36380999      0.63619001       1.0000000    
+        69.48     2890.51  0.74725445       5.9452315       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36364533      0.63635468       1.0000000    
+        69.66     2845.11  0.73551771       5.9569682       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36365856      0.63634144       1.0000000    
+        69.75     2816.59  0.72814680       5.9643391       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36374694      0.63625306       1.0000000    
+        69.98     2727.15  0.70502434       5.9874616       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36402741      0.63597260       1.0000000    
+        70.10     2675.31  0.69162095       6.0008650       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36410612      0.63589389       1.0000000    
+        70.14     2651.22  0.68539438       6.0070915       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36412033      0.63587967       1.0000000    
+        70.25     2594.59  0.67075515       6.0217308       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36411103      0.63588897       1.0000000    
+        70.74     2298.69  0.59425692       6.0982290       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36386140      0.63613860       1.0000000    
+        70.88     2211.50  0.57171866       6.1207673       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36385932      0.63614068       1.0000000    
+        71.03     2123.93  0.54907804       6.1434079       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36389123      0.63610877       1.0000000    
+        71.52     1991.25  0.51477860       6.1777073       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36396474      0.63603526       1.0000000    
+        71.83     2098.10  0.54240136       6.1500846       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36390666      0.63609335       1.0000000    
+        72.03     2281.39  0.58978628       6.1026997       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36385103      0.63614897       1.0000000    
+        72.12     2389.15  0.61764413       6.0748418       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36384007      0.63615993       1.0000000    
+        72.20     2492.82  0.64444551       6.0480404       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36384235      0.63615765       1.0000000    
+        72.60     3218.36  0.83201077       5.8604752       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36402572      0.63597428       1.0000000    
+        72.77     3600.12  0.93070426       5.7617817       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36410127      0.63589873       1.0000000    
+        72.90     3895.99   1.0071917       5.6852942       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36410696      0.63589304       1.0000000    
+        72.98     4082.40   1.0553830       5.6371030       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36408561      0.63591439       1.0000000    
+        73.41     5042.55   1.3036015       5.3888844       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36384162      0.63615838       1.0000000    
+        74.18     6074.92   1.5704907       5.1219952       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36391531      0.63608470       1.0000000    
+        74.51     6126.86   1.5839173       5.1085686       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36392332      0.63607668       1.0000000    
+        74.80     5985.37   1.5473402       5.1451458       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36401253      0.63598747       1.0000000    
+        75.06     5738.51   1.4835216       5.2089643       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36412038      0.63587962       1.0000000    
+        75.44     5259.14   1.3595947       5.3328912       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36410928      0.63589072       1.0000000    
+        75.71     4868.89   1.2587071       5.4337788       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36397892      0.63602108       1.0000000    
+        76.16     4296.99   1.1108580       5.5816279       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36385192      0.63614808       1.0000000    
+        76.52     3969.37   1.0261638       5.6663221       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36384215      0.63615785       1.0000000    
+        76.81     3791.76  0.98024576       5.7122402       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36374974      0.63625027       1.0000000    
+        77.70     3630.83  0.93864233       5.7538436       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36319364      0.63680636       1.0000000    
+        77.93     3629.81  0.93838012       5.7541058       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36321031      0.63678969       1.0000000    
+        78.04     3630.00  0.93842853       5.7540574       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36325141      0.63674859       1.0000000    
+        78.66     3614.76  0.93448892       5.7579970       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36364275      0.63635725       1.0000000    
+        79.21     3550.13  0.91778120       5.7747047       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36383043      0.63616957       1.0000000    
+        79.61     3446.97  0.89111127       5.8013747       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36384066      0.63615935       1.0000000    
+        80.06     3231.59  0.83543199       5.8570539       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36388882      0.63611118       1.0000000    
+        81.15     2174.74  0.56221474       6.1302712       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36437959      0.63562041       1.0000000    
+        81.39     1935.68  0.50041333       6.1920726       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36441830      0.63558170       1.0000000    
+        81.57     1791.91  0.46324535       6.2292406       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36441494      0.63558506       1.0000000    
+        81.73     1718.53  0.44427523       6.2482107       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36439627      0.63560374       1.0000000    
+        82.43     2133.61  0.55158240       6.1409035       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36440800      0.63559200       1.0000000    
+        82.99     3204.24  0.82836087       5.8641251       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36491002      0.63508998       1.0000000    
+        84.08     4562.44   1.1794838       5.5130022       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36665135      0.63334865       1.0000000    
+        84.51     4305.50   1.1130601       5.5794259       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36692699      0.63307301       1.0000000    
+        85.18     3586.00  0.92705336       5.7654326       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36655755      0.63344245       1.0000000    
+        85.78     3516.69  0.90913688       5.7833491       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36559288      0.63440713       1.0000000    
+        86.05     3764.41  0.97317627       5.7193097       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36522610      0.63477390       1.0000000    
+        86.19     3934.40   1.0171233       5.6753626       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36513403      0.63486597       1.0000000    
+        86.25     4018.81   1.0389433       5.6535426       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36511789      0.63488211       1.0000000    
+        86.33     4122.37   1.0657155       5.6267704       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36512098      0.63487902       1.0000000    
+        86.38     4197.70   1.0851912       5.6072947       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36513786      0.63486214       1.0000000    
+        86.78     4761.54   1.2309543       5.4615316       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36559736      0.63440264       1.0000000    
+        87.42     5316.03   1.3743028       5.3181832       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36632134      0.63367867       1.0000000    
+        87.93     5344.72   1.3817188       5.3107672       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36600036      0.63399965       1.0000000    
+        88.26     5207.03   1.3461223       5.3463636       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36576555      0.63423445       1.0000000    
+        88.35     5156.46   1.3330484       5.3594375       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36574752      0.63425249       1.0000000    
+        88.41     5115.15   1.3223691       5.3701169       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36574788      0.63425213       1.0000000    
+        88.48     5067.97   1.3101734       5.3823125       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36576091      0.63423909       1.0000000    
+        89.18     4494.29   1.1618650       5.5306209       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36609619      0.63390381       1.0000000    
+        89.88     3844.86  0.99397501       5.6985109       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36584966      0.63415035       1.0000000    
+        90.09     3650.74  0.94379096       5.7486950       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36584178      0.63415822       1.0000000    
+        90.22     3534.63  0.91377453       5.7787114       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587473      0.63412528       1.0000000    
+        90.49     3282.21  0.84851743       5.8439685       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36599358      0.63400642       1.0000000    
+        90.77     3041.32  0.78624180       5.9062441       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36605715      0.63394285       1.0000000    
+        91.21     2697.25  0.69729370       5.9951922       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36592670      0.63407330       1.0000000    
+        91.46     2541.32  0.65698349       6.0355024       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36585721      0.63414279       1.0000000    
+        91.64     2455.33  0.63475333       6.0577326       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36586958      0.63413042       1.0000000    
+        91.74     2420.19  0.62566905       6.0668169       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36589654      0.63410346       1.0000000    
+        92.05     2361.50  0.61049544       6.0819905       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36601325      0.63398675       1.0000000    
+        92.42     2416.55  0.62472844       6.0677575       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36601329      0.63398672       1.0000000    
+        92.76     2592.26  0.67015265       6.0223333       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36589819      0.63410182       1.0000000    
+        93.13     2874.67  0.74316112       5.9493248       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36591016      0.63408984       1.0000000    
+        93.41     3134.21  0.81025678       5.8822291       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36598782      0.63401219       1.0000000    
+        93.67     3364.62  0.86982381       5.8226621       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36599928      0.63400072       1.0000000    
+        93.88     3529.21  0.91237331       5.7801126       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36596203      0.63403798       1.0000000    
+        94.13     3671.13  0.94906147       5.7434245       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36592421      0.63407580       1.0000000    
+        94.52     3733.27  0.96512707       5.7273589       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36594571      0.63405430       1.0000000    
+        95.05     3463.95  0.89550052       5.7969854       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36596049      0.63403951       1.0000000    
+        95.39     3134.79  0.81040717       5.8820788       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36595724      0.63404276       1.0000000    
+        95.87     2747.23  0.71021576       5.9822702       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36595066      0.63404934       1.0000000    
+        96.15     2696.13  0.69700364       5.9954823       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36594430      0.63405570       1.0000000    
+        96.87     3489.63  0.90213936       5.7903466       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36594215      0.63405785       1.0000000    
+        97.45     4685.14   1.2112030       5.4812829       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36596083      0.63403917       1.0000000    
+        97.70     5147.99   1.3308596       5.3616264       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36597188      0.63402812       1.0000000    
+        98.02     5579.72   1.4424704       5.2500155       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36596426      0.63403575       1.0000000    
+        98.44     5833.02   1.5079542       5.1845317       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36594031      0.63405970       1.0000000    
+        98.82     5776.04   1.4932227       5.1992632       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36594194      0.63405806       1.0000000    
+        99.36     5347.38   1.3824056       5.3100803       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36596226      0.63403774       1.0000000    
+        99.64     5025.25   1.2991295       5.3933565       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36596280      0.63403721       1.0000000    
+       100.03     4523.08   1.1693069       5.5231791       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36595434      0.63404566       1.0000000    
+       100.85     3408.39  0.88113687       5.8113491       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36594805      0.63405196       1.0000000    
+       101.31     2869.79  0.74189923       5.9505867       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36595704      0.63404296       1.0000000    
+       102.39     2332.72  0.60305446       6.0894315       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36595591      0.63404410       1.0000000    
+       103.20     2863.76  0.74034081       5.9521451       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36591176      0.63408824       1.0000000    
+       103.98     3871.35   1.0008223       5.6916637       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36591080      0.63408920       1.0000000    
+       104.79     4572.55   1.1820974       5.5103885       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36593766      0.63406234       1.0000000    
+       105.87     3129.58  0.80905914       5.8834268       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36594412      0.63405588       1.0000000    
+       106.87     1440.34  0.37235740       6.3201285       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36590008      0.63409993       1.0000000    
+       107.80     3683.20  0.95218255       5.7403034       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36581065      0.63418935       1.0000000    
+       109.15     5528.65   1.4292673       5.2632187       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36589312      0.63410689       1.0000000    
+       110.19     4426.93   1.1444505       5.5480354       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588454      0.63411547       1.0000000    
+       110.99     3739.73  0.96679734       5.7256886       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36585926      0.63414074       1.0000000    
+       111.83     3517.45  0.90933180       5.7831541       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36589662      0.63410339       1.0000000    
+       112.66     3568.54  0.92253905       5.7699469       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587016      0.63412984       1.0000000    
+       114.31     4089.82   1.0573003       5.6351856       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587478      0.63412522       1.0000000    
+       115.63     4143.16   1.0710903       5.6213956       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587828      0.63412173       1.0000000    
+       116.08     3689.46  0.95379900       5.7386869       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587909      0.63412091       1.0000000    
+       116.70     2662.42  0.68828910       6.0041968       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588156      0.63411844       1.0000000    
+       117.76     1938.27  0.50108104       6.1914049       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588160      0.63411840       1.0000000    
+       119.30     4628.79   1.1966349       5.4958510       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588068      0.63411932       1.0000000    
+       120.55     4305.35   1.1130212       5.5794648       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588033      0.63411967       1.0000000    
+       122.52     3825.80  0.98904777       5.7034382       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588172      0.63411829       1.0000000    
+       125.13     3816.10  0.98653869       5.7059472       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588040      0.63411960       1.0000000    
+       127.11     3857.47  0.99723378       5.6952522       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587891      0.63412110       1.0000000    
+       128.53     3121.85  0.80706086       5.8854251       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587945      0.63412055       1.0000000    
+       129.96     3759.30  0.97185473       5.7206312       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588050      0.63411951       1.0000000    
+       131.26     2879.60  0.74443564       5.9480503       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36588342      0.63411658       1.0000000    
+       132.55     4869.17   1.2587782       5.4337078       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587756      0.63412245       1.0000000    
+       133.63     4689.72   1.2123877       5.4800982       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587915      0.63412085       1.0000000    
+       135.76     3241.45  0.83798078       5.8545052       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587905      0.63412095       1.0000000    
+       137.98     3465.71  0.89595524       5.7965307       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587901      0.63412100       1.0000000    
+       140.18     4639.35   1.1993672       5.4931187       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587877      0.63412123       1.0000000    
+       141.77     1560.10  0.40331696       6.2891690       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587884      0.63412117       1.0000000    
+       143.41     4450.80   1.1506209       5.5418650       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587885      0.63412115       1.0000000    
+       144.59     5015.16   1.2965205       5.3959654       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587883      0.63412118       1.0000000    
+       146.66     3254.44  0.84133869       5.8511472       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587883      0.63412117       1.0000000    
+       149.64     4541.49   1.1740677       5.5184182       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587884      0.63412117       1.0000000    
+       151.64     3825.20  0.98889286       5.7035931       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587880      0.63412120       1.0000000    
+       152.92     1490.31  0.38527607       6.3072099       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587876      0.63412124       1.0000000    
+       154.15     4868.41   1.2585838       5.4339021       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587861      0.63412139       1.0000000    
+       155.14     4770.36   1.2332337       5.4592522       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587866      0.63412135       1.0000000    
+       157.02     2965.58  0.76666317       5.9258228       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587866      0.63412134       1.0000000    
+       159.59     4104.15   1.0610064       5.6314795       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412134       1.0000000    
+       162.54     3300.87  0.85334269       5.8391432       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       163.97     2727.53  0.70512207       5.9873639       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       165.34     4025.65   1.0407112       5.6517748       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       167.52     3374.06  0.87226349       5.8202224       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       169.82     3699.02  0.95627104       5.7362149       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       172.80     4351.05   1.1248335       5.5676524       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       174.30     3580.86  0.92572413       5.7667618       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       175.81     3807.69  0.98436445       5.7081215       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       177.27     2340.99  0.60519404       6.0872919       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       178.92     4308.43   1.1138164       5.5786695       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       180.99     3371.71  0.87165501       5.8208309       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       182.82     3517.41  0.90932153       5.7831644       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       185.37     5556.56   1.4364831       5.2560028       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       187.01     2273.36  0.58770981       6.1047761       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       188.80     3694.27  0.95504253       5.7374434       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       190.79     5002.19   1.2931684       5.3993176       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       193.53     2651.56  0.68548150       6.0070044       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       196.57     5166.15   1.3355543       5.3569316       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       198.19     1577.96  0.40793424       6.2845517       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       199.32     3314.28  0.85680831       5.8356776       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       200.98     4863.53   1.2573207       5.4351652       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       203.30     3358.95  0.86835750       5.8241284       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       205.22     3814.41  0.98610277       5.7063832       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       207.33     4409.83   1.1400308       5.5524551       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       209.07     2312.68  0.59787376       6.0946122       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       210.81     4214.67   1.0895766       5.6029093       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       212.01     3591.54  0.92848719       5.7639987       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       213.81     3953.28   1.0220036       5.6704823       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       216.36     3723.43  0.96258246       5.7299035       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       218.60     3803.29  0.98322871       5.7092572       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       219.61     3349.42  0.86589275       5.8265932       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       220.66     4391.60   1.1353178       5.5571681       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       222.15     2640.93  0.68273492       6.0097510       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       223.44     3296.08  0.85210261       5.8403833       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       224.72     4945.78   1.2785856       5.4139004       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       226.90     3270.90  0.84559520       5.8468907       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       228.95     3149.76  0.81427738       5.8782086       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       231.20     5357.80   1.3851005       5.3073854       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       232.82     2320.80  0.59997465       6.0925113       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       233.72     1385.44  0.35816545       6.3343205       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       234.58     3389.74  0.87631717       5.8161688       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+       236.14     4897.46   1.2660939       5.4263921       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+ 
+ Final information for trajectory           1
+       238.87     2649.11  0.68484760       6.0076383       6.6924859       0.0000000       0.0000000       0.0000000       0.0000000      0.36587867      0.63412133       1.0000000    
+  Thermal properties at temperature        3424.19049005 statistic on        363 steps
+      Potential energy minimum (eV):          5.08240488
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       6.69248593       0.00000016       0.00000002
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  3.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =          365
+ 
+ Energy conservation
+                  Initial total energy =         6.69248593 eV
+                  Final total energy   =         6.69248594 eV
+                    Converged to       =     8.70076025E-09 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000146 au
+                     Converged to      =     1.45685675E-06 au
+ 
+ Electronic state population conservation
+                                  total              1              2
+ Initial populations  =         1.00000        0.00000        1.00000
+ Final populations    =         1.00000        0.36588        0.63412
+ Converged to         =     0.32832919E-08
+ 
+ Initial electronic state  =           2
+ Final electronic state    =           1
+ 
+ Final stats on hopping events: Total number of hops, number of Energetically Allowed hops, number of Frustrated and Reflected hops, and number of Frustrated and Ignored hops      1      1      0      0
+ 
+ Final state analysis for TERMFLAG =            3
+ Broke a n -h  bond with atoms indices           1  and            2
+ No bond formation for this trajectory
+ Assigning fragment # based on bonding formation
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ CPU time for all trajectories is                  3.2 s or                  3.2 s per trajectory.
+
+ Calculation ended on 01/17/2025 at 19:30:48  
+Well done!

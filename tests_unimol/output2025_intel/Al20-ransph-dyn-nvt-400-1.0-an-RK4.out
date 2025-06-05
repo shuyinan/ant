@@ -1,0 +1,875 @@
+ **********************************************************************
+ **                               ANT                                **
+ **              Adiabatic and Nonadiabatic Trajectories             **
+ **                                                                  **
+ **                          Version 2025                            **
+ **                          Jan. 17, 2025                            **
+ **                                                                  **
+ **      Y. Shu, L. Zhang, J. Zheng, R. Meana-Paneda, Z. H. Li,      **
+ **            A. W. Jasper, D. A. Bonhommeau, R. Valero,            **
+ **             S. L. Mielke, Z. Varga, and D. G. Truhlar            **
+ **                      University of Minnesota                     **
+ **********************************************************************
+   
+ Calculation run on 01/17/2025 at 19:29:30  
+...entering READIN...
+
+ Your inputfile:
+$control potflag=0 runkut4 nvt temp0=400.0                                                                                                                                                              
+ranseed=314159265 hstep0=1.0 eps=1.d-7                                                                                                                                                                  
+$end                                                                                                                                                                                                    
+$output outflag=4                                                                                                                                                                                       
+10 11 20 21                                                                                                                                                                                             
+nprint=100 maxprint                                                                                                                                                                                     
+$end                                                                                                                                                                                                    
+$cell cubic                                                                                                                                                                                             
+100.0                                                                                                                                                                                                   
+$end                                                                                                                                                                                                    
+$surface nsurf0=1 nsurft=1 methflag=0 $end                                                                                                                                                              
+$termcon termflag=0 t_nstep=1000                                                                                                                                                                        
+$end                                                                                                                                                                                                    
+$analysis nstat=1000 cohesive kinetic potential heatcapacity $end                                                                                                                                       
+$traject ntraj=1 tflag1=0                                                                                                                                                                               
+iadjtemp=2 vfreq=0.01                                                                                                                                                                                   
+$end                                                                                                                                                                                                    
+$data                                                                                                                                                                                                   
+nmol=1                                                                                                                                                                                                  
+natom=20 initx=1 initp=1                                                                                                                                                                                
+0 1                                                                                                                                                                                                     
+6.0                                                                                                                                                                                                     
+ 20  al 27.0                                                                                                                                                                                            
+$end                                                                                                                                                                                                    
+$comxx                                                                                                                                                                                                  
+ 0.0 0.0 0.0                                                                                                                                                                                            
+$end                                                                                                                                                                                                    
+ --------------------------------------------------------------------------
+ Potential information
+ --------------------------------------------------------------------------
+ POTFLAG =            0
+ Using the POTLIB MM-HO-1 interface
+ REPFLAG=            0
+ The adiabatic representation will be used.
+ --------------------------------------------------------------------------
+ Integrator information
+ --------------------------------------------------------------------------
+ INTFLAG =            1
+ Using the 4th-order Runge-Kutta integrator
+ with time step    1.00000000000000       fs
+ WARNING: You chose to remove CoM in Anderson thermostat, which is not conserved.
+ WARNING: You chose to keep angular momentrum in Anderson thermostat, which is not conserved.
+ 
+ --------------------------------------------------------------------------
+ Periodic and cell information
+ --------------------------------------------------------------------------
+ Doing a            1  AG calculation
+ The simulation is in a cubic cell with a =   0.10000000E+03 A
+ The initial volume of the cell =   0.10000000E+07 A^3
+ 
+ --------------------------------------------------------------------------
+ Random number generator information
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ Electronic surfaces
+ --------------------------------------------------------------------------
+ Initial electronic suface =            1
+ Initial condition prepared from electronic  surface          1
+ Number of electronic surfaces =            1
+ METHFLAG = 0:  Single surface propagation
+ Using traditional Hessian for initial normal mode analysis
+ TRAPZ is not used for the dynamics
+ 
+ --------------------------------------------------------------------------
+ Atom group (AG) specification
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ AG            1
+ --------------------------------------------------------------------------
+ This AG has         20 atoms (atoms          1 to         20
+ )
+ Initial conditions prepared using INITx =          1 and INITp =          1
+ Generate random spherical clusters of radius      6.00000  A
+     # symb  mass (amu)
+     1   al    27.00000
+     2   al    27.00000
+     3   al    27.00000
+     4   al    27.00000
+     5   al    27.00000
+     6   al    27.00000
+     7   al    27.00000
+     8   al    27.00000
+     9   al    27.00000
+    10   al    27.00000
+    11   al    27.00000
+    12   al    27.00000
+    13   al    27.00000
+    14   al    27.00000
+    15   al    27.00000
+    16   al    27.00000
+    17   al    27.00000
+    18   al    27.00000
+    19   al    27.00000
+    20   al    27.00000
+ Target temperature for random thermal distribution is    400.00000  K
+ 
+ Vibrational state determined otherwise
+ Rotational state (energy) randomly decided
+ --------------------------------------------------------------------------
+ AG initial orientation and translation motion
+ --------------------------------------------------------------------------
+ Single AG simulation. No orientation
+ --------------------------------------------------------------------------
+ Trajectory control flags
+ --------------------------------------------------------------------------
+ Running            1  trajectories
+ No special options for tflag1
+ Remove CoM motion every step
+ Move the CoM back to origin every step
+ Translation momentum will be removed before entering DRIVE.
+ Overall CoM angular momentum will be removed before entering DRIVE.
+ 
+ --------------------------------------------------------------------------
+ Termination condition information
+ --------------------------------------------------------------------------
+ TERMFLAG = 0:  Fixed number of steps per trajectory
+ Maximum number of steps per trajectory is            1000
+ Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+ 
+ --------------------------------------------------------------------------
+ Output write to units:
+ --------------------------------------------------------------------------
+ OUTFLAG=          4: Write output to units
+  specified by user:
+          10          11          20          21
+ Print out maximum information
+ Print general information every          100  steps
+ NVT ensemble
+ Collision frequency is   2.750397438721461E-005  1/fs
+ Andersen thermostat. Collision frequency is   0.10000000E-01 1/fs
+ 
+...exiting READIN...
+
+...entering PREMOL...
+
+ Precomputing info for AG            1
+ ------------------------------
+ Nothing to do...
+ 
+...exiting PREMOL...
+
+ CPU time in PREMOL is    0.00013 s
+
+ ***TRAJECTORY            1  OUT OF            1 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 1:  Initial coordinates are randomly determined in a sphere
+ Structure randomly generated for AG            1
+    al     0.00000     0.00000     0.00000
+    al     0.00000     0.00000     3.33755
+    al         NaN         NaN    61.84722
+    al         NaN         NaN  4068.18205
+    al         NaN         NaN   -87.90331
+    al         NaN         NaN  -508.10368
+    al         NaN         NaN  1022.30375
+    al         NaN         NaN931765.45561
+    al         NaN         NaN 13366.42398
+    al         NaN         NaN-17232.35108
+    al         NaN         NaN -6559.48683
+    al         NaN         NaN-52248.46721
+    al         NaN         NaN -1399.61528
+    al         NaN         NaN 49221.31931
+    al         NaN         NaN************
+    al         NaN         NaN    97.41963
+    al         NaN         NaN     9.92045
+    al     0.00000     0.00000    -3.26698
+    al         NaN         NaN   -23.85213
+    al         NaN         NaN188348.16975
+ Placing CoM at origin
+ 
+ INITp = 1:  Generating initial velocities from a random thermal distribution
+     1  49216.8146     -4.8356      8.2070      4.9565
+     2  49216.8146      6.8903     10.2905      0.3001
+     3  49216.8146    -12.7870     16.2894      7.8195
+     4  49216.8146     -0.4261      9.6719     -1.1880
+     5  49216.8146      2.4575      0.6709     -6.1245
+     6  49216.8146     -1.0006     -8.5873      2.5614
+     7  49216.8146     -2.4638      8.6249     10.5022
+     8  49216.8146      6.8475    -11.7075      4.8134
+     9  49216.8146      3.7500      1.3453     -0.0307
+    10  49216.8146     11.5814     -8.8938      2.8992
+    11  49216.8146      8.2838     -3.5373      0.2611
+    12  49216.8146      2.1328     -9.9121     -6.6931
+    13  49216.8146     10.8872      1.7287      1.7598
+    14  49216.8146      9.9367     -0.7629      6.0721
+    15  49216.8146    -10.6325      6.3269      2.6068
+    16  49216.8146      5.3378     -2.3966      3.9644
+    17  49216.8146      1.0448     -1.5255     -2.2141
+    18  49216.8146      6.6758      0.6219      4.7254
+    19  49216.8146      3.0497     -4.7381      6.1771
+    20  49216.8146      7.0174     -7.7834     14.3526
+ Desired temp    =    400.00000  K
+ 
+ Removed CoM motion
+ Calculated temp =    277.43065  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove          NaN  au
+ Overall angular motion removed
+ Calculated temp =          NaN  K
+ Total angular momentum after remove          NaN  au
+ 
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al               NaN               NaN               NaN
+     2   al               NaN               NaN               NaN
+     3   al               NaN               NaN               NaN
+     4   al               NaN               NaN               NaN
+     5   al               NaN               NaN               NaN
+     6   al               NaN               NaN               NaN
+     7   al               NaN               NaN               NaN
+     8   al               NaN               NaN               NaN
+     9   al               NaN               NaN               NaN
+    10   al               NaN               NaN               NaN
+    11   al               NaN               NaN               NaN
+    12   al               NaN               NaN               NaN
+    13   al               NaN               NaN               NaN
+    14   al               NaN               NaN               NaN
+    15   al               NaN               NaN               NaN
+    16   al               NaN               NaN               NaN
+    17   al               NaN               NaN               NaN
+    18   al               NaN               NaN               NaN
+    19   al               NaN               NaN               NaN
+    20   al               NaN               NaN               NaN
+ 
+ Info for this AG only
+ Initial kinetic energy  =          NaN  eV
+ Initial potential energy=          NaN  eV
+ Initial total energy    =          NaN  eV
+ Initial temp            =          NaN  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al               NaN               NaN               NaN
+     2   al               NaN               NaN               NaN
+     3   al               NaN               NaN               NaN
+     4   al               NaN               NaN               NaN
+     5   al               NaN               NaN               NaN
+     6   al               NaN               NaN               NaN
+     7   al               NaN               NaN               NaN
+     8   al               NaN               NaN               NaN
+     9   al               NaN               NaN               NaN
+    10   al               NaN               NaN               NaN
+    11   al               NaN               NaN               NaN
+    12   al               NaN               NaN               NaN
+    13   al               NaN               NaN               NaN
+    14   al               NaN               NaN               NaN
+    15   al               NaN               NaN               NaN
+    16   al               NaN               NaN               NaN
+    17   al               NaN               NaN               NaN
+    18   al               NaN               NaN               NaN
+    19   al               NaN               NaN               NaN
+    20   al               NaN               NaN               NaN
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to         44.46721    31.31788    42.67451  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove                  NaN  au
+ Initial kinetic energy     =                  NaN  eV
+ Initial potential energy   =                  NaN  eV
+ Initial total energy       =                  NaN  eV
+ Initial temp               =                  NaN  K
+ Total angular momentum     =                  NaN  au
+ 
+ 
+ Total degrees of freedom:           54
+ Vibrational degrees of freedom:           54
+ Initial structure of trajectory:            1
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+ 
+ Initial momenta of trajectory:            1
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       100.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       200.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       300.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       400.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       500.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       600.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       700.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       800.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+       900.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+      1000.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+ 
+ Final information for trajectory           1
+      1000.00         NaN             NaN             NaN             NaN   0.0000000       0.0000000       0.0000000       0.0000000       0.0000000                 NaN             NaN
+ 
+       Lowest potential energy (eV):                 NaN
+ Lowest energy structure (A):
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+
+      Highest potential energy (eV):                 NaN
+Highest energy structure (A):
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000***************
+   al*********************************************
+   al***************      0.0000000      0.0000000
+   al      0.0000000******************************
+   al***************      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+   al      0.0000000      0.0000000      0.0000000
+ 
+ Final structure (A):
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+   al            NaN            NaN            NaN
+ Final momenta (au):
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+   al     27.0000000            NaN            NaN            NaN
+ Total angular momentum   =                  NaN  au
+  Thermal properties at temperature                  NaN statistic on          0 steps
+      Potential energy minimum (eV):                 NaN
+ No enough steps to average on properties
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.1 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =                NaN eV
+                  Final total energy   =                NaN eV
+                    Converged to       =                NaN eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =                NaN au
+                  Final angular mom.   =                NaN au
+                     Converged to      =                NaN au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:           20
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         2        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            3
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            4
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         4        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            5
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         5        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            6
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         6        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            7
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         7        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            8
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         8        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment            9
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         9        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           10
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        10        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           11
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        11        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           12
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        12        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           13
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        13        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           14
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        14        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           15
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        15        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           16
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        16        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           17
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        17        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           18
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        18        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           19
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        19        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Analyzing fragment           20
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1        20        al           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     27.000000           NaN           NaN           NaN
+        2     27.000000           NaN           NaN           NaN
+        3     27.000000           NaN           NaN           NaN
+        4     27.000000           NaN           NaN           NaN
+        5     27.000000           NaN           NaN           NaN
+        6     27.000000           NaN           NaN           NaN
+        7     27.000000           NaN           NaN           NaN
+        8     27.000000           NaN           NaN           NaN
+        9     27.000000           NaN           NaN           NaN
+       10     27.000000           NaN           NaN           NaN
+       11     27.000000           NaN           NaN           NaN
+       12     27.000000           NaN           NaN           NaN
+       13     27.000000           NaN           NaN           NaN
+       14     27.000000           NaN           NaN           NaN
+       15     27.000000           NaN           NaN           NaN
+       16     27.000000           NaN           NaN           NaN
+       17     27.000000           NaN           NaN           NaN
+       18     27.000000           NaN           NaN           NaN
+       19     27.000000           NaN           NaN           NaN
+       20     27.000000           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1           NaN           NaN           NaN           NaN
+        2           NaN           NaN           NaN           NaN
+        3           NaN           NaN           NaN           NaN
+        4           NaN           NaN           NaN           NaN
+        5           NaN           NaN           NaN           NaN
+        6           NaN           NaN           NaN           NaN
+        7           NaN           NaN           NaN           NaN
+        8           NaN           NaN           NaN           NaN
+        9           NaN           NaN           NaN           NaN
+       10           NaN           NaN           NaN           NaN
+       11           NaN           NaN           NaN           NaN
+       12           NaN           NaN           NaN           NaN
+       13           NaN           NaN           NaN           NaN
+       14           NaN           NaN           NaN           NaN
+       15           NaN           NaN           NaN           NaN
+       16           NaN           NaN           NaN           NaN
+       17           NaN           NaN           NaN           NaN
+       18           NaN           NaN           NaN           NaN
+       19           NaN           NaN           NaN           NaN
+       20           NaN           NaN           NaN           NaN
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2           NaN           NaN           NaN           NaN           NaN
+     1    3           NaN           NaN           NaN           NaN           NaN
+     1    4           NaN           NaN           NaN           NaN           NaN
+     1    5           NaN           NaN           NaN           NaN           NaN
+     1    6           NaN           NaN           NaN           NaN           NaN
+     1    7           NaN           NaN           NaN           NaN           NaN
+     1    8           NaN           NaN           NaN           NaN           NaN
+     1    9           NaN           NaN           NaN           NaN           NaN
+     1   10           NaN           NaN           NaN           NaN           NaN
+     1   11           NaN           NaN           NaN           NaN           NaN
+     1   12           NaN           NaN           NaN           NaN           NaN
+     1   13           NaN           NaN           NaN           NaN           NaN
+     1   14           NaN           NaN           NaN           NaN           NaN
+     1   15           NaN           NaN           NaN           NaN           NaN
+     1   16           NaN           NaN           NaN           NaN           NaN
+     1   17           NaN           NaN           NaN           NaN           NaN
+     1   18           NaN           NaN           NaN           NaN           NaN
+     1   19           NaN           NaN           NaN           NaN           NaN
+     1   20           NaN           NaN           NaN           NaN           NaN
+     2    3           NaN           NaN           NaN           NaN           NaN
+     2    4           NaN           NaN           NaN           NaN           NaN
+     2    5           NaN           NaN           NaN           NaN           NaN
+     2    6           NaN           NaN           NaN           NaN           NaN
+     2    7           NaN           NaN           NaN           NaN           NaN
+     2    8           NaN           NaN           NaN           NaN           NaN
+     2    9           NaN           NaN           NaN           NaN           NaN
+     2   10           NaN           NaN           NaN           NaN           NaN
+     2   11           NaN           NaN           NaN           NaN           NaN
+     2   12           NaN           NaN           NaN           NaN           NaN
+     2   13           NaN           NaN           NaN           NaN           NaN
+     2   14           NaN           NaN           NaN           NaN           NaN
+     2   15           NaN           NaN           NaN           NaN           NaN
+     2   16           NaN           NaN           NaN           NaN           NaN
+     2   17           NaN           NaN           NaN           NaN           NaN
+     2   18           NaN           NaN           NaN           NaN           NaN
+     2   19           NaN           NaN           NaN           NaN           NaN
+     2   20           NaN           NaN           NaN           NaN           NaN
+     3    4           NaN           NaN           NaN           NaN           NaN
+     3    5           NaN           NaN           NaN           NaN           NaN
+     3    6           NaN           NaN           NaN           NaN           NaN
+     3    7           NaN           NaN           NaN           NaN           NaN
+     3    8           NaN           NaN           NaN           NaN           NaN
+     3    9           NaN           NaN           NaN           NaN           NaN
+     3   10           NaN           NaN           NaN           NaN           NaN
+     3   11           NaN           NaN           NaN           NaN           NaN
+     3   12           NaN           NaN           NaN           NaN           NaN
+     3   13           NaN           NaN           NaN           NaN           NaN
+     3   14           NaN           NaN           NaN           NaN           NaN
+     3   15           NaN           NaN           NaN           NaN           NaN
+     3   16           NaN           NaN           NaN           NaN           NaN
+     3   17           NaN           NaN           NaN           NaN           NaN
+     3   18           NaN           NaN           NaN           NaN           NaN
+     3   19           NaN           NaN           NaN           NaN           NaN
+     3   20           NaN           NaN           NaN           NaN           NaN
+     4    5           NaN           NaN           NaN           NaN           NaN
+     4    6           NaN           NaN           NaN           NaN           NaN
+     4    7           NaN           NaN           NaN           NaN           NaN
+     4    8           NaN           NaN           NaN           NaN           NaN
+     4    9           NaN           NaN           NaN           NaN           NaN
+     4   10           NaN           NaN           NaN           NaN           NaN
+     4   11           NaN           NaN           NaN           NaN           NaN
+     4   12           NaN           NaN           NaN           NaN           NaN
+     4   13           NaN           NaN           NaN           NaN           NaN
+     4   14           NaN           NaN           NaN           NaN           NaN
+     4   15           NaN           NaN           NaN           NaN           NaN
+     4   16           NaN           NaN           NaN           NaN           NaN
+     4   17           NaN           NaN           NaN           NaN           NaN
+     4   18           NaN           NaN           NaN           NaN           NaN
+     4   19           NaN           NaN           NaN           NaN           NaN
+     4   20           NaN           NaN           NaN           NaN           NaN
+     5    6           NaN           NaN           NaN           NaN           NaN
+     5    7           NaN           NaN           NaN           NaN           NaN
+     5    8           NaN           NaN           NaN           NaN           NaN
+     5    9           NaN           NaN           NaN           NaN           NaN
+     5   10           NaN           NaN           NaN           NaN           NaN
+     5   11           NaN           NaN           NaN           NaN           NaN
+     5   12           NaN           NaN           NaN           NaN           NaN
+     5   13           NaN           NaN           NaN           NaN           NaN
+     5   14           NaN           NaN           NaN           NaN           NaN
+     5   15           NaN           NaN           NaN           NaN           NaN
+     5   16           NaN           NaN           NaN           NaN           NaN
+     5   17           NaN           NaN           NaN           NaN           NaN
+     5   18           NaN           NaN           NaN           NaN           NaN
+     5   19           NaN           NaN           NaN           NaN           NaN
+     5   20           NaN           NaN           NaN           NaN           NaN
+     6    7           NaN           NaN           NaN           NaN           NaN
+     6    8           NaN           NaN           NaN           NaN           NaN
+     6    9           NaN           NaN           NaN           NaN           NaN
+     6   10           NaN           NaN           NaN           NaN           NaN
+     6   11           NaN           NaN           NaN           NaN           NaN
+     6   12           NaN           NaN           NaN           NaN           NaN
+     6   13           NaN           NaN           NaN           NaN           NaN
+     6   14           NaN           NaN           NaN           NaN           NaN
+     6   15           NaN           NaN           NaN           NaN           NaN
+     6   16           NaN           NaN           NaN           NaN           NaN
+     6   17           NaN           NaN           NaN           NaN           NaN
+     6   18           NaN           NaN           NaN           NaN           NaN
+     6   19           NaN           NaN           NaN           NaN           NaN
+     6   20           NaN           NaN           NaN           NaN           NaN
+     7    8           NaN           NaN           NaN           NaN           NaN
+     7    9           NaN           NaN           NaN           NaN           NaN
+     7   10           NaN           NaN           NaN           NaN           NaN
+     7   11           NaN           NaN           NaN           NaN           NaN
+     7   12           NaN           NaN           NaN           NaN           NaN
+     7   13           NaN           NaN           NaN           NaN           NaN
+     7   14           NaN           NaN           NaN           NaN           NaN
+     7   15           NaN           NaN           NaN           NaN           NaN
+     7   16           NaN           NaN           NaN           NaN           NaN
+     7   17           NaN           NaN           NaN           NaN           NaN
+     7   18           NaN           NaN           NaN           NaN           NaN
+     7   19           NaN           NaN           NaN           NaN           NaN
+     7   20           NaN           NaN           NaN           NaN           NaN
+     8    9           NaN           NaN           NaN           NaN           NaN
+     8   10           NaN           NaN           NaN           NaN           NaN
+     8   11           NaN           NaN           NaN           NaN           NaN
+     8   12           NaN           NaN           NaN           NaN           NaN
+     8   13           NaN           NaN           NaN           NaN           NaN
+     8   14           NaN           NaN           NaN           NaN           NaN
+     8   15           NaN           NaN           NaN           NaN           NaN
+     8   16           NaN           NaN           NaN           NaN           NaN
+     8   17           NaN           NaN           NaN           NaN           NaN
+     8   18           NaN           NaN           NaN           NaN           NaN
+     8   19           NaN           NaN           NaN           NaN           NaN
+     8   20           NaN           NaN           NaN           NaN           NaN
+     9   10           NaN           NaN           NaN           NaN           NaN
+     9   11           NaN           NaN           NaN           NaN           NaN
+     9   12           NaN           NaN           NaN           NaN           NaN
+     9   13           NaN           NaN           NaN           NaN           NaN
+     9   14           NaN           NaN           NaN           NaN           NaN
+     9   15           NaN           NaN           NaN           NaN           NaN
+     9   16           NaN           NaN           NaN           NaN           NaN
+     9   17           NaN           NaN           NaN           NaN           NaN
+     9   18           NaN           NaN           NaN           NaN           NaN
+     9   19           NaN           NaN           NaN           NaN           NaN
+     9   20           NaN           NaN           NaN           NaN           NaN
+    10   11           NaN           NaN           NaN           NaN           NaN
+    10   12           NaN           NaN           NaN           NaN           NaN
+    10   13           NaN           NaN           NaN           NaN           NaN
+    10   14           NaN           NaN           NaN           NaN           NaN
+    10   15           NaN           NaN           NaN           NaN           NaN
+    10   16           NaN           NaN           NaN           NaN           NaN
+    10   17           NaN           NaN           NaN           NaN           NaN
+    10   18           NaN           NaN           NaN           NaN           NaN
+    10   19           NaN           NaN           NaN           NaN           NaN
+    10   20           NaN           NaN           NaN           NaN           NaN
+    11   12           NaN           NaN           NaN           NaN           NaN
+    11   13           NaN           NaN           NaN           NaN           NaN
+    11   14           NaN           NaN           NaN           NaN           NaN
+    11   15           NaN           NaN           NaN           NaN           NaN
+    11   16           NaN           NaN           NaN           NaN           NaN
+    11   17           NaN           NaN           NaN           NaN           NaN
+    11   18           NaN           NaN           NaN           NaN           NaN
+    11   19           NaN           NaN           NaN           NaN           NaN
+    11   20           NaN           NaN           NaN           NaN           NaN
+    12   13           NaN           NaN           NaN           NaN           NaN
+    12   14           NaN           NaN           NaN           NaN           NaN
+    12   15           NaN           NaN           NaN           NaN           NaN
+    12   16           NaN           NaN           NaN           NaN           NaN
+    12   17           NaN           NaN           NaN           NaN           NaN
+    12   18           NaN           NaN           NaN           NaN           NaN
+    12   19           NaN           NaN           NaN           NaN           NaN
+    12   20           NaN           NaN           NaN           NaN           NaN
+    13   14           NaN           NaN           NaN           NaN           NaN
+    13   15           NaN           NaN           NaN           NaN           NaN
+    13   16           NaN           NaN           NaN           NaN           NaN
+    13   17           NaN           NaN           NaN           NaN           NaN
+    13   18           NaN           NaN           NaN           NaN           NaN
+    13   19           NaN           NaN           NaN           NaN           NaN
+    13   20           NaN           NaN           NaN           NaN           NaN
+    14   15           NaN           NaN           NaN           NaN           NaN
+    14   16           NaN           NaN           NaN           NaN           NaN
+    14   17           NaN           NaN           NaN           NaN           NaN
+    14   18           NaN           NaN           NaN           NaN           NaN
+    14   19           NaN           NaN           NaN           NaN           NaN
+    14   20           NaN           NaN           NaN           NaN           NaN
+    15   16           NaN           NaN           NaN           NaN           NaN
+    15   17           NaN           NaN           NaN           NaN           NaN
+    15   18           NaN           NaN           NaN           NaN           NaN
+    15   19           NaN           NaN           NaN           NaN           NaN
+    15   20           NaN           NaN           NaN           NaN           NaN
+    16   17           NaN           NaN           NaN           NaN           NaN
+    16   18           NaN           NaN           NaN           NaN           NaN
+    16   19           NaN           NaN           NaN           NaN           NaN
+    16   20           NaN           NaN           NaN           NaN           NaN
+    17   18           NaN           NaN           NaN           NaN           NaN
+    17   19           NaN           NaN           NaN           NaN           NaN
+    17   20           NaN           NaN           NaN           NaN           NaN
+    18   19           NaN           NaN           NaN           NaN           NaN
+    18   20           NaN           NaN           NaN           NaN           NaN
+    19   20           NaN           NaN           NaN           NaN           NaN
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ CPU time for all trajectories is                  0.1 s or                  0.1 s per trajectory.
+
+ Calculation ended on 01/17/2025 at 19:29:31  
+Well done!

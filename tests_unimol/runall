@@ -1,0 +1,124 @@
+#!/bin/sh
+## current directory
+crd=`pwd` 
+cd ..
+cup=`pwd`
+cd src/
+echo "Clean up previous compilation"
+gmake realclean
+echo "Compile NP-B potential"
+gmake POT=NP-Bd-v3
+echo "Compile NH3 potential"
+gmake POT=nh3potg-new
+echo "Compile HBr potential"
+gmake POT=HBrpot
+#echo "Compile CH2BrCl potential"
+#gmake POT=CH2BrClpotders 
+#gmake POT=BrCH2Cl-openmp 
+echo "Compile HN2 potential"
+gmake POT=HN2
+echo "Compile Phenol potential"
+gmake POT=phoh_aprp
+#echo "Compile Thioanisole potential"
+#gmake POT=phsch3
+cd $crd
+ant=$cup/exe/ANT-NP-Bd-v3.x.opt
+#for loop in $ls Al*.in
+for loop in $(ls Al*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+	echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+done
+##
+ant=$cup/exe/ANT-HBrpot.x.opt
+#for loop in $ls HBr-*.in
+for loop in $(ls HBr-*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+done
+## NH3
+ant=$cup/exe/ANT-nh3potg-new.x.opt
+#for loop in $ls nh3*.in
+for loop in $(ls nh3*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+	echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.29 output/$loop.29
+done
+##
+#ant=$cup/exe/ANT-BrCH2Cl-openmp.x.opt
+#for loop in $ls CH2BrCl*.in
+#for loop in $(ls CH2BrCl*.in | sed -e 's/\.[a-zA-Z]*$//')
+#do 
+#        echo "Input:  "$loop
+#  $ant < $loop.in > output/$loop.out
+#  mv fort.10 output/$loop.10
+#  mv fort.11 output/$loop.11
+#  mv fort.20 output/$loop.20
+#  mv fort.21 output/$loop.21
+#  mv fort.22 output/$loop.22
+#  mv fort.23 output/$loop.23
+#done
+##
+ant=$cup/exe/ANT-HN2.x.opt
+#for loop in $ls HN2*.in
+for loop in $(ls HN2*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.34 output/$loop.34
+done
+##
+ant=$cup/exe/ANT-phoh_aprp.x.opt
+#for loop in $ls phoh*.in
+for loop in $(ls phoh*.in | sed -e 's/\.[a-zA-Z]*$//')
+do 
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.22 output/$loop.22
+  mv fort.221 output/$loop.221 
+  mv fort.222 output/$loop.222 
+  mv fort.223 output/$loop.223 
+done
+##
+#ant=$cup/exe/ANT-phsch3.x.opt
+#for loop in $(ls thioanisole*.in | sed -e 's/\.[a-zA-Z]*$//')
+#do
+#        echo "Input:  "$loop
+#  $ant < $loop.in > output/$loop.out
+#  mv fort.10 output/$loop.10
+#  mv fort.11 output/$loop.11
+#  mv fort.20 output/$loop.20
+#  mv fort.21 output/$loop.21
+#  mv fort.22 output/$loop.22
+#  mv fort.23 output/$loop.23
+#  mv fort.27 output/$loop.27
+#  mv fort.221 output/$loop.221
+#  mv fort.222 output/$loop.222
+#  mv fort.223 output/$loop.223
+#done
+
+rm -rf fort.*
+
+./comp.sh

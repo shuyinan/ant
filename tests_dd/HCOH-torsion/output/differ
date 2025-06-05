@@ -1,0 +1,255 @@
+1c1
+< Thu Jul 13 21:03:08 CDT 2017
+---
+> Wed Mar  9 07:36:41 CST 2016
+6,7c6,7
+<  **                          Version 2017                            **
+<  **                         July 13, 2017                            **
+---
+>  **                          Version 2016                            **
+>  **                         March 9, 2016                            **
+14c14
+<  Calculation run on 07/13/2017 at 21:03:08  
+---
+>  Calculation run on 03/09/2016 at 07:36:41  
+51a52,53
+>  ERROR: Fixed energy for each mode must use 
+>  vibsel=4, 5, 6, or 7
+88a91
+>  Using the mTRAPZ method
+148c151
+<  CPU time in PREMOL is    0.00300 s
+---
+>  CPU time in PREMOL is    0.00200 s
+201c204
+<          0.10     3701.95  0.95702814      0.44297187       1.4000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3701.9459      0.43158373E-04
+---
+>          0.10     3701.95  0.95702814      0.44297187       1.4000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3701.9459       0.0000000    
+207c210
+<   Thermal properties at temperature        1874.17995576 statistic on         78 steps
+---
+>   Thermal properties at temperature        1874.17995577 statistic on         78 steps
+213c216
+<  CPU time for this trajectory is                  0.3 s
+---
+>  CPU time for this trajectory is                  0.1 s
+222c225
+<                     Converged to       =     6.43604423E-04 eV
+---
+>                     Converged to       =     6.43604436E-04 eV
+226,227c229,230
+<                   Final angular mom.   =         0.02370293 au
+<                      Converged to      =     2.37029289E-02 au
+---
+>                   Final angular mom.   =         0.02370292 au
+>                      Converged to      =     2.37029237E-02 au
+301,302c304,305
+<        500.10     2411.90  0.62352535      0.77656783       1.4000932       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       1806.5921       1030.2492    
+<   Thermal properties at temperature        1806.59208104 statistic on       4999 steps
+---
+>        500.10     2411.90  0.62352535      0.77656784       1.4000932       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       1806.5921       1030.2492    
+>   Thermal properties at temperature        1806.59207949 statistic on       4999 steps
+308c311
+<  CPU time for this trajectory is                  9.7 s
+---
+>  CPU time for this trajectory is                  4.2 s
+316,317c319,320
+<                   Final total energy   =         1.40009319 eV
+<                     Converged to       =     9.31862667E-05 eV
+---
+>                   Final total energy   =         1.40009318 eV
+>                     Converged to       =     9.31847088E-05 eV
+321,322c324,325
+<                   Final angular mom.   =         0.23746278 au
+<                      Converged to      =     2.37462781E-01 au
+---
+>                   Final angular mom.   =         0.23746262 au
+>                      Converged to      =     2.37462623E-01 au
+389c392
+<          0.10     3704.95  0.95780475      0.44219509       1.3999998       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3704.9499      0.43158373E-04
+---
+>          0.10     3704.95  0.95780475      0.44219509       1.3999998       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3704.9499       0.0000000    
+395c398
+<   Thermal properties at temperature        1814.93161257 statistic on       2229 steps
+---
+>   Thermal properties at temperature        1814.93161140 statistic on       2229 steps
+401c404
+<  CPU time for this trajectory is                  4.4 s
+---
+>  CPU time for this trajectory is                  1.9 s
+410c413
+<                     Converged to       =     6.95882071E-04 eV
+---
+>                     Converged to       =     6.95881406E-04 eV
+414,415c417,418
+<                   Final angular mom.   =         0.03499388 au
+<                      Converged to      =     3.49938794E-02 au
+---
+>                   Final angular mom.   =         0.03499389 au
+>                      Converged to      =     3.49938942E-02 au
+482c485
+<          0.10     3702.41  0.95714734      0.44285337       1.4000007       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3702.4070      0.43158373E-04
+---
+>          0.10     3702.41  0.95714734      0.44285337       1.4000007       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3702.4070       0.0000000    
+488c491
+<   Thermal properties at temperature        1738.98341753 statistic on         88 steps
+---
+>   Thermal properties at temperature        1738.98341755 statistic on         88 steps
+494c497
+<  CPU time for this trajectory is                  0.3 s
+---
+>  CPU time for this trajectory is                  0.1 s
+503c506
+<                     Converged to       =    -7.07396503E-05 eV
+---
+>                     Converged to       =    -7.07396249E-05 eV
+507,508c510,511
+<                   Final angular mom.   =         0.02364344 au
+<                      Converged to      =     2.36434399E-02 au
+---
+>                   Final angular mom.   =         0.02364343 au
+>                      Converged to      =     2.36434312E-02 au
+581c584
+<   Thermal properties at temperature        1902.15132839 statistic on        230 steps
+---
+>   Thermal properties at temperature        1902.15132838 statistic on        230 steps
+587c590
+<  CPU time for this trajectory is                  0.5 s
+---
+>  CPU time for this trajectory is                  0.2 s
+596c599
+<                     Converged to       =     2.32807848E-05 eV
+---
+>                     Converged to       =     2.32807574E-05 eV
+601c604
+<                      Converged to      =     4.28360480E-02 au
+---
+>                      Converged to      =     4.28360508E-02 au
+674c677
+<   Thermal properties at temperature        1826.38871808 statistic on        575 steps
+---
+>   Thermal properties at temperature        1826.38871757 statistic on        575 steps
+680c683
+<  CPU time for this trajectory is                  1.2 s
+---
+>  CPU time for this trajectory is                  0.5 s
+689c692
+<                     Converged to       =     1.00575677E-03 eV
+---
+>                     Converged to       =     1.00575654E-03 eV
+693,694c696,697
+<                   Final angular mom.   =         0.04789777 au
+<                      Converged to      =     4.78977720E-02 au
+---
+>                   Final angular mom.   =         0.04789776 au
+>                      Converged to      =     4.78977604E-02 au
+763c766
+<  negative Delta_V  -3.953020387383325E-003
+---
+>  negative Delta_V  -3.953020383959911E-003
+768,769c771,772
+<        134.50     1407.50  0.36386726       1.0361790       1.4000463       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       1800.9605       713.66059    
+<   Thermal properties at temperature        1800.96051612 statistic on       1343 steps
+---
+>        134.50     1407.50  0.36386725       1.0361790       1.4000463       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       1800.9605       713.66059    
+>   Thermal properties at temperature        1800.96051675 statistic on       1343 steps
+775c778
+<  CPU time for this trajectory is                  2.7 s
+---
+>  CPU time for this trajectory is                  1.2 s
+784c787
+<                     Converged to       =     4.62685138E-05 eV
+---
+>                     Converged to       =     4.62691411E-05 eV
+788,789c791,792
+<                   Final angular mom.   =         0.07385506 au
+<                      Converged to      =     7.38550625E-02 au
+---
+>                   Final angular mom.   =         0.07385511 au
+>                      Converged to      =     7.38551130E-02 au
+860c863
+<  negative Delta_V  -5.602184566974717E-003
+---
+>  negative Delta_V  -5.602184547535742E-003
+867,868c870,871
+<         78.00      269.03  0.69550981E-01   1.3302692       1.3998202       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       1794.6338       875.39013    
+<   Thermal properties at temperature        1794.63379474 statistic on        778 steps
+---
+>         78.00      269.03  0.69550980E-01   1.3302692       1.3998202       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       1794.6338       875.39013    
+>   Thermal properties at temperature        1794.63379397 statistic on        778 steps
+874c877
+<  CPU time for this trajectory is                  1.6 s
+---
+>  CPU time for this trajectory is                  0.7 s
+883c886
+<                     Converged to       =    -1.79834047E-04 eV
+---
+>                     Converged to       =    -1.79834390E-04 eV
+887,888c890,891
+<                   Final angular mom.   =         0.16794021 au
+<                      Converged to      =     1.67940212E-01 au
+---
+>                   Final angular mom.   =         0.16794025 au
+>                      Converged to      =     1.67940254E-01 au
+961c964
+<   Thermal properties at temperature        1862.62974284 statistic on        712 steps
+---
+>   Thermal properties at temperature        1862.62974357 statistic on        712 steps
+967c970
+<  CPU time for this trajectory is                  1.5 s
+---
+>  CPU time for this trajectory is                  0.6 s
+976c979
+<                     Converged to       =     1.22660765E-04 eV
+---
+>                     Converged to       =     1.22661180E-04 eV
+980,981c983,984
+<                   Final angular mom.   =         0.04069728 au
+<                      Converged to      =     4.06972773E-02 au
+---
+>                   Final angular mom.   =         0.04069730 au
+>                      Converged to      =     4.06972995E-02 au
+1048c1051
+<          0.10     3704.91  0.95779389      0.44220634       1.4000002       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3704.9079      0.43158373E-04
+---
+>          0.10     3704.91  0.95779389      0.44220634       1.4000002       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       3704.9079       0.0000000    
+1050c1053
+<  negative Delta_V  -1.458424091721769E-003
+---
+>  negative Delta_V  -1.458423909570496E-003
+1056c1059
+<   Thermal properties at temperature        1754.54828898 statistic on        255 steps
+---
+>   Thermal properties at temperature        1754.54828892 statistic on        255 steps
+1062c1065
+<  CPU time for this trajectory is                  0.5 s
+---
+>  CPU time for this trajectory is                  0.2 s
+1071c1074
+<                     Converged to       =     4.28817091E-05 eV
+---
+>                     Converged to       =     4.28815986E-05 eV
+1075,1076c1078,1079
+<                   Final angular mom.   =         0.06228186 au
+<                      Converged to      =     6.22818589E-02 au
+---
+>                   Final angular mom.   =         0.06228189 au
+>                      Converged to      =     6.22818902E-02 au
+1092c1095
+<  CPU time for all trajectories is                 22.7 s or                  2.3 s per trajectory.
+---
+>  CPU time for all trajectories is                  9.7 s or                  1.0 s per trajectory.
+1094,1097c1097,1100
+< Time in tunneling code=      8.2407E+00
+< Time in brent code=          5.1990E-02
+< Time in cnsvangmom code=     7.1990E-02
+<  Calculation ended on 07/13/2017 at 21:03:31  
+---
+> Time in tunneling code=      2.4746E+00
+> Time in brent code=          1.7998E-02
+> Time in cnsvangmom code=     5.4991E-02
+>  Calculation ended on 03/09/2016 at 07:36:52  
+1099c1102
+< Thu Jul 13 21:03:31 CDT 2017
+---
+> Wed Mar  9 07:36:52 CST 2016

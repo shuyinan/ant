@@ -1,0 +1,41 @@
+# Input for the reactive collision between OH and H2
+# Initial structures for OH and H2 are local minima. 
+# Initial conditions are prepared with normal mode analysis.
+# States for vibration and rotation are randomly generated.
+# Two forming OH bonds are monitored.
+# Control Deck
+$control potflag=4 runkut4 nve temp0=1000.0
+ranseed=314159264 hstep0=0.5
+$end
+$output outflag=4
+10 11 20 21
+nprint=1000
+$end
+$cell cubic
+200.0 
+$end
+$surface nsurf0=1 nsurft=1 methflag=0 $end
+$termcon termflag=3 t_nstep=50000 termsteps=500
+# Monitor the bond forming between O and H
+nbondform=2
+1 3 1.20
+1 4 1.20
+$end
+# Reaction collision
+$rxcollision
+ stateselect
+$end
+$analysis nstat=1 cohesive kinetic potential heatcapacity $end
+$traject ntraj=2000 tflag1=0 taut=20.0 $end
+$data 
+nmol=2
+# fist AG
+natom=2 initx=0 initp=-1 vibselect=2
+0 2
+        O      16.00000000      0.98601589       0.00000000       0.00000000
+        H      1.00000000       0.00000000       0.00000000       0.00000000
+natom=2 initx=0 initp=-1 vibselect=2
+0 1
+        H      1.00000000       0.75598256       0.00000000       0.00000000
+        H      1.00000000       0.00000000       0.00000000       0.00000000
+$end

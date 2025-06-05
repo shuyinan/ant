@@ -1,0 +1,35 @@
+# Input for a fragmentation simulation for Al3
+# Initial conditions are prepared by equilibrium run
+# Control Deck
+$control potflag=0 runkut4 nvt temp0=3300.0
+ranseed=324159265 hstep0=2.0
+$end
+$output outflag=4
+10 11 20 21
+nprint=2000
+$end
+$cell cubic
+500.0
+$end
+$surface nsurf0=1 nsurft=1 methflag=0 $end
+$termcon termflag=7 t_stime=20000.0 n_frags=0
+bondbrthre=1.0 bondfmthre=1.0
+ nbondtype=1
+ Al Al 5.38168017855
+# Al Al 3.5
+# n_atomtypes=1
+# 13 1
+$end
+$analysis nstat=1000 cohesive kinetic potential heatcapacity $end
+$traject ntraj=100 tflag1=0 iadjtemp=3 ipicktrj=1 
+noreinitrot withrotineq keepangmom
+vfreq=1.0 itosave=10000 ieqtherm=1 sysfreq=0.05
+$end
+$data 
+nmol=1
+natom=3 initx=0 initp=-1 vibselect=2
+0 1
+        Al      26.98154000        .71463298       1.31587096        .00000000
+        Al      26.98154000      -1.49689417       -.03904517        .00000000
+        Al      26.98154000        .78226119      -1.27682579        .00000000
+$end

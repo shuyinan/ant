@@ -1,0 +1,911 @@
+ **********************************************************************
+ **                               ANT                                **
+ **              Adiabatic and Nonadiabatic Trajectories             **
+ **                                                                  **
+ **                          Version 2016                            **
+ **                         March 9, 2016                            **
+ **                                                                  **
+ **        J. Zheng, Z. H. Li, A. W. Jasper, D. A. Bonhommeau,       **
+ **   R. Valero, R. Meana-Paneda, S. L. Mielke, and D. G. Truhlar    **
+ **                      University of Minnesota                     **
+ **********************************************************************
+   
+ Calculation run on 03/09/2016 at 03:06:12  
+...entering READIN...
+
+ Your inputfile:
+$control potflag=6 nve                                                                                                                                                                                  
+hstep0=1.0d0  eps=1.d-9                                                                                                                                                                                 
+te0fixed=7.0d0                                                                                                                                                                                          
+deltate=0.01                                                                                                                                                                                            
+bulstointhack                                                                                                                                                                                           
+ranseed=123456789                                                                                                                                                                                       
+$end                                                                                                                                                                                                    
+$output outflag=4                                                                                                                                                                                       
+10 11 20 21                                                                                                                                                                                             
+nprint=1000 minprinticon                                                                                                                                                                                
+$end                                                                                                                                                                                                    
+$cell isolate                                                                                                                                                                                           
+$end                                                                                                                                                                                                    
+$surface nsurf0=8 nsurfi=1 nsurft=12 methflag=4                                                                                                                                                         
+ repflgi=0 cparam=1.0d0 $end                                                                                                                                                                            
+$termcon termflag=1 t_stime=50.d0                                                                                                                                                                       
+nbondbreak=1                                                                                                                                                                                            
+1 2  10.d0                                                                                                                                                                                              
+bondbrthre=10.d0                                                                                                                                                                                        
+$end                                                                                                                                                                                                    
+$analysis nstat=1 rbin=100.d0 $end                                                                                                                                                                      
+$traject ntraj=10 tflag1=0                                                                                                                                                                              
+keepangmom                                                                                                                                                                                              
+$end                                                                                                                                                                                                    
+$data                                                                                                                                                                                                   
+nmol=1                                                                                                                                                                                                  
+natom=2 initx=0 initp=-1 vibselect=1 vibdist=2                                                                                                                                                          
+0 1                                                                                                                                                                                                     
+   br  79.9040000        0.000000    0.000000   -.01767673                                                                                                                                              
+   h    1.0079400        0.000000    0.000000   1.40131474                                                                                                                                              
+vibstates                                                                                                                                                                                               
+0                                                                                                                                                                                                       
+$end                                                                                                                                                                                                    
+ Initial geometry is a local minimum
+ ERROR: Fixed energy for each mode must use 
+ vibsel=4, 5, 6, or 7
+ Choosing fixed initial total energy
+ Warning: currently only works for initial conditions prepared with normod analysis without other motions (trans. & rot.)
+ TE0 fixed to between   0.69900000E+01 eV and   0.25761276E+00 eV
+ --------------------------------------------------------------------------
+ Potential information
+ --------------------------------------------------------------------------
+ POTFLAG =            6
+ Using the HBr interface
+ REPFLAG=            0
+ The adiabatic representation will be used.
+ --------------------------------------------------------------------------
+ Integrator information
+ --------------------------------------------------------------------------
+ INTFLAG =            6
+ Using the Bulirsch-Stoer integrator with Hack's method
+ with initial time step    1.00000000000000       fs
+ and with integrator tolerance   1.000000000000000E-009
+ 
+ --------------------------------------------------------------------------
+ Periodic and cell information
+ --------------------------------------------------------------------------
+ Doing a            1  AG calculation
+ Simulation for an isolated AG in vacuum
+ 
+ --------------------------------------------------------------------------
+ Random number generator information
+ --------------------------------------------------------------------------
+ Random number seed is    123456789
+ 
+ --------------------------------------------------------------------------
+ Electronic surfaces
+ --------------------------------------------------------------------------
+ Initial electronic suface =            8
+ Initial condition prepared from electronic  surface          1
+ Number of electronic surfaces =           12
+ METHFLAG = 4: Electronically nonadiabatic calculation with
+ Coherent switching with decay of mixing method
+ Using traditional Hessian for initial normal mode analysis
+ TRAPZ is not used for the dynamics
+ Using the mTRAPZ method
+ 
+ --------------------------------------------------------------------------
+ Atom group (AG) specification
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ AG            1
+ --------------------------------------------------------------------------
+ This AG has          2 atoms (atoms          1 to          2
+ )
+ Initial conditions prepared using INITx =          0 and INITp =         -1
+     # symb  mass (amu)       x (A)       y (A)       z (A)
+     1   br    79.90400    -0.01768     0.00000     0.00000
+     2   h      1.00794     1.40131     0.00000     0.00000
+ INITp =-1:  Initial momenta determined by INITx
+ 
+ User provide vibrational states for each AG
+ Initial vibrational quantum numbers:
+  0.0
+ Using Wigner distribution to prepare initial coordinates and momentum
+ Rotational state (energy) randomly decided
+ --------------------------------------------------------------------------
+ AG initial orientation and translation motion
+ --------------------------------------------------------------------------
+ Single AG simulation. No orientation
+ --------------------------------------------------------------------------
+ Trajectory control flags
+ --------------------------------------------------------------------------
+ Running           10  trajectories
+ No special options for tflag1
+ Remove CoM motion every step
+ Move the CoM back to origin every step
+ Translation momentum will be removed before entering DRIVE.
+ Overall CoM angular momentum will be removed before entering DRIVE.
+ 
+ --------------------------------------------------------------------------
+ Termination condition information
+ --------------------------------------------------------------------------
+ TERMFLAG = 1: Trajectories will run for   0.50000000E+02 fs
+ Maximum number of steps per trajectory is unlimited
+ Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+ 
+ --------------------------------------------------------------------------
+ Output write to units:
+ --------------------------------------------------------------------------
+ OUTFLAG=          4: Write output to units
+  specified by user:
+          10          11          20          21
+ Minimum printout of initial conditions
+ Print general information every         1000  steps
+ NVE ensemble
+ 
+...exiting READIN...
+
+...entering PREMOL...
+
+ Precomputing info for AG            1
+ ------------------------------
+ Normal mode analysis
+  Exact geometry used in the normal mode analysis 
+br      -0.033404       0.000000       0.000000
+h        2.648102       0.000000       0.000000
+ HBr potential reference:
+R. Valero, D.G. Truhlar, and A.W. Jasper, J. Phys. Chem. A, 112, 5756 (2008)
+ Energy at this geometry =    6.83918520005946     
+ 
+       Atom      x,y,z      Gradient (eV/A)
+          1         1       -0.0001032681
+          1         2        0.0000000000
+          1         3        0.0000000000
+          2         1        0.0001032681
+          2         2        0.0000000000
+          2         3        0.0000000000
+ Maximum gradient =  -1.032681343977317E-004  eV/A
+ RMS of gradient  =   5.962188519324084E-005  eV/A
+
+Computing and diagonalizing the Hessian...
+
+    Index   Force Const (mass-scaled Eh/a0^2)
+          1 0.24815E-22
+          2 0.84207E-21
+          3 0.10671E-13
+          4 0.75258E-06
+          5 0.75258E-06
+          6 0.26541E+00
+ 
+ The lowest 5 or 6 frequencies (cm-1) deemed as translation and rotation:
+      0.00053     0.00000     0.00000
+ Keeping     3 modes with largest frequencies.
+ 
+                                   1                    2                    3
+    Freq (cm-1)            2648.2878               4.4595               4.4595
+    Freq (1/fs)               0.4988               0.0008               0.0008
+    Freq (ev)                 0.3283               0.0006               0.0006
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     br  -0.11   0.00   0.00  -0.00   0.11   0.00   0.00   0.00  -0.11
+       2     h    0.99   0.00   0.00  -0.00  -0.99   0.00   0.00   0.00   0.99
+ 
+ Zero-point vibrational energy for AG          1 is:      0.16473
+...exiting PREMOL...
+
+ CPU time in PREMOL is    0.00300 s
+
+ ***TRAJECTORY            1  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.61905241640180     
+ Info for this AG only
+ Initial kinetic energy  =      0.37812  eV
+ Initial potential energy=      6.63092  eV
+ Initial total energy    =      7.00904  eV
+ Initial temp            =   8775.81181  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.37812091  eV
+ Initial potential energy   =           6.63091713  eV
+ Initial total energy       =           7.00903804  eV
+ Initial temp               =        8775.81180691  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         0.65     2173.25  0.93638251E-01   6.9153998       7.0090380       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.25552489E-05   0.0000000       0.0000000       0.0000000      0.99994942       0.0000000       0.0000000      0.48027026E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           1
+        50.04    72723.29   3.1334077       3.8756309       7.0090386       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20225090E-01   0.0000000       0.0000000       0.0000000      0.97977490       0.0000000       0.0000000      0.13645495E-07   0.0000000       8.0000000    
+  Thermal properties at temperature       66399.05925722 statistic on        144 steps
+      Potential energy minimum (eV):          3.87498863
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       7.00903805       0.00000000       0.00000000
+Averaged decoherence time to target state  3.19496E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         7.00903804 eV
+                  Final total energy   =         7.00903857 eV
+                    Converged to       =     5.30996168E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02023        0.00000        0.00000        0.00000        0.97977        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.27242075E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            2  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.99314825558799     
+ Info for this AG only
+ Initial kinetic energy  =      0.00746  eV
+ Initial potential energy=      6.99991  eV
+ Initial total energy    =      7.00737  eV
+ Initial temp            =    173.14117  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.00746008  eV
+ Initial potential energy   =           6.99991306  eV
+ Initial total energy       =           7.00737315  eV
+ Initial temp               =         173.14116725  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00     7683.97  0.33107694       6.6762962       7.0073731       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.88717517E-06   0.0000000       0.0000000       0.0000000      0.99996211       0.0000000       0.0000000      0.36999630E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           2
+        50.17    72684.65   3.1317427       3.8756299       7.0073726       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20080313E-01   0.0000000       0.0000000       0.0000000      0.97991968       0.0000000       0.0000000      0.76351428E-08   0.0000000       8.0000000    
+  Thermal properties at temperature       68722.92490261 statistic on        125 steps
+      Potential energy minimum (eV):          3.87499177
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       7.00737316       0.00000027       0.00000004
+Averaged decoherence time to target state  3.10991E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         7.00737315 eV
+                  Final total energy   =         7.00737258 eV
+                    Converged to       =    -5.67502362E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02008        0.00000        0.00000        0.00000        0.97992        0.00000        0.00000        0.00000        0.00000
+ Converged to         =     0.57958527E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            3  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.61575562843489     
+ Info for this AG only
+ Initial kinetic energy  =      0.37246  eV
+ Initial potential energy=      6.62796  eV
+ Initial total energy    =      7.00042  eV
+ Initial temp            =   8644.31185  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.37245501  eV
+ Initial potential energy   =           6.62796364  eV
+ Initial total energy       =           7.00041865  eV
+ Initial temp               =        8644.31184771  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         0.65     2127.97  0.91687095E-01   6.9087316       7.0004186       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.26777946E-05   0.0000000       0.0000000       0.0000000      0.99994996       0.0000000       0.0000000      0.47363597E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           3
+        50.08    72523.24   3.1247883       3.8756309       7.0004192       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20200211E-01   0.0000000       0.0000000       0.0000000      0.97979978       0.0000000       0.0000000      0.13625820E-07   0.0000000       8.0000000    
+  Thermal properties at temperature       66216.69257706 statistic on        137 steps
+      Potential energy minimum (eV):          3.87496429
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       7.00041865       0.00000000       0.00000000
+Averaged decoherence time to target state  2.97015E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         7.00041865 eV
+                  Final total energy   =         7.00041918 eV
+                    Converged to       =     5.27594681E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02020        0.00000        0.00000        0.00000        0.97980        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.32117264E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            4  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.91304347941921     
+ Info for this AG only
+ Initial kinetic energy  =      0.08787  eV
+ Initial potential energy=      6.91454  eV
+ Initial total energy    =      7.00242  eV
+ Initial temp            =   2039.45054  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.08787323  eV
+ Initial potential energy   =           6.91454436  eV
+ Initial total energy       =           7.00241758  eV
+ Initial temp               =        2039.45053545  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00    13233.54  0.57018984       6.4322277       7.0024176       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.22869858E-04   0.0000000       0.0000000       0.0000000      0.99988010       0.0000000       0.0000000      0.97030867E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           4
+        50.04    72569.63   3.1267871       3.8756299       7.0024170       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20037637E-01   0.0000000       0.0000000       0.0000000      0.97996236       0.0000000       0.0000000      0.69367843E-08   0.0000000       8.0000000    
+  Thermal properties at temperature       69066.93890069 statistic on        156 steps
+      Potential energy minimum (eV):          3.87508084
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       7.00241758       0.00000000       0.00000000
+Averaged decoherence time to target state  3.11224E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         7.00241758 eV
+                  Final total energy   =         7.00241698 eV
+                    Converged to       =    -6.05542859E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02004        0.00000        0.00000        0.00000        0.97996        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.36388537E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            5  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.53434030061483     
+ Info for this AG only
+ Initial kinetic energy  =      0.44856  eV
+ Initial potential energy=      6.55641  eV
+ Initial total energy    =      7.00497  eV
+ Initial temp            =  10410.56388  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.44855701  eV
+ Initial potential energy   =           6.55641482  eV
+ Initial total energy       =           7.00497182  eV
+ Initial temp               =       10410.56387913  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00    25466.45   1.0972655       5.9077063       7.0049718       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.35558320E-03   0.0000000       0.0000000       0.0000000      0.99920358       0.0000000       0.0000000      0.44084167E-03   0.0000000       8.0000000    
+ 
+ Final information for trajectory           5
+        50.08    72628.91   3.1293412       3.8756299       7.0049711       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20142647E-01   0.0000000       0.0000000       0.0000000      0.97985735       0.0000000       0.0000000      0.50803268E-08   0.0000000       8.0000000    
+  Thermal properties at temperature       70052.46219125 statistic on        178 steps
+      Potential energy minimum (eV):          3.87501150
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       7.00497181       0.00000025       0.00000004
+Averaged decoherence time to target state  3.22461E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         7.00497182 eV
+                  Final total energy   =         7.00497113 eV
+                    Converged to       =    -6.93838416E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02014        0.00000        0.00000        0.00000        0.97986        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.25770341E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            6  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.92770313574678     
+ Info for this AG only
+ Initial kinetic energy  =      0.06499  eV
+ Initial potential energy=      6.92987  eV
+ Initial total energy    =      6.99486  eV
+ Initial temp            =   1508.39243  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.06499168  eV
+ Initial potential energy   =           6.92987317  eV
+ Initial total energy       =           6.99486485  eV
+ Initial temp               =        1508.39242659  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00    12005.86  0.51729316       6.4775717       6.9948648       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.15198134E-04   0.0000000       0.0000000       0.0000000      0.99990302       0.0000000       0.0000000      0.81777826E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           6
+        50.06    72394.34   3.1192343       3.8756299       6.9948643       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20012013E-01   0.0000000       0.0000000       0.0000000      0.97998798       0.0000000       0.0000000      0.72243208E-08   0.0000000       8.0000000    
+  Thermal properties at temperature       68887.92547200 statistic on        134 steps
+      Potential energy minimum (eV):          3.87497037
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       6.99486485       0.00000014       0.00000002
+Averaged decoherence time to target state  3.21127E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         6.99486485 eV
+                  Final total energy   =         6.99486425 eV
+                    Converged to       =    -5.96368656E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02001        0.00000        0.00000        0.00000        0.97999        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.21466273E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            7  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.72391710796686     
+ Info for this AG only
+ Initial kinetic energy  =      0.27852  eV
+ Initial potential energy=      6.72730  eV
+ Initial total energy    =      7.00583  eV
+ Initial temp            =   6464.28921  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.27852499  eV
+ Initial potential energy   =           6.72730219  eV
+ Initial total energy       =           7.00582718  eV
+ Initial temp               =        6464.28920705  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         0.65     1015.48  0.43753588E-01   6.9620736       7.0058272       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.35521789E-06   0.0000000       0.0000000       0.0000000      0.99996994       0.0000000       0.0000000      0.29708898E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           7
+        50.03    72648.77   3.1301968       3.8756309       7.0058277       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20110557E-01   0.0000000       0.0000000       0.0000000      0.97988943       0.0000000       0.0000000      0.12789980E-07   0.0000000       8.0000000    
+  Thermal properties at temperature       66556.73745865 statistic on        135 steps
+      Potential energy minimum (eV):          3.87495896
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       7.00582718       0.00000000       0.00000000
+Averaged decoherence time to target state  3.08696E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         7.00582718 eV
+                  Final total energy   =         7.00582770 eV
+                    Converged to       =     5.15239448E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02011        0.00000        0.00000        0.00000        0.97989        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.29387071E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            8  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.97992791849221     
+ Info for this AG only
+ Initial kinetic energy  =      0.01092  eV
+ Initial potential energy=      6.98555  eV
+ Initial total energy    =      6.99646  eV
+ Initial temp            =    253.35759  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.01091635  eV
+ Initial potential energy   =           6.98554619  eV
+ Initial total energy       =           6.99646254  eV
+ Initial temp               =         253.35759427  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00     3680.99  0.15860193       6.8378606       6.9964625       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.44266902E-08   0.0000000       0.0000000       0.0000000      0.99998655       0.0000000       0.0000000      0.13441320E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           8
+        50.05    72431.42   3.1208321       3.8756299       6.9964620       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20032894E-01   0.0000000       0.0000000       0.0000000      0.97996710       0.0000000       0.0000000      0.93753748E-08   0.0000000       8.0000000    
+  Thermal properties at temperature       67887.39226284 statistic on        149 steps
+      Potential energy minimum (eV):          3.87495958
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       6.99646255       0.00000010       0.00000001
+Averaged decoherence time to target state  3.09235E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         6.99646254 eV
+                  Final total energy   =         6.99646201 eV
+                    Converged to       =    -5.26421320E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02003        0.00000        0.00000        0.00000        0.97997        0.00000        0.00000        0.00000        0.00000
+ Converged to         =     0.77452045E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            9  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.87987607207865     
+ Info for this AG only
+ Initial kinetic energy  =      0.11826  eV
+ Initial potential energy=      6.88032  eV
+ Initial total energy    =      6.99858  eV
+ Initial temp            =   2744.64336  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.11825767  eV
+ Initial potential energy   =           6.88032490  eV
+ Initial total energy       =           6.99858257  eV
+ Initial temp               =        2744.64335983  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00      606.23  0.26120603E-01   6.9724620       6.9985826       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.11705488E-07   0.0000000       0.0000000       0.0000000      0.99998975       0.0000000       0.0000000      0.10240840E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory           9
+        50.07    72480.63   3.1229522       3.8756309       6.9985830       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.20017997E-01   0.0000000       0.0000000       0.0000000      0.97998199       0.0000000       0.0000000      0.11046925E-07   0.0000000       8.0000000    
+  Thermal properties at temperature       66895.71212994 statistic on        140 steps
+      Potential energy minimum (eV):          3.87496240
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       6.99858258       0.00000000       0.00000000
+Averaged decoherence time to target state  3.28472E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         6.99858257 eV
+                  Final total energy   =         6.99858304 eV
+                    Converged to       =     4.76599779E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02002        0.00000        0.00000        0.00000        0.97998        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.21532176E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY           10  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ Vertical Excitation (eV)   6.83635893790736     
+ Info for this AG only
+ Initial kinetic energy  =      0.15503  eV
+ Initial potential energy=      6.83636  eV
+ Initial total energy    =      6.99139  eV
+ Initial temp            =   3598.04638  K
+ Initial angular momentum=      0.00000  au
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Remove overall angular momentum
+ Total angular momentum before remove           0.00000000  au
+ Initial kinetic energy     =           0.15502800  eV
+ Initial potential energy   =           6.83636120  eV
+ Initial total energy       =           6.99138920  eV
+ Initial temp               =        3598.04637552  K
+ Total angular momentum     =           0.00000000  au
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         0.51      475.54  0.20489406E-01   6.9708998       6.9913892       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.64136100E-09   0.0000000       0.0000000       0.0000000      0.99998927       0.0000000       0.0000000      0.10726518E-04   0.0000000       8.0000000    
+ 
+ Final information for trajectory          10
+        50.10    72313.68   3.1157588       3.8756309       6.9913897       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000      0.19999795E-01   0.0000000       0.0000000       0.0000000      0.98000019       0.0000000       0.0000000      0.11517340E-07   0.0000000       8.0000000    
+  Thermal properties at temperature       66696.24671529 statistic on        131 steps
+      Potential energy minimum (eV):          3.87494862
+           energy (eV)             Aver              Var          Rel Var
+     Total energy (eV)=       6.99138921       0.00000023       0.00000003
+Averaged decoherence time to target state  2.56731E+02 fs
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.2 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         6.99138920 eV
+                  Final total energy   =         6.99138969 eV
+                    Converged to       =     4.89971960E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.00000000 au
+                  Final angular mom.   =         0.00000000 au
+                     Converged to      =     0.00000000E+00 au
+ 
+ Electronic state population conservation
+                                  total              1              2              3              4              5              6              7              8              9             10             11             12
+ Initial populations  =         1.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        0.00000        1.00000        0.00000        0.00000        0.00000        0.00000
+ Final populations    =         1.00000        0.00000        0.00000        0.00000        0.02000        0.00000        0.00000        0.00000        0.98000        0.00000        0.00000        0.00000        0.00000
+ Converged to         =    -0.23599900E-09
+ 
+ Initial electronic state  =           8
+ Final electronic state    =           8
+ 
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ CPU time for all trajectories is                  1.8 s or                  0.2 s per trajectory.
+
+Time in tunneling code=      0.0000E+00
+Time in brent code=          0.0000E+00
+Time in cnsvangmom code=     0.0000E+00
+ Calculation ended on 03/09/2016 at 03:06:14  
+Well done!

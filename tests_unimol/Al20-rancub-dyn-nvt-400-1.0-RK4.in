@@ -1,0 +1,31 @@
+# Control Deck
+$control potflag=0 runkut4 nvt temp0=400.0
+ranseed=314159265 hstep0=1.0 eps=1.d-7 
+$end
+$output outflag=4
+10 11 20 21
+nprint=100 maxprint
+# idebug
+$end
+$cell cubic
+100.0 
+$end
+$surface nsurf0=1 nsurft=1 methflag=0 $end
+$termcon termflag=0 t_nstep=1000
+$end
+$analysis nstat=1000 cohesive kinetic potential heatcapacity $end
+$traject ntraj=1 tflag1=0 
+iadjtemp=0
+# taut=2.0 taup=50.0
+$end
+$data 
+nmol=1
+# fist AG
+natom=20 initx=2 initp=1
+0 1
+6.0 6.0 6.0
+ 20  Al 27.0 
+$end
+$comxx
+ 0.0 0.0 0.0
+$end

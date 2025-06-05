@@ -1,0 +1,26 @@
+5,6c5,6
+<  **                          Version 2015                            **
+<  **                         February 13, 2015                        **
+---
+>  **                          Version 2015-2                          **
+>  **                         December 15, 2015                        **
+9c9
+<  **           R. Valero, R. Meana-Paneda, and D. G. Truhlar          **
+---
+>  **   R. Valero, R. Meana-Paneda, S. L. Mielke, and D. G. Truhlar    **
+63c63
+<  Using the Bulirsch-Stoer integrator with Hacks method
+---
+>  Using the Bulirsch-Stoer integrator with Hack's method
+125c125
+<  Default bond breaking/forming threshod used: 2.5/1.5 times of default atomic covalent bond distance
+---
+>  Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+170c170
+<  CPU time in PREMOL is    0.03499 s
+---
+>  CPU time in PREMOL is    0.02999 s
+447c447
+<  CPU time for this trajectory is                  0.1 s
+---
+>  CPU time for this trajectory is                  0.0 s

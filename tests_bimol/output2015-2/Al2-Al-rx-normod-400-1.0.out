@@ -1,0 +1,2415 @@
+ **********************************************************************
+ **                               ANT                                **
+ **              Adiabatic and Nonadiabatic Trajectories             **
+ **                                                                  **
+ **                          Version 2015-2                          **
+ **                         December 15, 2015                        **
+ **                                                                  **
+ **        J. Zheng, Z. H. Li, A. W. Jasper, D. A. Bonhommeau,       **
+ **   R. Valero, R. Meana-Paneda, S. L. Mielke, and D. G. Truhlar    **
+ **                      University of Minnesota                     **
+ **********************************************************************
+...entering READIN...
+
+ Your inputfile:
+$control potflag=0 runkut4 nve temp0=400.0                                                                                                                                                              
+ranseed=324159265 hstep0=1.0 eps=1.d-7                                                                                                                                                                  
+$end                                                                                                                                                                                                    
+$output outflag=4                                                                                                                                                                                       
+10 11 21 20                                                                                                                                                                                             
+maxprint nprint=100                                                                                                                                                                                     
+$end                                                                                                                                                                                                    
+$cell cubic                                                                                                                                                                                             
+200.0                                                                                                                                                                                                   
+$end                                                                                                                                                                                                    
+$surface nsurf0=1 nsurft=1 methflag=0 $end                                                                                                                                                              
+$termcon termflag=4 t_nstep=50000 noattrans noagdefrag                                                                                                                                                  
+$end                                                                                                                                                                                                    
+$rxcollision                                                                                                                                                                                            
+ stateselect                                                                                                                                                                                            
+$end                                                                                                                                                                                                    
+$analysis nstat=1 cohesive kinetic potential heatcapacity $end                                                                                                                                          
+$traject ntraj=10 tflag1=0 $end                                                                                                                                                                         
+$data                                                                                                                                                                                                   
+nmol=2                                                                                                                                                                                                  
+natom=2 initx=0 initp=-1 vibselect=2                                                                                                                                                                    
+0 1                                                                                                                                                                                                     
+   al     27.0000000     -1.2454330       .0000000       .0000000                                                                                                                                       
+   al     27.0000000      1.2454330       .0000000       .0000000                                                                                                                                       
+natom=1 initx=0 initp=-1                                                                                                                                                                                
+0 1                                                                                                                                                                                                     
+        al      27.00000000      -1.32525805       0.00000000       0.00000000                                                                                                                          
+$end                                                                                                                                                                                                    
+ ERROR: Fixed energy for each mode must use 
+ vibsel=4, 5, 6, or 7
+ ERROR: Fixed energy for each mode must use 
+ vibsel=4, 5, 6, or 7
+ --------------------------------------------------------------------------
+ Potential information
+ --------------------------------------------------------------------------
+ POTFLAG =            0
+ Using the POTLIB MM-HO-1 interface
+ REPFLAG=            0
+ The adiabatic representation will be used.
+ --------------------------------------------------------------------------
+ Integrator information
+ --------------------------------------------------------------------------
+ INTFLAG =            1
+ Using the 4th-order Runge-Kutta integrator
+ with time step    1.00000000000000       fs
+ 
+ --------------------------------------------------------------------------
+ Periodic and cell information
+ --------------------------------------------------------------------------
+ Doing a            2  AG calculation
+ The simulation is in a cubic cell with a =   0.20000000E+03 A
+ The initial volume of the cell =   0.80000000E+07 A^3
+ 
+ --------------------------------------------------------------------------
+ Random number generator information
+ --------------------------------------------------------------------------
+ Random number seed is    324159265
+ 
+ --------------------------------------------------------------------------
+ Electronic surfaces
+ --------------------------------------------------------------------------
+ Initial electronic suface =            1
+ Initial condition prepared from electronic  surface          1
+ Number of electronic surfaces =            1
+ METHFLAG = 0:  Single surface propagation
+ Using traditional Hessian for initial normal mode analysis
+ TRAPZ is not used for the dynamics
+ Using the mTRAPZ method
+ 
+ --------------------------------------------------------------------------
+ Atom group (AG) specification
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ AG            1
+ --------------------------------------------------------------------------
+ This AG has          2 atoms (atoms          1 to          2
+ )
+ Initial conditions prepared using INITx =          0 and INITp =         -1
+     # symb  mass (amu)       x (A)       y (A)       z (A)
+     1   al    27.00000    -1.24543     0.00000     0.00000
+     2   al    27.00000     1.24543     0.00000     0.00000
+ INITp =-1:  Initial momenta determined by INITx
+ 
+ Vibrational state randomly selected
+ Using classical HO distribution to prepare initial coordinates and momentum
+ Rotational state (energy) randomly decided
+ --------------------------------------------------------------------------
+ AG            2
+ --------------------------------------------------------------------------
+ This AG has          1 atoms (atoms          3 to          3
+ )
+ Initial conditions prepared using INITx =          0 and INITp =         -1
+     # symb  mass (amu)       x (A)       y (A)       z (A)
+     1   al    27.00000     0.00000     0.00000     0.00000
+ INITp =-1:  Initial momenta determined by INITx
+ 
+ Vibrational state determined otherwise
+ Rotational state (energy) randomly decided
+ --------------------------------------------------------------------------
+ AG initial orientation and translation motion
+ --------------------------------------------------------------------------
+ Multi AG simulation
+ For AG            1
+ Center of mass coords determined otherwise
+ Center of mass motion determined otherwise
+ For AG            2
+ Center of mass coords determined otherwise
+ Center of mass motion determined otherwise
+ Translational energy for AG    1 is      0.00000 eV
+ Translational energy for AG    2 is      0.00000 eV
+ --------------------------------------------------------------------------
+ Reaction collision information
+ --------------------------------------------------------------------------
+ Do a state select reaction collision
+ States specified by the user will be fixed
+ Randomly determined relative translation energy
+ Information on initial distance between 2 AGs
+ The initial distance between 2 AGs will be calcualted based on covalent radii of the atoms in the AG.
+ Attention: atomic radii is just a very rough estimation of the size of an atom
+ Initial distance R0Collision =      7.93195 A
+ Integrate over all impact parameter
+ --------------------------------------------------------------------------
+ Trajectory control flags
+ --------------------------------------------------------------------------
+ Running           10  trajectories
+ No special options for tflag1
+ Remove CoM motion every step
+ Move the CoM back to origin every step
+ Translation momentum will be removed before entering DRIVE.
+ Overall CoM angular momentum will reset after equilibrium run.
+ 
+ --------------------------------------------------------------------------
+ Termination condition information
+ --------------------------------------------------------------------------
+ TERMFLAG = 4: Monitor fragments
+ Monitor AG merge
+ Total energy less than   0.10000000E+51 eV is deemed as merge
+ Maximum number of steps per trajectory is           50000
+ Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+ 
+ --------------------------------------------------------------------------
+ Output write to units:
+ --------------------------------------------------------------------------
+ OUTFLAG=          4: Write output to units
+  specified by user:
+          10          11          21          20
+ Print out maximum information
+ Print general information every          100  steps
+ NVE ensemble
+ 
+...exiting READIN...
+
+...entering PREMOL...
+
+ Precomputing info for AG            1
+ ------------------------------
+ Normal mode analysis
+  Exact geometry used in the normal mode analysis 
+al      -2.353528       0.000000       0.000000
+al       2.353528       0.000000       0.000000
+ Energy at this geometry =   -1.94266526656835     
+ 
+       Atom      x,y,z      Gradient (eV/A)
+          1         1       -0.0007522379
+          1         2        0.0000000000
+          1         3        0.0000000000
+          2         1        0.0007522379
+          2         2        0.0000000000
+          2         3        0.0000000000
+ Maximum gradient =  -7.522379055269777E-004  eV/A
+ RMS of gradient  =   4.343047572506409E-004  eV/A
+
+Computing and diagonalizing the Hessian...
+
+    Index   Force Const (mass-scaled Eh/a0^2)
+          1-0.46018E-19
+          2 0.00000E+00
+          3 0.00000E+00
+          4 0.23021E-06
+          5 0.23021E-06
+          6 0.45785E-02
+ 
+ The lowest 5 or 6 frequencies (cm-1) deemed as translation and rotation:
+      0.00000     0.00000    -0.00000
+ Keeping     3 modes with largest frequencies.
+ 
+                                   1                    2                    3
+    Freq (cm-1)             347.8315               2.4664               2.4664
+    Freq (1/fs)               0.0655               0.0005               0.0005
+    Freq (ev)                 0.0431               0.0003               0.0003
+    Atom   Symb      x      y      z      x      y      z      x      y      z
+       1     al  -0.71   0.00   0.00   0.00   0.00  -0.71   0.00   0.71   0.00
+       2     al   0.71   0.00   0.00   0.00   0.00   0.71   0.00  -0.71   0.00
+ 
+ Zero-point vibrational energy for AG          1 is:      0.02187
+ Precomputing info for AG            2
+ ------------------------------
+ Nothing to do...
+ 
+...exiting PREMOL...
+
+ CPU time in PREMOL is    0.00200 s
+
+ ***TRAJECTORY            1  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000   14.0000000000000        129.000000000000     
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          3   129.00000     0.03960   112.44272
+          1     0.00000     0.02156     0.58835
+          2    14.00000     0.00443    37.62534
+         HO approximation to the internal energy =           0.06559806 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.87706721 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =     62.74242  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove     16.77701  au
+ Overall angular motion removed
+ Calculated temp =      3.63991  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           12
+ momiprin(3)    614123.718641756     
+ Rot. energy randomly generated:      0.00346 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           0.43254           1.08690          -0.61534
+     2   al          -0.43254          -1.08690           0.61534
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.00361  eV
+ Initial potential energy=     -1.88518  eV
+ Initial total energy    =     -1.88156  eV
+ Initial temp            =     27.95104  K
+ Initial angular momentum=     12.49000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al          -1.51679          -1.04694          -1.77143
+     2   al           1.51679           1.04694           1.77143
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000   -13.35552  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.07396  eV
+ Relative speed generated:                   0.00890  A/fs
+ Initial impact parameter b =                7.33461  A
+ The two AG will collide in                339.12479  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    13.35552  au
+ Setting initial CoM coordinates to      0.00000     7.33461    -3.01984  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.07757684  eV
+ Initial potential energy   =          -1.88517731  eV
+ Initial total energy       =          -1.80760047  eV
+ Initial temp               =         300.08026593  K
+ Total angular momentum     =         175.57686961  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            1
+   al      0.4325430     -1.3579685      0.3912746
+   al     -0.4325430     -3.5317686      1.6219519
+   al      0.0000000      4.8897371     -2.0132265
+ 
+ Initial momenta of trajectory:            1
+   al     27.0000000     -1.5167883     -1.0469448     -8.4491859
+   al     27.0000000      1.5167883      1.0469448     -4.9063294
+   al     27.0000000      0.0000000      0.0000000     13.3555153
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      301.96  0.78061826E-01  -1.8856623      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       301.95628       0.0000000    
+       100.00      307.18  0.79412341E-01  -1.8870128      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       408.08557       79.138736    
+       200.00      321.87  0.83210258E-01  -1.8908107      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       408.24221       78.946630    
+       300.00      343.29  0.88747545E-01  -1.8963480      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       408.45775       78.714004    
+       400.00      370.12  0.95682698E-01  -1.9032832      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       408.72475       78.477121    
+       500.00      400.58  0.10355783      -1.9111583      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       409.03347       78.272999    
+       600.00      432.48  0.11180600      -1.9194065      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       409.37200       78.132200    
+ Collision ends: exit 
+ 
+ Final information for trajectory           1
+       679.00      303.13  0.78366533E-01  -1.8859671      -1.8076005       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       411.47122       78.110217    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266317
+   al     -0.0522592     -1.7829518     -1.9877401
+   al      0.0522592     -3.1067853      0.1184722
+   al      0.0000000      4.8897371      1.8692679
+ 
+ Final structure (A):
+   al     -0.0737076     -1.7621716     -2.1375738
+   al      0.0737076     -3.1275655      0.1198924
+   al      0.0000000      4.8897371      2.0176813
+ Final momenta (au):
+   al     27.0000000     -1.6395392     -1.0370737     -8.7270002
+   al     27.0000000      1.6395392      1.0370737     -4.6285152
+   al     27.0000000      0.0000000      0.0000000     13.3555153
+ Total angular momentum   =         175.57686962  au
+  Thermal properties at temperature         411.47121900 statistic on        677 steps
+      Potential energy minimum (eV):         -1.94266317
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.63800532       0.00672621       0.01054256
+   Kinetic energy (eV)=       0.10641548       0.02017862       0.18962114
+ Potential energy (eV)=      -1.91401597       0.02017862      -0.01054256
+     Total energy (eV)=      -1.80760049       0.00000000       0.00000000
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    678.999999999989       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.80760047 eV
+                  Final total energy   =        -1.80760052 eV
+                    Converged to       =    -0.54130732E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =       175.57686961 au
+                  Final angular mom.   =       175.57686962 au
+                     Converged to      =     0.86152454E-08 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al   -0.07370764   -1.76217163   -2.13757376
+          2         2        al    0.07370764   -3.12756548    0.11989242
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    4.88973712    2.01768134
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.44486856   -1.00884067
+        2     27.000000    0.00000000    4.88973712    2.01768134
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.024655    0.00000000    0.00000000   -0.00013568
+        2      0.049309    0.00000000    0.00000000    0.00027136
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1      9.711648   -9.71164847    6.42339708    4.51927579
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93449909    0.00890480    0.00000000    0.00000000    0.00890480
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            2  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =     44.24008  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =    132.72023  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:            3
+ momiprin(3)    579123.733921127     
+ Rot. energy randomly generated:      0.00028 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           1.24388           0.29378           0.11823
+     2   al          -1.24388          -0.29378          -0.11823
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.00600  eV
+ Initial potential energy=     -1.92682  eV
+ Initial total energy    =     -1.92082  eV
+ Initial temp            =     46.42113  K
+ Initial angular momentum=      3.46410  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al           2.95691           1.20554           0.81006
+     2   al          -2.95691          -1.20554          -0.81006
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    -8.21766  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.02800  eV
+ Relative speed generated:                   0.00548  A/fs
+ Initial impact parameter b =                7.61531  A
+ The two AG will collide in                404.95111  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     8.21766  au
+ Setting initial CoM coordinates to      0.00000     7.61531    -2.21878  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.03400276  eV
+ Initial potential energy   =          -1.92682094  eV
+ Initial total energy       =          -1.89281818  eV
+ Initial temp               =         131.52839050  K
+ Total angular momentum     =         118.66983648  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            2
+   al      1.2438771     -2.2446514      0.8578224
+   al     -1.2438771     -2.8322192      0.6213648
+   al      0.0000000      5.0768706     -1.4791871
+ 
+ Initial momenta of trajectory:            2
+   al     27.0000000      2.9569077      1.2055431     -3.2987690
+   al     27.0000000     -2.9569077     -1.2055431     -4.9188895
+   al     27.0000000      0.0000000      0.0000000      8.2176585
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      127.32  0.32915450E-01  -1.9257336      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       127.32250      0.19073486E-05
+       100.00      118.26  0.30573883E-01  -1.9233921      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.01154       29.420115    
+       200.00      110.69  0.28615987E-01  -1.9214342      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       149.83855       29.605840    
+       300.00      109.95  0.28424823E-01  -1.9212430      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       149.74250       29.716313    
+       400.00      116.16  0.30028829E-01  -1.9228470      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       149.72770       29.729243    
+       500.00      128.37  0.33186985E-01  -1.9260052      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       149.79102       29.662079    
+       600.00      144.70  0.37407817E-01  -1.9302260      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       149.92219       29.561554    
+       700.00      162.44  0.41994208E-01  -1.9348124      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.10447       29.481253    
+       800.00      178.41  0.46122140E-01  -1.9389403      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.31600       29.455878    
+ Collision ends: exit 
+ 
+ Final information for trajectory           2
+       810.00      188.90  0.48833286E-01  -1.9416515      -1.8928182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.75289       29.582032    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266531
+   al      1.1882929     -2.2054229      0.4907364
+   al     -1.1882929     -2.8714477      0.1556226
+   al      0.0000000      5.0768706     -0.6463590
+ 
+ Final structure (A):
+   al      1.1133373     -2.0911583     -0.4416884
+   al     -1.1133373     -2.9857123     -1.0378559
+   al      0.0000000      5.0768706      1.4795443
+ Final momenta (au):
+   al     27.0000000     -5.8001152     -1.7635290     -5.0707087
+   al     27.0000000      5.8001152      1.7635290     -3.1469498
+   al     27.0000000      0.0000000      0.0000000      8.2176585
+ Total angular momentum   =         118.66983648  au
+  Thermal properties at temperature         150.75288751 statistic on        808 steps
+      Potential energy minimum (eV):         -1.94266531
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.64393279       0.00254977       0.00395969
+   Kinetic energy (eV)=       0.03898018       0.00764932       0.19623603
+ Potential energy (eV)=      -1.93179837       0.00764932      -0.00395969
+     Total energy (eV)=      -1.89281819       0.00000005      -0.00000003
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    809.999999999983       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.89281818 eV
+                  Final total energy   =        -1.89281820 eV
+                    Converged to       =    -0.19011305E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =       118.66983648 au
+                  Final angular mom.   =       118.66983648 au
+                     Converged to      =    -0.17985258E-09 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al    1.11333727   -2.09115833   -0.44168843
+          2         2        al   -1.11333727   -2.98571229   -1.03785589
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    5.07687062    1.47954433
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.53843531   -0.73977216
+        2     27.000000    0.00000000    5.07687062    1.47954433
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.009334    0.00000000    0.00000000   -0.00008348
+        2      0.018668    0.00000000    0.00000000    0.00016697
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1      2.486970    0.36075927   -2.48697000    2.38428878
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93210249    0.00547913    0.00000000    0.00000000    0.00547913
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            3  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =    115.58124  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =    346.74371  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           20
+ momiprin(3)    525429.731839212     
+ Rot. energy randomly generated:      0.01088 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           0.84697          -0.76527          -0.43792
+     2   al          -0.84697           0.76527           0.43792
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.02582  eV
+ Initial potential energy=     -1.93604  eV
+ Initial total energy    =     -1.91023  eV
+ Initial temp            =    199.71894  K
+ Initial angular momentum=     20.49390  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al           1.24989          -3.72069          -5.59345
+     2   al          -1.24989           3.72069           5.59345
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000   -12.15828  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.06130  eV
+ Relative speed generated:                   0.00811  A/fs
+ Initial impact parameter b =                7.75571  A
+ The two AG will collide in                205.11456  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    12.15828  au
+ Setting initial CoM coordinates to      0.00000     7.75571    -1.66277  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.08711321  eV
+ Initial potential energy   =          -1.93604251  eV
+ Initial total energy       =          -1.84892930  eV
+ Initial temp               =         336.96854864  K
+ Total angular momentum     =         189.06081261  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            3
+   al      0.8469713     -3.3505038      0.1163381
+   al     -0.8469713     -1.8199708      0.9921758
+   al      0.0000000      5.1704745     -1.1085139
+ 
+ Initial momenta of trajectory:            3
+   al     27.0000000      1.2498851     -3.7206946    -11.6725907
+   al     27.0000000     -1.2498851      3.7206946     -0.4856914
+   al     27.0000000      0.0000000      0.0000000     12.1582820
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      342.14  0.88451316E-01  -1.9373806      -1.8489293       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       342.14457       0.0000000    
+       100.00      352.46  0.91118186E-01  -1.9400475      -1.8489293       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       320.71622       30.131009    
+       200.00      361.21  0.93379247E-01  -1.9423086      -1.8489293       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       320.90534       30.329591    
+       300.00      361.87  0.93549629E-01  -1.9424789      -1.8489293       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       321.00784       30.445667    
+       400.00      354.79  0.91721684E-01  -1.9406510      -1.8489293       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       321.02184       30.456453    
+ Collision ends: exit 
+ 
+ Final information for trajectory           3
+       411.00      303.05  0.78345272E-01  -1.9272746      -1.8489293       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       321.25607       30.199286    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266531
+   al      0.7989096     -3.3734650     -0.1503838
+   al     -0.7989096     -1.7970095      0.9292314
+   al      0.0000000      5.1704745     -0.7788476
+ 
+ Final structure (A):
+   al      0.3120522     -3.3118655     -1.5666201
+   al     -0.3120522     -1.8586090      0.4539401
+   al      0.0000000      5.1704745      1.1126800
+ Final momenta (au):
+   al     27.0000000     -2.6646786     -0.8286929    -10.8798477
+   al     27.0000000      2.6646786      0.8286929     -1.2784343
+   al     27.0000000      0.0000000      0.0000000     12.1582820
+ Total angular momentum   =         189.06081261  au
+  Thermal properties at temperature         321.25606589 statistic on        409 steps
+      Potential energy minimum (eV):         -1.94266531
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.64398911       0.00260403       0.00404360
+   Kinetic energy (eV)=       0.08303801       0.00781209       0.09407853
+ Potential energy (eV)=      -1.93196732       0.00781209      -0.00404360
+     Total energy (eV)=      -1.84892931       0.00000000       0.00000000
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    411.000000000000       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.84892930 eV
+                  Final total energy   =        -1.84892932 eV
+                    Converged to       =    -0.13029709E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =       189.06081261 au
+                  Final angular mom.   =       189.06081261 au
+                     Converged to      =    -0.23797497E-08 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al    0.31205221   -3.31186553   -1.56662011
+          2         2        al   -0.31205221   -1.85860899    0.45394009
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    5.17047452    1.11268002
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.58523726   -0.55634001
+        2     27.000000    0.00000000    5.17047452    1.11268002
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.020433    0.00000000    0.00000000   -0.00012352
+        2      0.040865    0.00000000    0.00000000    0.00024704
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     15.836448   10.01977323   15.83644826   -8.29524264
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93326497    0.00810655    0.00000000    0.00000000    0.00810655
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            4  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =    124.31375  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =    372.94125  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           29
+ momiprin(3)    564623.073819858     
+ Rot. energy randomly generated:      0.02096 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al          -0.82210           0.11003           0.95828
+     2   al           0.82210          -0.11003          -0.95828
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.03703  eV
+ Initial potential energy=     -1.93717  eV
+ Initial total energy    =     -1.90014  eV
+ Initial temp            =    286.50097  K
+ Initial angular momentum=     29.49576  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al           7.90062           2.05326          -0.58787
+     2   al          -7.90062          -2.05326           0.58787
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    -4.08918  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.00693  eV
+ Relative speed generated:                   0.00273  A/fs
+ Initial impact parameter b =                6.90910  A
+ The two AG will collide in               1429.02202  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     4.08918  au
+ Setting initial CoM coordinates to      0.00000     6.90910    -3.89618  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.04396694  eV
+ Initial potential energy   =          -1.93717128  eV
+ Initial total energy       =          -1.89320434  eV
+ Initial temp               =         170.07152329  K
+ Total angular momentum     =          53.85427079  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            4
+   al     -0.8221013     -2.1930024      2.2570089
+   al      0.8221013     -2.4130654      0.3404416
+   al      0.0000000      4.6060678     -2.5974505
+ 
+ Initial momenta of trajectory:            4
+   al     27.0000000      7.9006228      2.0532589     -2.6324595
+   al     27.0000000     -7.9006228     -2.0532589     -1.4567176
+   al     27.0000000      0.0000000      0.0000000      4.0891771
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      174.40  0.45087192E-01  -1.9382915      -1.8932043       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       174.40485       0.0000000    
+       100.00      182.49  0.47176560E-01  -1.9403809      -1.8932043       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.36173       28.969552    
+       200.00      189.90  0.49093805E-01  -1.9422981      -1.8932043       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.50882       29.128262    
+       300.00      190.88  0.49345920E-01  -1.9425503      -1.8932043       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.59233       29.224935    
+       400.00      184.95  0.47812601E-01  -1.9410169      -1.8932043       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.60571       29.237035    
+       500.00      172.90  0.44698044E-01  -1.9379024      -1.8932043       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.54983       29.177708    
+       600.00      156.84  0.40546358E-01  -1.9337507      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.43379       29.088664    
+       700.00      139.92  0.36173149E-01  -1.9293775      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.27430       29.017334    
+       800.00      125.74  0.32506837E-01  -1.9257112      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       151.09362       28.990382    
+       900.00      117.47  0.30368227E-01  -1.9235726      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.91605       29.001147    
+      1000.00      117.02  0.30251632E-01  -1.9234560      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.76380       29.020222    
+      1100.00      124.49  0.32184310E-01  -1.9253887      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.65316       29.020301    
+      1200.00      138.17  0.35718535E-01  -1.9289229      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.59202       28.995524    
+      1300.00      154.96  0.40059485E-01  -1.9332639      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.57933       28.961963    
+      1400.00      171.28  0.44279169E-01  -1.9374835      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.60645       28.942110    
+      1500.00      183.89  0.47540301E-01  -1.9407447      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.65979       28.947510    
+      1600.00      190.56  0.49263864E-01  -1.9424682      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.72398       28.972223    
+      1700.00      190.34  0.49207692E-01  -1.9424121      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.78465       28.999259    
+      1800.00      183.58  0.47459170E-01  -1.9406636      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.83048       29.012747    
+      1900.00      171.62  0.44367828E-01  -1.9375722      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.85426       29.006954    
+      2000.00      156.47  0.40449637E-01  -1.9336540      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.85308       28.987819    
+      2100.00      140.37  0.36289137E-01  -1.9294935      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.82790       28.968032    
+      2200.00      125.54  0.32455294E-01  -1.9256597      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.78276       28.959632    
+      2300.00      113.87  0.29437467E-01  -1.9226419      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.72376       28.968151    
+      2400.00      106.77  0.27601422E-01  -1.9208058      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.65809       28.990683    
+      2500.00      105.07  0.27162265E-01  -1.9203667      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.59312       29.018046    
+      2600.00      108.97  0.28170666E-01  -1.9213751      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.53558       29.039474    
+      2700.00      118.02  0.30509832E-01  -1.9237142      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.49094       29.047543    
+      2800.00      131.14  0.33902609E-01  -1.9271070      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.46290       29.041259    
+ Collision ends: exit 
+ 
+ Final information for trajectory           4
+      2859.00      190.82  0.49330970E-01  -1.9425354      -1.8932044       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       150.60220       28.984380    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266531
+   al      0.9849935     -2.2955349     -0.6547292
+   al     -0.9849935     -2.3105329      0.8692509
+   al      0.0000000      4.6060678     -0.2145218
+ 
+ Final structure (A):
+   al     -0.7361895     -2.1570323     -0.3098907
+   al      0.7361895     -2.4490355     -2.2892974
+   al      0.0000000      4.6060678      2.5991881
+ Final momenta (au):
+   al     27.0000000      1.1735244      3.2409692      6.0053867
+   al     27.0000000     -1.1735244     -3.2409692    -10.0945639
+   al     27.0000000      0.0000000      0.0000000      4.0891771
+ Total angular momentum   =          53.85427077  au
+  Thermal properties at temperature         150.60220204 statistic on       2857 steps
+      Potential energy minimum (eV):         -1.94266531
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.64404531       0.00249783       0.00387834
+   Kinetic energy (eV)=       0.03893157       0.00749348       0.19247815
+ Potential energy (eV)=      -1.93213594       0.00749348      -0.00387834
+     Total energy (eV)=      -1.89320437       0.00000000       0.00000000
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    2858.99999999990       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.89320434 eV
+                  Final total energy   =        -1.89320441 eV
+                    Converged to       =    -0.69041101E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =        53.85427079 au
+                  Final angular mom.   =        53.85427077 au
+                     Converged to      =    -0.11344262E-07 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al   -0.73618949   -2.15703229   -0.30989066
+          2         2        al    0.73618949   -2.44903552   -2.28929744
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    4.60606780    2.59918810
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.30303390   -1.29959405
+        2     27.000000    0.00000000    4.60606780    2.59918810
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.002311    0.00000000    0.00000000   -0.00004154
+        2      0.004623    0.00000000    0.00000000    0.00008308
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     26.787812   -7.68094016   26.78781195   -9.66521012
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93323318    0.00272646    0.00000000    0.00000000    0.00272646
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            5  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =     17.39877  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =     52.19630  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           55
+ momiprin(3)    512358.334777562     
+ Rot. energy randomly generated:      0.08179 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           0.95899          -0.67920           0.27677
+     2   al          -0.95899           0.67920          -0.27677
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.08404  eV
+ Initial potential energy=     -1.92335  eV
+ Initial total energy    =     -1.83931  eV
+ Initial temp            =    650.14987  K
+ Initial angular momentum=     55.49775  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al          -0.77203          -8.35573          -9.03243
+     2   al           0.77203           8.35573           9.03243
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000   -14.95681  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.09276  eV
+ Relative speed generated:                   0.00997  A/fs
+ Initial impact parameter b =                7.69987  A
+ The two AG will collide in                190.99514  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    14.95681  au
+ Setting initial CoM coordinates to      0.00000     7.69987    -1.90469  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.17680186  eV
+ Initial potential energy   =          -1.92335143  eV
+ Initial total energy       =          -1.74654957  eV
+ Initial temp               =         683.89933342  K
+ Total angular momentum     =         253.65341692  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            5
+   al      0.9589873     -3.2458287      0.9116719
+   al     -0.9589873     -1.8874187      0.3581238
+   al      0.0000000      5.1332474     -1.2697957
+ 
+ Initial momenta of trajectory:            5
+   al     27.0000000     -0.7720314     -8.3557330    -16.5108367
+   al     27.0000000      0.7720314      8.3557330      1.5540223
+   al     27.0000000      0.0000000      0.0000000     14.9568144
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      687.98  0.17785687      -1.9244064      -1.7465496       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       687.98030       0.0000000    
+       100.00      692.62  0.17905684      -1.9256064      -1.7465496       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       703.54454       40.592520    
+       200.00      703.55  0.18188231      -1.9284319      -1.7465496       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       703.64771       40.572305    
+       300.00      715.66  0.18501164      -1.9315612      -1.7465496       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       703.76035       40.571333    
+ Collision ends: exit 
+ 
+ Final information for trajectory           5
+       382.00      692.88  0.17912462      -1.9256742      -1.7465496       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       704.46356       41.356056    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266321
+   al      0.0356601     -3.4692370     -1.2568234
+   al     -0.0356601     -1.6640104      0.4589933
+   al      0.0000000      5.1332474      0.7978300
+ 
+ Final structure (A):
+   al     -0.2475390     -3.2765772     -1.5824068
+   al      0.2475390     -1.8566702      0.3125464
+   al      0.0000000      5.1332474      1.2698604
+ Final momenta (au):
+   al     27.0000000     -9.0064156      8.6583274     -7.8220334
+   al     27.0000000      9.0064156     -8.6583274     -7.1347810
+   al     27.0000000      0.0000000      0.0000000     14.9568144
+ Total angular momentum   =         253.65341691  au
+  Thermal properties at temperature         704.46355966 statistic on        380 steps
+      Potential energy minimum (eV):         -1.94266321
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.64289297       0.00356773       0.00554950
+   Kinetic energy (eV)=       0.18212934       0.01070320       0.05876703
+ Potential energy (eV)=      -1.92867892       0.01070320      -0.00554950
+     Total energy (eV)=      -1.74654958       0.00000005      -0.00000003
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    382.000000000001       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.74654957 eV
+                  Final total energy   =        -1.74654959 eV
+                    Converged to       =    -0.10716580E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =       253.65341692 au
+                  Final angular mom.   =       253.65341691 au
+                     Converged to      =    -0.84990290E-08 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al   -0.24753898   -3.27657716   -1.58240678
+          2         2        al    0.24753898   -1.85667022    0.31254641
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    5.13324738    1.26986036
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.56662369   -0.63493018
+        2     27.000000    0.00000000    5.13324738    1.26986036
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.030921    0.00000000    0.00000000   -0.00015195
+        2      0.061842    0.00000000    0.00000000    0.00030390
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     32.266739   31.92700972   31.92998006  -32.26673864
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93197589    0.00997247    0.00000000    0.00000000    0.00997247
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            6  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =    162.92863  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =    488.78588  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           36
+ momiprin(3)    550904.922031377     
+ Rot. energy randomly generated:      0.03290 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al          -1.00389           0.74508          -0.06550
+     2   al           1.00389          -0.74508           0.06550
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.05396  eV
+ Initial potential energy=     -1.94216  eV
+ Initial total energy    =     -1.88821  eV
+ Initial temp            =    417.42615  K
+ Initial angular momentum=     36.49658  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al           0.84454          -8.85408           4.29913
+     2   al          -0.84454           8.85408          -4.29913
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000   -15.21131  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.09595  eV
+ Relative speed generated:                   0.01014  A/fs
+ Initial impact parameter b =                6.09752  A
+ The two AG will collide in                500.19742  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    15.21131  au
+ Setting initial CoM coordinates to      0.00000     6.09752    -5.07308  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.14990360  eV
+ Initial potential energy   =          -1.94216264  eV
+ Initial total energy       =          -1.79225904  eV
+ Initial temp               =         579.85235530  K
+ Total angular momentum     =         188.49049415  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            6
+   al     -1.0038918     -1.2874221      1.6255270
+   al      1.0038918     -2.7775901      1.7565265
+   al      0.0000000      4.0650122     -3.3820535
+ 
+ Initial momenta of trajectory:            6
+   al     27.0000000      0.8445426     -8.8540759     -3.3065263
+   al     27.0000000     -0.8445426      8.8540759    -11.9047824
+   al     27.0000000      0.0000000      0.0000000     15.2113087
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      581.14  0.15023687      -1.9424959      -1.7922590       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       581.14149       0.0000000    
+       100.00      581.68  0.15037550      -1.9426345      -1.7922590       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       541.00631       30.477567    
+       200.00      577.43  0.14927624      -1.9415353      -1.7922590       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       540.97324       30.435262    
+       300.00      567.58  0.14672979      -1.9389888      -1.7922590       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       540.88285       30.332512    
+       400.00      553.61  0.14312016      -1.9353792      -1.7922590       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       540.74364       30.207047    
+       500.00      537.90  0.13905721      -1.9313163      -1.7922591       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       540.56965       30.100940    
+       600.00      523.29  0.13528200      -1.9275411      -1.7922591       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       540.37898       30.041305    
+       700.00      512.62  0.13252230      -1.9247814      -1.7922591       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       540.19154       30.028723    
+       800.00      508.01  0.13133038      -1.9235894      -1.7922591       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       540.02613       30.040985    
+       900.00      510.40  0.13194964      -1.9242087      -1.7922591       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       539.89768       30.049683    
+      1000.00      519.31  0.13425327      -1.9265123      -1.7922591       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       539.81512       30.038212    
+ Collision ends: exit 
+ 
+ Final information for trajectory           6
+      1001.00      523.53  0.13534234      -1.9276014      -1.7922591       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       539.81512       30.038212    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266526
+   al     -0.7651986     -2.7852699      0.5272163
+   al      0.7651986     -1.2797423     -0.7354860
+   al      0.0000000      4.0650122      0.2082697
+ 
+ Final structure (A):
+   al      0.6551928     -3.0079589     -1.3979852
+   al     -0.6551928     -1.0570533     -1.9881600
+   al      0.0000000      4.0650122      3.3861452
+ Final momenta (au):
+   al     27.0000000      7.8483082      0.9212936    -10.5736438
+   al     27.0000000     -7.8483082     -0.9212936     -4.6376649
+   al     27.0000000      0.0000000      0.0000000     15.2113087
+ Total angular momentum   =         188.49049414  au
+  Thermal properties at temperature         539.81511637 statistic on        999 steps
+      Potential energy minimum (eV):         -1.94266526
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.64393384       0.00258734       0.00401802
+   Kinetic energy (eV)=       0.13954247       0.00776201       0.05562471
+ Potential energy (eV)=      -1.93180152       0.00776201      -0.00401802
+     Total energy (eV)=      -1.79225905       0.00000000       0.00000000
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    1000.99999999998       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.79225904 eV
+                  Final total energy   =        -1.79225906 eV
+                    Converged to       =    -0.23797494E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =       188.49049415 au
+                  Final angular mom.   =       188.49049414 au
+                     Converged to      =    -0.76728384E-08 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al    0.65519276   -3.00795887   -1.39798520
+          2         2        al   -0.65519276   -1.05705333   -1.98815998
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    4.06501220    3.38614519
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.03250610   -1.69307259
+        2     27.000000    0.00000000    4.06501220    3.38614519
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.031982    0.00000000    0.00000000   -0.00015453
+        2      0.063965    0.00000000    0.00000000    0.00030907
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     31.215557    9.91453099   16.10251833   31.21555666
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93587945    0.01014216    0.00000000    0.00000000    0.01014216
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            7  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =     17.14044  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =     51.42131  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           63
+ momiprin(3)    582959.877462862     
+ Rot. energy randomly generated:      0.09410 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           0.63772          -0.46884          -1.01584
+     2   al          -0.63772           0.46884           1.01584
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.09632  eV
+ Initial potential energy=     -1.92332  eV
+ Initial total energy    =     -1.82700  eV
+ Initial temp            =    745.15129  K
+ Initial angular momentum=     63.49803  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al           4.20240          11.39830          -5.16024
+     2   al          -4.20240         -11.39830           5.16024
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    -8.16181  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.02762  eV
+ Relative speed generated:                   0.00544  A/fs
+ Initial impact parameter b =                7.82366  A
+ The two AG will collide in                240.02922  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     8.16181  au
+ Setting initial CoM coordinates to      0.00000     7.82366    -1.30621  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.12394141  eV
+ Initial potential energy   =          -1.92331804  eV
+ Initial total energy       =          -1.79937663  eV
+ Initial temp               =         479.42624324  K
+ Total angular momentum     =         177.09071667  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            7
+   al      0.6377170     -3.0767284     -0.5804374
+   al     -0.6377170     -2.1390458      1.4512469
+   al      0.0000000      5.2157742     -0.8708095
+ 
+ Initial momenta of trajectory:            7
+   al     27.0000000      4.2024036     11.3983002     -9.2411493
+   al     27.0000000     -4.2024036    -11.3983002      1.0793370
+   al     27.0000000      0.0000000      0.0000000      8.1618122
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      476.65  0.12322439      -1.9226010      -1.7993766       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       476.65268       0.0000000    
+       100.00      474.63  0.12270261      -1.9220792      -1.7993766       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       519.94692       27.692345    
+       200.00      471.28  0.12183496      -1.9212116      -1.7993766       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       519.91295       27.748759    
+       300.00      469.48  0.12136938      -1.9207460      -1.7993766       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       519.88837       27.790872    
+       400.00      469.30  0.12132233      -1.9206990      -1.7993766       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       519.87354       27.816496    
+ Collision ends: exit 
+ 
+ Final information for trajectory           7
+       481.00      520.05  0.13444471      -1.9338213      -1.7993766       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       521.27742       27.299712    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266531
+   al      0.6427131     -2.0609971     -0.7960955
+   al     -0.6427131     -3.1547771      1.0356450
+   al      0.0000000      5.2157742     -0.2395495
+ 
+ Final structure (A):
+   al     -0.1769269     -1.4101210     -0.0422366
+   al      0.1769269     -3.8056532     -0.8319888
+   al      0.0000000      5.2157742      0.8742254
+ Final momenta (au):
+   al     27.0000000     -7.6695842     -0.2983244      7.5076736
+   al     27.0000000      7.6695842      0.2983244    -15.6694859
+   al     27.0000000      0.0000000      0.0000000      8.1618122
+ Total angular momentum   =         177.09071666  au
+  Thermal properties at temperature         521.27741654 statistic on        479 steps
+      Potential energy minimum (eV):         -1.94266531
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.64472050       0.00234839       0.00364249
+   Kinetic energy (eV)=       0.13478488       0.00704516       0.05226966
+ Potential energy (eV)=      -1.93416151       0.00704516      -0.00364249
+     Total energy (eV)=      -1.79937663       0.00000000       0.00000000
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    480.999999999997       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.79937663 eV
+                  Final total energy   =        -1.79937663 eV
+                    Converged to       =    -0.80567870E-08 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =       177.09071667 au
+                  Final angular mom.   =       177.09071666 au
+                     Converged to      =    -0.89674757E-08 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al   -0.17692690   -1.41012100   -0.04223657
+          2         2        al    0.17692690   -3.80565321   -0.83198883
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    5.21577421    0.87422540
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.60788711   -0.43711270
+        2     27.000000    0.00000000    5.21577421    0.87422540
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.009208    0.00000000    0.00000000   -0.00008292
+        2      0.018415    0.00000000    0.00000000    0.00016583
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     52.905574   52.90557431   -3.69707715   34.91893221
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93279800    0.00544190    0.00000000    0.00000000    0.00544190
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            8  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =     40.34672  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =    121.04016  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           38
+ momiprin(3)    579695.737543235     
+ Rot. energy randomly generated:      0.03478 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           0.30694           0.66022           1.05785
+     2   al          -0.30694          -0.66022          -1.05785
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.04000  eV
+ Initial potential energy=     -1.92632  eV
+ Initial total energy    =     -1.88632  eV
+ Initial temp            =    309.44077  K
+ Initial angular momentum=     38.49675  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al           4.91047          -6.89250          -0.85153
+     2   al          -4.91047           6.89250           0.85153
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000   -20.19814  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.16917  eV
+ Relative speed generated:                   0.01347  A/fs
+ Initial impact parameter b =                7.23660  A
+ The two AG will collide in                241.15692  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    20.19814  au
+ Setting initial CoM coordinates to      0.00000     7.23660    -3.24769  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.20916754  eV
+ Initial potential energy   =          -1.92631769  eV
+ Initial total energy       =          -1.71715015  eV
+ Initial temp               =         809.09524762  K
+ Total angular momentum     =         303.02681823  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            8
+   al      0.3069435     -1.7519837      2.1404132
+   al     -0.3069435     -3.0724158      0.0247149
+   al      0.0000000      4.8243995     -2.1651281
+ 
+ Initial momenta of trajectory:            8
+   al     27.0000000      4.9104739     -6.8925003    -10.9506028
+   al     27.0000000     -4.9104739      6.8925003     -9.2475394
+   al     27.0000000      0.0000000      0.0000000     20.1981422
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      813.45  0.21029395      -1.9274441      -1.7171501       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       813.45237       0.0000000    
+       100.00      822.47  0.21262481      -1.9297750      -1.7171501       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       833.36369       27.457501    
+       200.00      836.84  0.21634085      -1.9334910      -1.7171502       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       833.57112       27.393965    
+       300.00      850.59  0.21989424      -1.9370444      -1.7171502       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       833.77775       27.399289    
+       400.00      862.03  0.22285240      -1.9400026      -1.7171502       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       833.97132       27.461300    
+ Collision ends: exit 
+ 
+ Final information for trajectory           8
+       483.00      800.07  0.20683420      -1.9239844      -1.7171502       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       834.03331       27.714332    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -1.94266531
+   al      0.8188438     -2.5052646      0.8715386
+   al     -0.8188438     -2.3191349     -0.9958230
+   al      0.0000000      4.8243995      0.1242844
+ 
+ Final structure (A):
+   al      0.9549274     -3.1490318     -0.6366275
+   al     -0.9549274     -1.6753676     -1.5346610
+   al      0.0000000      4.8243995      2.1712885
+ Final momenta (au):
+   al     27.0000000     -2.6425728     -3.5714227    -17.0550682
+   al     27.0000000      2.6425728      3.5714227     -3.1430740
+   al     27.0000000      0.0000000      0.0000000     20.1981422
+ Total angular momentum   =         303.02681823  au
+  Thermal properties at temperature         834.03330692 statistic on        481 steps
+      Potential energy minimum (eV):         -1.94266531
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.64425858       0.00238935       0.00370868
+   Kinetic energy (eV)=       0.21562560       0.00716805       0.03324303
+ Potential energy (eV)=      -1.93277575       0.00716805      -0.00370868
+     Total energy (eV)=      -1.71715015       0.00000000       0.00000000
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    482.999999999997       fs; Products 
+ ireact,nfrdep,nfrag            0           2           2           2
+           1
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.71715015 eV
+                  Final total energy   =        -1.71715016 eV
+                    Converged to       =    -0.10603742E-07 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =       303.02681823 au
+                  Final angular mom.   =       303.02681823 au
+                     Converged to      =    -0.57532930E-08 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al    0.95492742   -3.14903183   -0.63662747
+          2         2        al   -0.95492742   -1.67536764   -1.53466103
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         3        al    0.00000000    4.82439947    2.17128850
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     54.000000    0.00000000   -2.41219973   -1.08564425
+        2     27.000000    0.00000000    4.82439947    2.17128850
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.056390    0.00000000    0.00000000   -0.00020520
+        2      0.112779    0.00000000    0.00000000    0.00041039
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     25.432056   25.43205554   20.62036629  -20.24872945
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2    7.93574060    0.01346713    0.00000000    0.00000000    0.01346713
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            9  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =    164.51678  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =    493.55033  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           20
+ momiprin(3)    549571.429274165     
+ Rot. energy randomly generated:      0.01040 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           0.17303           0.70379          -1.01891
+     2   al          -0.17303          -0.70379           1.01891
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.03166  eV
+ Initial potential energy=     -1.94237  eV
+ Initial total energy    =     -1.91070  eV
+ Initial temp            =    244.95846  K
+ Initial angular momentum=     20.49390  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al          -1.21333           0.09338           7.46915
+     2   al           1.21333          -0.09338          -7.46915
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000   -12.36981  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.06345  eV
+ Relative speed generated:                   0.00825  A/fs
+ Initial impact parameter b =                1.16663  A
+ The two AG will collide in                951.27111  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    12.36981  au
+ Setting initial CoM coordinates to      0.00000     1.16663    -7.84569  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.09511235  eV
+ Initial potential energy   =          -1.94236793  eV
+ Initial total energy       =          -1.84725558  eV
+ Initial temp               =         367.91055561  K
+ Total angular momentum     =          47.61204603  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:            9
+   al      0.1730312      0.3149176      1.5963191
+   al     -0.1730312     -1.0926712      3.6341406
+   al      0.0000000      0.7777536     -5.2304598
+ 
+ Initial momenta of trajectory:            9
+   al     27.0000000     -1.2133349      0.0933846      1.2842399
+   al     27.0000000      1.2133349     -0.0933846    -13.6540524
+   al     27.0000000      0.0000000      0.0000000     12.3698125
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      368.83  0.95349581E-01  -1.9426052      -1.8472556       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       368.82822       0.0000000    
+       100.00      368.19  0.95185148E-01  -1.9424407      -1.8472556       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       328.59340       30.009442    
+       200.00      360.47  0.93187862E-01  -1.9404434      -1.8472556       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       328.51042       29.906727    
+       300.00      650.63  0.16819977      -2.0154554      -1.8472556       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       351.94373       68.182664    
+ Two reactants in close contact at   0.35300000E+03 fs
+ Two reactants reaches the turning point at   0.39800000E+03 fs
+       400.00     2557.41  0.66114348      -2.5084002      -1.8472567       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       933.86336       1296.4938    
+ Reaction occurs at         402.00000000  fs
+ 
+ Final information for trajectory           9
+       402.00     3381.52  0.87419100      -2.7214480      -1.8472570       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       938.96454       1298.8892    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -3.35928528
+   al      0.0562484      0.6655590      0.2890287
+   al     -0.0753564     -1.4208124      1.9483577
+   al      0.0191080      0.7552534     -2.2373864
+ 
+ Final structure (A):
+   al      0.0345852      0.5460187      0.2046947
+   al     -0.0589804     -1.2937095      1.7184867
+   al      0.0243951      0.7476908     -1.9231814
+ Final momenta (au):
+   al     27.0000000     -1.6734401    -14.8454481     42.9386566
+   al     27.0000000      1.6046227     12.5542983    -23.4758629
+   al     27.0000000      0.0688174      2.2911498    -19.4627938
+ Total angular momentum   =          47.61205535  au
+  Thermal properties at temperature         938.96453942 statistic on        400 steps
+      Potential energy minimum (eV):         -3.35928528
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.69678851       0.11204263       0.16079861
+   Kinetic energy (eV)=       0.24310987       0.33612771       1.38261649
+ Potential energy (eV)=      -2.09036553       0.33612788      -0.16079861
+     Total energy (eV)=      -1.84725566       0.00000031      -0.00000017
+ Collision ends: reactant return            1  times and stick at least 
+  0.000000000000000E+000  fs and at most    3.99999999999983       fs; Products 
+ ireact,nfrdep,nfrag            1           0           1           3
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.84725558 eV
+                  Final total energy   =        -1.84725699 eV
+                    Converged to       =    -0.14036372E-05 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =        47.61204603 au
+                  Final angular mom.   =        47.61205535 au
+                     Converged to      =     0.93200636E-05 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            1
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al    0.03458524    0.54601870    0.20469469
+          2         2        al   -0.05898038   -1.29370947    1.71848670
+          3         3        al    0.02439514    0.74769077   -1.92318139
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     81.000000    0.00000000    0.00000000    0.00000000
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.000000   -0.00000000    0.00000000   -0.00000000
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     47.612055   47.49788069   -0.21208619    3.28848956
+ --------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY           10  OUT OF           10 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 0:  Initial coordinates are specified by the user
+ Placing CoM at origin
+ 
+ Normal mode analysis
+ VibSELECT = 2: randomly generate vibrational states:
+  0.000000000000000E+000
+ Turning point info
+      Mode     Q. Number  Energy (eV)  Distance (mass-scaled bohr)
+          1     0.00000     0.02156     0.58835
+         HO approximation to the internal energy =           0.02156280 eV
+         Thermal vibrational energy              =           5.23683339 eV
+         HO approximation to the total energy    =          -1.92110246 eV
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ 
+ Removed CoM motion
+ Calculated temp =     75.90572  K
+ 
+ Transform the AG to its principal axes of rotation coord. sys.
+ Transform moment after Rotating the AG
+ Total angular momentum before remove      0.00000  au
+ Overall angular motion removed
+ Calculated temp =    227.71717  K
+ Total angular momentum after remove      0.00000  au
+ 
+ Set initial rotation states
+ Stateselect of rotation only for linear AG
+ Rotational state randomly decided
+ Rot. state generated:           36
+ momiprin(3)    519208.390306223     
+ Rot. energy randomly generated:      0.03490 eV
+ Set initial rotation orientation
+ Rotate momentum to new orientation
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   al           1.07672           0.47903          -0.29711
+     2   al          -1.07672          -0.47903           0.29711
+ 
+ Info for this AG only
+ Initial kinetic energy  =      0.04472  eV
+ Initial potential energy=     -1.93091  eV
+ Initial total energy    =     -1.88620  eV
+ Initial temp            =    345.93977  K
+ Initial angular momentum=     36.49658  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   al          -4.46518          -4.57469          -6.32551
+     2   al           4.46518           4.57469           6.32551
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000   -10.87931  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ Generating initial conditions for AG            2
+ -------------------------------------------
+ Single atom AG
+ Info for this AG only
+ Initial kinetic energy  =      0.00000  eV
+ Initial potential energy=      0.00000  eV
+ Initial total energy    =      0.00000  eV
+ Initial temp            =      0.00000  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     3   al           0.00000           0.00000           0.00000
+ 
+ Relative translation energy generated:      0.04908  eV
+ Relative speed generated:                   0.00725  A/fs
+ Initial impact parameter b =                1.32719  A
+ The two AG will collide in               1078.07496  fs
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000    10.87931  au
+ Setting initial CoM coordinates to      0.00000     1.32719    -7.82013  A
+ 
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           0.09379584  eV
+ Initial potential energy   =          -1.93091405  eV
+ Initial total energy       =          -1.83711821  eV
+ Initial temp               =         362.81809943  K
+ Total angular momentum     =          34.22309954  au
+ 
+ 
+ Total number of freedoms:            6
+ Vibration freedoms:            1
+ Initial structure of trajectory:           10
+   al      1.0767210      0.0366306      2.3096019
+   al     -1.0767210     -0.9214208      2.9038189
+   al      0.0000000      0.8847902     -5.2134208
+ 
+ Initial momenta of trajectory:           10
+   al     27.0000000     -4.4651751     -4.5746853    -11.7651607
+   al     27.0000000      4.4651751      4.5746853      0.8858500
+   al     27.0000000      0.0000000      0.0000000     10.8793107
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)        Berry            <T(K)>       st.dev(T(K))
+         1.00      356.98  0.92285433E-01  -1.9294036      -1.8371182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       356.97558      0.38146973E-05
+       100.00      346.58  0.89597477E-01  -1.9267157      -1.8371182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       361.98892       32.453685    
+       200.00      334.01  0.86349473E-01  -1.9234677      -1.8371182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       361.78664       32.558499    
+       300.00      527.07  0.13625711      -1.9733753      -1.8371182       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       375.50664       51.651662    
+ Two reactants in close contact at   0.36300000E+03 fs
+       400.00     4917.65   1.2713115      -3.1084319      -1.8371204       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       924.53944       1286.2727    
+ Reaction occurs at         412.00000000  fs
+ 
+ Final information for trajectory          10
+       412.00     2357.02  0.60933822      -2.4464593      -1.8371211       0.0000000       0.0000000       0.0000000       0.0000000       0.0000000       983.57958       1324.9063    
+ 
+ Lowest energy structure (A):
+              Potential energy (eV):         -3.33812357
+   al      0.1725230     -0.3226922     -0.0811187
+   al     -0.2860507     -0.2766455      2.4969240
+   al      0.1135277      0.5993376     -2.4158053
+ 
+ Final structure (A):
+   al      0.0087315     -0.2800324     -0.1624486
+   al     -0.1638138     -0.2470983      2.2442238
+   al      0.1550823      0.5271308     -2.0817753
+ Final momenta (au):
+   al     27.0000000    -20.8477880     -8.4673704     21.6648194
+   al     27.0000000     14.4637426      3.7107459    -29.6403496
+   al     27.0000000      6.3840454      4.7566245      7.9755302
+ Total angular momentum   =          34.22309817  au
+  Thermal properties at temperature         983.57957551 statistic on        410 steps
+      Potential energy minimum (eV):         -3.33812357
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=       0.69726289       0.11427973       0.16389763
+   Kinetic energy (eV)=       0.25467038       0.34283906       1.34620704
+ Potential energy (eV)=      -2.09178867       0.34283920      -0.16389763
+     Total energy (eV)=      -1.83711829       0.00000043      -0.00000023
+ Collision ends: reactant return            0  times and stick at least 
+  0.000000000000000E+000  fs and at most    48.9999999999994       fs; Products 
+ ireact,nfrdep,nfrag            1           0           1           3
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.0 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =        -1.83711821 eV
+                  Final total energy   =        -1.83712107 eV
+                    Converged to       =    -0.28634421E-05 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =        34.22309954 au
+                  Final angular mom.   =        34.22309817 au
+                     Converged to      =    -0.13677903E-05 au
+ 
+ Electronic state population conservation
+                                  total              1
+ Initial populations  =         1.00000        1.00000
+ Final populations    =         1.00000        1.00000
+ Converged to         =     0.00000000E+00
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           1
+ 
+ Fragment analysis information
+ Number of fragments found:            1
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        al    0.00873153   -0.28003241   -0.16244856
+          2         2        al   -0.16381380   -0.24709835    2.24422382
+          3         3        al    0.15508227    0.52713076   -2.08177526
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     81.000000   -0.00000000    0.00000000   -0.00000000
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.000000   -0.00000000   -0.00000000    0.00000000
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     34.223098   10.69650194   30.75509595  -10.53230115
+ --------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+                    Collision propability    0.48661800E-02
+                     Reactive propability    0.24330900E-01
+              Reactive cross-section (A2)    0.48091494E+01
+                       Rate constant (au)    0.53847618E-02
+           Rate constant (cm3 s-1 mole-1)    0.32987889E-10
+ CPU time for all trajectories is                  0.1 s or                  0.0 s per trajectory.
+
+Well done!

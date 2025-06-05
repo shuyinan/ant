@@ -1,0 +1,21 @@
+#!/bin/bash -l
+#
+# Job: CH-IIIA
+#
+#
+#
+# To submit this script to the queue type:
+#    qsub CH-IIIA.pbs
+#
+#PBS -m n
+#PBS -l nodes=1:ppn=8
+#PBS -l walltime=1:00:00
+#PBS -l mem=12000mb
+
+cd $PBS_O_WORKDIR
+module load intel
+module load gaussian/g09.c01.mngfm64
+
+/usr/bin/time ../../exe/ANT-potmopac.x.opt  < hcoh-htransfer.in > ./output/hcoh-htransfer.out
+
+

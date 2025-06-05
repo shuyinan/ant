@@ -1,0 +1,58 @@
+$control potflag=3 nve temp0=2000.0d0
+#diabatic
+deltate=0.1d0
+hstep0=1.0d0  eps=1.d-8
+te0fixed=6.6924d0
+bulstointhack
+ranseed=123456789
+$end
+$output outflag=5
+10 11 20 21 29
+nprint=1 minprinttrapz
+$end
+$cell cubic
+1000.0d0
+$end
+$surface 
+nsurf0=2 nsurfi=2 nsurft=2 methflag=5 repflgi=0 ntrapz=3 nvers=1 stodecoflag=1 
+$end
+$termcon termflag=3 t_stime=100000.0d0
+nbondbreak=3
+1 2  10.0d0
+1 3  10.0d0
+1 4  10.0d0
+#bondbrthre=5.0d0
+$end
+$analysis nstat=1 $end
+$traject ntraj=1 tflag1=0
+# keepangmom
+#nreinit=1000000
+$end
+$data
+nmol=1
+# fist AG
+natom=4 initx=0 initp=-1 vibselect=1 vibdist=2
+0 1
+##V1 nonplanar min Final Energy  0.226951674209274756E-04  eV
+#   N  14.0067400        .00000000      .00000000      .00187756
+#   H   1.0079400        .93766815      .00000000      .39401259
+#   H   1.0079400       -.46883407      .81204443      .39401259
+#   H   1.0079400       -.46883407     -.81204443      .39401259
+#U11 nonplanar min Final Energy  0.734227561330955403E-01  eV
+#   N  14.0067400        .00000000      .00000000      .02099420
+#   H   1.0079400        .93811032      .00000000      .38764037
+#   H   1.0079400       -.46905516      .81242737      .38764037
+#   H   1.0079400       -.46905516     -.81242737      .38764037
+#V1 (==U11) planar min Final Energy  0.326459920262458958  eV
+#   N  14.0067400        .00000000      .00000000      .00000000
+#   H   1.0079400        .99998263      .00000000      .00000000
+#   H   1.0079400       -.49999132      .86601036      .00000000
+#   H   1.0079400       -.49999132     -.86601036      .00000000
+#V2 (==U22) planar min Final Energy  5.92291529955018614  eV
+  N  14.0067400        .00000000      .00000000      .00000000
+  H   1.0079400       1.03922459      .00000000      .00000000
+  H   1.0079400       -.51961230      .89999490      .00000000
+  H   1.0079400       -.51961230     -.89999490      .00000000
+vibstates
+0 0 0 0 0 0
+$end 

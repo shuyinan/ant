@@ -1,0 +1,26 @@
+#!/usr/bin/perl -w
+
+# Set this alias in .bashrc:   alias x='exec_mopac'
+# Then run a batch of calculations of MOPAC input files like this:
+#   x  w1t.dat  hydrogen.dat oxygen.dat
+# or like this:
+#   x  w??.dat
+#
+
+die "No argument!!\n\n" if (scalar (@ARGV)<1);
+foreach $fn (@ARGV) {
+   $in=$fn;
+   $out=$fn;
+   if ($fn=~m/\.dat/) {
+      $out=~s/\.dat$/\.out/;
+   } else {
+      $out.="\.out";
+   }
+   if (!(-e $fn)) {
+      warn "COULD NOT FIND $fn IN CURRENT DIRECTORY!!";
+      next;
+   }
+   print " Doing...    ./mopac5019mn.exe < $in > $out\n";
+   `./mopac5019mn.exe < $in > $out`;
+
+}

@@ -1,0 +1,502 @@
+ *******************************************************************************
+ **  Welcome to MOPAC 5.018mn - A version of MOPAC for Direct Molecular Dynamics
+ *******************************************************************************
+
+                              MNDO-D CALCULATION RESULTS
+
+
+ *******************************************************************************
+ *          MOPAC:  VERSION 5.019               CALC'D. Mon Dec 1               
+ *  EXTERNAL - USE ATOMIC PARAMETERS FROM THE FOLLOWING FILE
+               t5.par 
+ *  POLAR    - CALCULATE FIRST, SECOND AND THIRD-ORDER POLARIZABILITIES
+ *  GRADIENTS- ALL GRADIENTS TO BE PRINTED
+ *   T=      - A TIME OF  3600.0 SECONDS REQUESTED
+ *  DUMP=N   - RESTART FILE WRITTEN EVERY 36000.0 SECONDS
+ *  1SCF     - DO 1 SCF AND THEN STOP 
+ *  MNDO-D   - THE MNDO-D HAMILTONIAN TO BE USED
+ *  MOD4     - ZERO QUADRUPOLE TERMS IN HP 2-ELEC INTEGRAL
+ *  MOD5     - USE GENERALIZED PAIRWISE CORE-CORE INTERACTION
+ *  MOD6     - USING PMOV1A MODIFICATIONS TO PMOV1.
+ *  MOD7     - USING NEW PAIRWISE RESONANCE INTEGRAL.
+ ***********************************************************************200BY400
+ MNDO-D MOD4 MOD5 MOD6 MOD7 POLAR 1SCF GRAD EXTERNAL=t5.par                                                                                                     
+ Comments go on this line.                                                      
+ Methanol.                                                                      
+
+    ATOM   CHEMICAL  BOND LENGTH    BOND ANGLE     TWIST ANGLE
+   NUMBER  SYMBOL    (ANGSTROMS)     (DEGREES)      (DEGREES)
+    (I)                  NA:I          NB:NA:I      NC:NB:NA:I     NA   NB   NC
+
+      1      C
+      2      O         1.41410 *                                   1
+      3     Hp         1.08596 *      106.88471 *                  1    2
+      4     Hp         1.09138 *      111.93302 *   118.63055 *    1    2    3
+      5     Hp         1.09138 *      111.93302 *   241.36945 *    1    2    3
+      6     Hp         0.95509 *      108.52669 *   180.00000 *    2    1    3
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM         X         Y         Z
+
+     1         C        0.0000    0.0000    0.0000
+     2         O        1.4141    0.0000    0.0000
+     3        Hp       -0.3154    1.0391    0.0000
+     4        Hp       -0.4077   -0.4851   -0.8886
+     5        Hp       -0.4077   -0.4851    0.8886
+     6        Hp        1.7176   -0.9056    0.0000
+
+
+      EXTERNAL PARAMETERS LOADED:
+
+
+      PARAMETER TYPE      ELEMENT    PARAMETER
+          PMODS parameter # 5         0.000000
+          PMODS parameter # 6         0.000000
+          SRP BETSS        HP HP     -6.098000
+          SRP BETSP        HP HP      0.000000
+          SRP BETPP        HP HP     -0.760000
+          SRP BETSS        C  HP    -13.704000
+          SRP BETSP        C  HP     -0.282000
+          SRP BETSS        C  C     -13.168000
+          SRP BETSP        HP C      -6.701000
+          SRP BETPP        C  HP     -0.762000
+          SRP BETSP        C  C     -14.640000
+          SRP BETPP        C  C      -6.851000
+          SRP BETSS        O  HP    -14.923000
+          SRP BETSP        O  HP     -0.347000
+          SRP BETSS        O  C     -27.678000
+          SRP BETSP        O  C     -17.943000
+          SRP BETSS        O  O     -20.932000
+          SRP BETSP        HP O     -25.614000
+          SRP BETPP        O  HP     -1.639000
+          SRP BETSP        C  O     -39.434000
+          SRP BETPP        O  C     -26.349000
+          SRP BETSP        O  O     -18.304000
+          SRP BETPP        O  O     -37.915000
+          MOD7 KPRSS       F  F      -0.247000
+          MOD7 KPRSP       F  F       0.754000
+          MOD7 KPRPP       F  F       0.132000
+          MOD7 KPRSS       C  F      -0.325000
+          MOD7 KPRSP       C  F       0.389000
+          MOD7 KPRSS       C  C      -0.318000
+          MOD7 KPRSP       F  C       0.059000
+          MOD7 KPRPP       C  F       0.021000
+          MOD7 KPRSP       C  C      -0.125000
+          MOD7 KPRPP       C  C       0.100000
+          MOD7 KPRSS       O  F      -0.147000
+          MOD7 KPRSP       O  F       0.252000
+          MOD7 KPRSS       O  C      -0.260000
+          MOD7 KPRSP       O  C      -0.066000
+          MOD7 KPRSS       O  O      -0.913000
+          MOD7 KPRSP       F  O      -0.013000
+          MOD7 KPRPP       O  F       0.308000
+          MOD7 KPRSP       C  O      -0.157000
+          MOD7 KPRPP       O  C       0.036000
+          MOD7 KPRSP       O  O       0.871000
+          MOD7 KPRPP       O  O      -0.907000
+          MOD5 C0AB        F  F       0.353000
+          MOD5 C0AB        F  C       0.538000
+          MOD5 C0AB        F  O       0.573000
+          MOD5 C0AB        C  C       0.811000
+          MOD5 C0AB        C  O       0.530000
+          MOD5 C0AB        O  O       0.558000
+          MOD5 C1AB        F  F       0.388000
+          MOD5 C1AB        F  C       0.173000
+          MOD5 C1AB        F  O       0.663000
+          MOD5 C1AB        C  C       0.297000
+          MOD5 C1AB        C  O       0.695000
+          MOD5 C1AB        O  O       0.338000
+          MOD5 C2AB        F  C       0.562000
+          MOD5 C2AB        F  O       0.477000
+          MOD5 C2AB        C  O       0.799000
+          MOD5 ALPPR       F  F       2.494000
+          MOD5 ALPPR       F  C       2.179000
+          MOD5 ALPPR       F  O       2.970000
+          MOD5 ALPPR       C  C       3.038000
+          MOD5 ALPPR       C  O       2.571000
+          MOD5 ALPPR       O  O       3.984000
+          MOD5 C3AB        F  F       0.349000
+          MOD5 C3AB        F  C       0.530000
+          MOD5 C3AB        F  O       0.645000
+          MOD5 C3AB        C  C       0.629000
+          MOD5 C3AB        C  O       0.350000
+          MOD5 C3AB        O  O       0.621000
+          MOD5 C3PWR       F  F       0.000000
+          MOD5 C3PWR       F  C       0.000000
+          MOD5 C3PWR       F  O       1.000000
+          MOD5 C3PWR       C  C       0.000000
+          MOD5 C3PWR       C  O       0.000000
+          MOD5 C3PWR       O  O       0.000000
+          MOD5 ALPP3       F  F       3.993000
+          MOD5 ALPP3       F  C       2.474000
+          MOD5 ALPP3       F  O       3.071000
+          MOD5 ALPP3       C  C       2.083000
+          MOD5 ALPP3       C  O       2.895000
+          MOD5 ALPP3       O  O       5.438000
+          CPAIR            HP HP      0.200000
+          CPAIR            C  HP      0.291713
+          CPAIR            O  HP      0.260465
+          CPAIR            C  C       1.650000
+          CPAIR            C  O       0.982979
+          CPAIR            O  O       0.700000
+          DPAIR            HP HP      1.270000
+          DPAIR            C  HP      1.770000
+          DPAIR            O  HP      1.650000
+          DPAIR            C  C       3.260000
+          DPAIR            C  O       3.140000
+          DPAIR            O  O       2.190000
+          USS              C        -48.566000
+          UPP              C        -40.922000
+          ZS               C          1.998000
+          ZP               C          1.637000
+          GSS              C         11.795000
+          GSP              C         11.207000
+          GPP              C         12.541000
+          GP2              C          9.870000
+          HSP              C          1.944000
+          ALP              C          3.014000
+          RVDW             C          1.610000
+          C6               C          0.920000
+          USS              O        -91.714000
+          UPP              O        -72.331000
+          ZS               O          2.833000
+          ZP               O          3.468000
+          GSS              O         21.437000
+          GSP              O         12.017000
+          GPP              O         12.166000
+          GP2              O         12.686000
+          HSP              O          4.396000
+          ALP              O          4.548000
+          RVDW             O          1.480000
+          C6               O          2.600000
+          USS              HP       -10.589000
+          UPP              HP        -7.235000
+          ZS               HP         1.189000
+          ZP               HP         0.878000
+          GSS              HP        12.376000
+          GSP              HP         8.160000
+          GPP              HP         7.364000
+          GP2              HP        11.346000
+          HSP              HP         1.882000
+          ALP              HP         3.615000
+          RVDW             HP         1.110000
+          C6               HP         0.320000
+          ALPD             ALL       23.000000
+          C6               H          0.320000
+          C6               C          0.920000
+          C6               O          2.600000
+          RPNUM            ALL        8.000000
+          RPDEN            ALL        2.000000
+          DPDEN            ALL        2.000000
+          SPDEN            ALL        4.000000
+          S6               ALL        1.400000
+  C: (MNDO):  M.J.S. DEWAR, W. THIEL, J. AM. CHEM. SOC., 99, 4899, (1977)       
+  C: (MNDO-D): USING PM3-D DISPERSION PARAMETERS.                               
+  C: (PM3-D): MCNAMARA, HILLIER, PCCP 2007 9(19), 2362.                         
+  O: (MNDO):  M.J.S. DEWAR, W. THIEL, J. AM. CHEM. SOC., 99, 4899, (1977)       
+  O: (MNDO-D): USING PM3-D DISPERSION PARAMETERS.                               
+  O: (PM3-D): MCNAMARA, HILLIER, PCCP 2007 9(19), 2362.                         
+ Hp: (MNDO):  Hydrogen (with p basis functions)                                 
+ Hp: (MNDO-D): USING PM3-D DISPERSION PARAMETERS.                               
+ Hp: (PM3-D): Hydrogen (with p basis functions)                                 
+
+
+          RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS =  7
+
+
+            INTERATOMIC DISTANCES
+ 
+                  C  1       O  2      Hp  3      Hp  4      Hp  5      Hp  6
+ ------------------------------------------------------------------------------
+     C    1   0.000000
+     O    2   1.414103   0.000000
+    Hp    3   1.085957   2.017683   0.000000
+    Hp    4   1.091380   2.084162   1.766754   0.000000
+    Hp    5   1.091380   2.084162   1.766754   1.777200   0.000000
+    Hp    6   1.941695   0.955090   2.813371   2.341592   2.341592   0.000000
+
+ -------------------------------------------------------------------------------
+ MNDO-D MOD4 MOD5 MOD6 MOD7 POLAR 1SCF GRAD EXTERNAL=t5.par                                                                                                     
+ Comments go on this line.                                                      
+ Methanol.                                                                      
+
+
+     1SCF WAS SPECIFIED, SO BFGS WAS NOT USED                 
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                               MNDO    CALCULATION
+                                                       VERSION 5.019
+                                                       10-Dec-12               
+
+
+
+
+          FINAL HEAT OF FORMATION =        -82.20626 KCAL/MOL
+          (CAUTION USING HEAT OF FORMATION FOR MNDO-D.)
+
+
+          TOTAL ENERGY            =   -479.044498395 EV  =     -11047.25 KCAL/MOL
+          ELECTRONIC ENERGY       =      -1055.68745 EV  =     -24345.21 KCAL/MOL
+          CORE-CORE REPULSION     =        576.64295 EV  =      13297.96 KCAL/MOL
+          DISPERSION ENERGY       =         -0.06067 EV  =         -1.39915833 KCAL/MOL
+
+          GRADIENT NORM           =         58.91486
+          IONIZATION POTENTIAL    =         11.47609 EV  (KOOPMANS' THEOREM)
+          NO. OF FILLED LEVELS    =          7
+          MOLECULAR WEIGHT        =    104.004
+
+
+          SCF CALCULATIONS  =                1
+          COMPUTATION TIME =   0.059 SECONDS
+
+
+
+       FINAL  POINT  AND  DERIVATIVES
+
+   PARAMETER     ATOM    TYPE            VALUE       GRADIENT
+      1          1  C    BOND            0.000000     0.000000  KCAL/ANGSTROM
+      2          1  C    ANGLE           0.000000     0.000000  KCAL/RADIAN  
+      3          1  C    DIHEDRAL        0.000000     0.000000  KCAL/RADIAN  
+      4          2  O    BOND            1.414103    53.197182  KCAL/ANGSTROM
+      5          2  O    ANGLE           0.000000     0.000000  KCAL/RADIAN  
+      6          2  O    DIHEDRAL        0.000000     0.000000  KCAL/RADIAN  
+      7          3 Hp    BOND            1.085957   -11.932337  KCAL/ANGSTROM
+      8          3 Hp    ANGLE         106.884712     7.214039  KCAL/RADIAN  
+      9          3 Hp    DIHEDRAL        0.000000     0.000000  KCAL/RADIAN  
+     10          4 Hp    BOND            1.091380    -5.728469  KCAL/ANGSTROM
+     11          4 Hp    ANGLE         111.933018     7.820658  KCAL/RADIAN  
+     12          4 Hp    DIHEDRAL      118.630553    -0.818038  KCAL/RADIAN  
+     13          5 Hp    BOND            1.091380    -5.743798  KCAL/ANGSTROM
+     14          5 Hp    ANGLE         111.933018     7.807252  KCAL/RADIAN  
+     15          5 Hp    DIHEDRAL     -118.630553     0.836245  KCAL/RADIAN  
+     16          6 Hp    BOND            0.955090    -3.970567  KCAL/ANGSTROM
+     17          6 Hp    ANGLE         108.526695    15.541607  KCAL/RADIAN  
+     18          6 Hp    DIHEDRAL      180.000001    -0.000577  KCAL/RADIAN  
+
+
+
+
+
+    ATOM   CHEMICAL  BOND LENGTH    BOND ANGLE     TWIST ANGLE
+   NUMBER  SYMBOL    (ANGSTROMS)     (DEGREES)      (DEGREES)
+    (I)                  NA:I          NB:NA:I      NC:NB:NA:I     NA   NB   NC
+
+      1      C
+      2      O         1.41410 *                                   1
+      3     Hp         1.08596 *      106.88471 *                  1    2
+      4     Hp         1.09138 *      111.93302 *   118.63055 *    1    2    3
+      5     Hp         1.09138 *      111.93302 *  -118.63055 *    1    2    3
+      6     Hp         0.95509 *      108.52669 *   180.00000 *    2    1    3
+
+
+            INTERATOMIC DISTANCES
+ 
+                  C  1       O  2      Hp  3      Hp  4      Hp  5      Hp  6
+ ------------------------------------------------------------------------------
+     C    1   0.000000
+     O    2   1.414103   0.000000
+    Hp    3   1.085957   2.017683   0.000000
+    Hp    4   1.091380   2.084162   1.766754   0.000000
+    Hp    5   1.091380   2.084162   1.766754   1.777200   0.000000
+    Hp    6   1.941695   0.955090   2.813371   2.341592   2.341592   0.000000
+
+
+                  EIGENVALUES
+
+ -33.69368 -20.70132 -16.83958 -15.04562 -14.59967 -12.61319 -11.47609  -0.62944
+  -0.22246  -0.07582  -0.05459   0.66008   0.83504   1.02081   1.06679   1.08157
+   1.54029   1.63327   1.84133   4.10281   5.26431   5.62557   5.74088   7.31065
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+ 
+         ATOM NO.   TYPE          CHARGE        ATOM  ELECTRON DENSITY
+           1          C          -0.0948          4.0948
+           2          O          -0.1493          6.1493
+           3         Hp           0.0700          0.9300
+           4         Hp           0.0448          0.9552
+           5         Hp           0.0448          0.9552
+           6         Hp           0.0844          0.9156
+
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.    -0.599    -0.227     0.000     0.640
+ HYBRID        -0.469    -0.952     0.000     1.062
+ SUM           -1.068    -1.179     0.000     1.591
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM               X         Y         Z
+
+     1         C                  0.0000    0.0000    0.0000
+     2         O                  1.4141    0.0000    0.0000
+     3        Hp                 -0.3154    1.0391    0.0000
+     4        Hp                 -0.4077   -0.4851   -0.8886
+     5        Hp                 -0.4077   -0.4851    0.8886
+     6        Hp                  1.7176   -0.9056    0.0000
+
+
+          ATOMIC ORBITAL ELECTRON POPULATIONS
+
+   1.17221   0.88562   1.02608   1.01092   1.90379   1.12704   1.22145   1.89697
+   0.86548   0.01317   0.04146   0.00988   0.88558   0.01820   0.01610   0.03529
+   0.88558   0.01820   0.01610   0.03529   0.78201   0.02676   0.02906   0.07775
+1******************** FINITE-FIELD POLARIZABILITIES ********************
+
+
+
+          MOLECULAR WEIGHT =  104.00
+
+
+
+           PRINCIPAL MOMENTS OF INERTIA IN CM**(-1)
+
+          A =    0.269728   B =    0.134440   C =    0.131819
+
+
+
+           PRINCIPAL MOMENTS OF INERTIA IN UNITS OF 10**(-40)*GRAM-CM**2
+
+          A =  103.780816   B =  208.216323   C =  212.356532
+
+
+ ROTATION MATRIX FOR ORIENTATION OF MOLECULE:
+
+        -0.916093   -0.400966    0.000000
+         0.400966   -0.916093    0.000000
+         0.000000    0.000000    1.000000
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM         X         Y         Z
+
+     1         C        0.3588   -0.0098    0.0000
+     2         O       -0.9367   -0.5768    0.0000
+     3        Hp        1.0644   -0.8353    0.0000
+     4        Hp        0.5377    0.5981   -0.8886
+     5        Hp        0.5377    0.5981    0.8886
+     6        Hp       -1.5778    0.1311    0.0000
+
+
+ ENERGY OF "REORIENTED" SYSTEM WITHOUT FIELD:      -82.2062497577
+
+
+ APPLIED ELECTRIC FIELD MAGNITUDE:         0.00100
+
+
+ ATOMIC CONTRIBUTION TO THE POLARIZABILITY:        8.704684
+
+
+ ****************************** DIPOLE ******************************
+
+
+                     E4             DIP
+
+     X             -0.198921      -0.198908
+     Y             -0.593523      -0.593466
+     Z              0.000000       0.000002
+
+
+ MAGNITUDE:         0.625971       0.625912  (A.U.)
+                    1.590945       1.590795  (DEBYE)
+
+
+ ****************************** POLARIZABILITY ********************
+
+
+
+ E4 POLARIZABILITY TENSOR:
+ 
+                     1          2          3
+ ------------------------------------------
+          1  34.382574
+          2  -1.136096  29.489325
+          3  -0.000314   0.000235  24.818231
+
+
+
+
+    ROOT NO.    1           2           3
+
+            24.81823    29.23842    34.63348
+  
+         1   0.00003    -0.21565     0.97647
+         2  -0.00004    -0.97647    -0.21565
+         3   1.00000    -0.00004    -0.00004
+
+ DIP POLARIZABILITY TENSOR:
+ 
+                     1          2          3
+ ------------------------------------------
+          1  25.667356
+          2  -1.139309  20.790295
+          3   0.004650  -0.002182  16.110513
+
+
+
+
+    ROOT NO.    1           2           3
+
+            16.11051    20.53727    25.92038
+  
+         1  -0.00044    -0.21680     0.97622
+         2   0.00036    -0.97622    -0.21680
+         3   1.00000     0.00025     0.00051
+
+
+ AVERAGE POLARIZABILITY:        E4             DIP
+                               29.563377      20.856055  A.U.
+                                4.380701       3.090450  ANG.**3
+                            8.761166D-24   6.180733D-24  ESU
+
+
+ ****************************** SECOND-ORDER *************************
+
+
+  COMPONENT            E4             DIP
+
+      XXX           -49.917773     -44.944256
+      XYY           -33.036067     -24.574703
+      XZZ            16.877455      17.515182
+      YYY            93.154851      93.608966
+      YXX           102.934342     102.834828
+      YZZ            25.733769      33.501729
+      ZZZ            -0.060126      -0.790154
+      ZXX            -0.048772      -0.029696
+      ZYY             0.244174       0.004421
+
+
+       BX           -39.645831     -31.202266
+       BY           133.093777     137.967314
+       BZ             0.081166      -0.489257
+
+
+     B(AU)         -113.596098    -120.899557
+     B(ESU)          -0.983413      -1.046640   (X10-30)
+
+
+ ****************************** THIRD-ORDER *************************
+
+
+                  E4             DIP
+
+     XXXX         -502.013123       4716.672904
+     YYYY       -14698.344308     -18098.635003
+     ZZZZ         3590.201712        686.925699
+     XXYY        -8173.614396     -20601.662143
+     XXZZ        -2758.785053       5712.351296
+     YYZZ        -8132.292566       6382.287874
+
+
+ GAMMA =   -9.947908D+03  -5.941816D+03  A.U.
+           -5.024847D+00  -3.001307D+00  ESU (X10-36)
+
+
+
+ TOTAL CPU TIME:             0.10 SECONDS
+
+ == MOPAC DONE ==

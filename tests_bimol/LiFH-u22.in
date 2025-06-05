@@ -1,0 +1,30 @@
+$control potflag=1 bulstointhack nve temp0=400.0
+diabatic ranseed=314159265 hstep0=1.0 eps=1.d-10 
+$end
+$output outflag=5
+10 11 20 21 30
+maxprint nprint=100 
+$end
+$cell cubic
+200.0 
+$end
+$surface nsurf0=2 nsurft=2 methflag=0 $end
+$atomdiatom
+escatad=2.5 vvad=0 jjad=0 rrad0=13.0 arrad=2 jzero
+$end
+$termcon termflag=3 t_nstep=-1
+nbondbreak=2
+1 3 15.0
+2 3 15.0
+$end
+$analysis nstat=1 cohesive kinetic potential heatcapacity $end
+$traject ntraj=3 tflag1=0 $end
+$data 
+nmol=1
+# fist AG
+natom=3 initx=4 initp=-1
+0 1
+   Li  7.016
+   H  1.00783
+   F  18.9984
+$end

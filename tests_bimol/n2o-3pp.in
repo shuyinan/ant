@@ -1,0 +1,32 @@
+$control potflag=8 BULSTOINT nve temp0=0.0
+ranseed=314159265 hstep0=0.5 eps=1.d-8
+$end
+$output outflag=5
+10 11 20 21 30
+maxprint nprint=1000
+$end
+$cell cubic
+200.0
+$end
+$surface nsurf0=1 nsurft=1 methflag=0 $end
+$atomdiatom
+ecol=5.0000 vvad=0 jjad=3 rrad0=8.0 arrad=2 b_min=0d0 b_max=1.5d0
+$end
+$termcon termflag=3 t_stime=1000
+nbondbreak=3
+1 2 8.1
+1 3 8.1
+2 3 8.1
+$end
+$analysis nstat=1 cohesive kinetic potential heatcapacity $end
+$traject ntraj=20 tflag1=0 $end
+$data
+nmol=1
+# first AG
+natom=3 initx=4 initp=-1
+0 3
+   O  16.0
+   N  14.0
+   N  14.0
+$end
+

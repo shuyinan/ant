@@ -1,0 +1,34 @@
+$control potflag=-2 runkut4 nve
+ranseed=165441209 hstep0=0.1
+te0fixed=1.4
+$end
+$output outflag=4
+10 11 20 21
+nprint=20000
+$end
+$surface nsurf0=1 nsurft=1 methflag=0 ntrapz=1 $end
+$termcon termflag=8 t_stime=500.0
+ ntorsion=1
+ 3 1 2 4 130. 180.
+$end
+$traject ntraj=10 tflag1=0 $end
+$tunneling eta=0.95 probthr=1E-16 ngauss=16
+nstr=3
+3 1
+1 2
+2 4
+nbend=2
+3 1 2 
+1 2 4
+ntor=1
+3 1 2 4 *
+$end
+$data
+nmol=1
+natom=4 initx=0 initp=1
+0 1
+  C  12.000000       0.000000    0.000000    0.000000
+  O  15.994915       1.237464    0.000000    0.000000
+  H  1.0079400      -0.547100    0.957815    0.000000
+  H  1.0079400       1.705166    0.850862   -0.000002
+$end

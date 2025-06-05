@@ -1,0 +1,11 @@
+%nprocs=8
+%mem=1000mb
+#mp2/6-31g* force fchk NoSym Units=bohr scf=(tight,xqc)
+
+Title
+
+0 2
+GEOMETRY
+
+
+

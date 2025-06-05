@@ -1,0 +1,40 @@
+$control potflag=7 nve
+diabatic
+hstep0=1.0d0  eps=1.d-6
+te0fixed=2.7d0
+deltate=0.01
+#runkut4
+bulstointhack
+ranseed=183452789
+$end
+$output outflag=0
+#maxprint 
+nprint=50 minprinticon
+$end
+$cell isolate
+$end
+$surface repflgi=0 nsurf0=7 nsurfi=1 nsurft=24 methflag=4 $end
+$termcon termflag=3 t_stime=20000.d0
+nbondbreak=2
+1 2  10.d0
+2 3  10.d0
+#bondbrthre=10.d0
+$end
+$analysis nstat=1 rbin=100.d0 $end
+$traject ntraj=1 tflag1=0
+keepangmom
+$end
+$data
+nmol=1
+# fist AG
+natom=5 initx=0 initp=-1 vibselect=1 vibdist=2
+0 1
+##CH2BrCl ground-state potential adiabatic minimum
+   Br     79.9040000      1.0322188     -0.0675340      0.0000000
+   C      12.0000000     -0.6911443      0.8542751      0.0000004
+   Cl     35.4527000     -2.0512890     -0.2204329      0.0000000
+   H       1.0079400     -0.7247190      1.4682845     -0.8956431
+   H       1.0079400     -0.7247188      1.4682811      0.8956381
+vibstates
+0 0 0 0 0 0 0 0 0
+$end 

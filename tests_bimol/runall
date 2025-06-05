@@ -1,0 +1,143 @@
+#!/bin/sh
+## current directory
+crd=`pwd` 
+cd ..
+cup=`pwd`
+cd src/
+echo "Clean up previous compilation"
+gmake realclean
+echo "Compile NP-B potential"
+gmake POT=NP-Bd-v3
+echo "Compile N2O 3A'' potential"
+gmake POT=N2O-3App-gpip
+echo "Compile MCH_SB potential"
+gmake POT=MCH_SB
+echo "Compile MCH_TL potential"
+gmake POT=MCH_TL
+echo "Compile YRH(0.2) potential"
+gmake POT=yrh_0.2
+echo "Compile LiFHJ potential"
+gmake POT=LiFHJ
+echo "Compile OH3 potential"
+gmake POT=oh3_3state
+echo "Compile O+O2 5A' potential"
+gmake POT=o3_q
+echo "Compile N4 potential"
+gmake POT=n4pes-gpip-v2_edited
+echo "Compile ground state OH3 potential"
+gmake POT=oh3
+cd $crd
+ant=$cup/exe/ANT-NP-Bd-v3.x.opt
+#for loop in $ls Al*.in
+for loop in $(ls Al*.in | sed -e 's/\.[a-zA-Z]*$//') 
+do
+	echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+done
+##
+ant=$cup/exe/ANT-N2O-3App-gpip.x.opt
+#for loop in $ls n2o*.in
+for loop in $(ls n2o*.in | sed -e 's/\.[a-zA-Z]*$//') 
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.30 output/$loop.30
+done
+##
+ant=$cup/exe/ANT-LiFHJ.x.opt
+#for loop in $ls LiFH*.in
+for loop in $(ls LiFH*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.30 output/$loop.30
+done
+##
+ant=$cup/exe/ANT-yrh_0.2.x.opt
+#for loop in $ls YRH*.in
+for loop in $(ls YR*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.30 output/$loop.30
+done
+##
+ant=$cup/exe/ANT-MCH_SB.x.opt
+#for loop in $ls MCH-*.in
+for loop in $(ls MCH-*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.30 output/$loop.30
+done
+##
+ant=$cup/exe/ANT-oh3_3state.x.opt
+for loop in $(ls oh3_*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv jvstates_diatom_* output/
+done
+##
+ant=$cup/exe/ANT-o3_q.x.opt
+for loop in $(ls o+o2_*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.30 output/$loop.30
+done
+##
+ant=$cup/exe/ANT-n4pes-gpip-v2_edited.x.opt
+for loop in $(ls n2_n2_*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+  mv fort.32 output/$loop.32
+  rm jvstates_diatom_*
+done
+##
+for loop in $(ls OH+*.in | sed -e 's/\.[a-zA-Z]*$//')
+do
+        echo "Input:  "$loop
+  $ant < $loop.in > output/$loop.out
+  mv fort.10 output/$loop.10
+  mv fort.11 output/$loop.11
+  mv fort.20 output/$loop.20
+  mv fort.21 output/$loop.21
+done
+
+rm -rf fort.*
+
+./comp.sh

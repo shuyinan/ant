@@ -1,0 +1,2734 @@
+ **********************************************************************
+ **                               ANT                                **
+ **              Adiabatic and Nonadiabatic Trajectories             **
+ **                                                                  **
+ **                          Version 2025                            **
+ **                          Jan. 17, 2025                            **
+ **                                                                  **
+ **      Y. Shu, L. Zhang, J. Zheng, R. Meana-Paneda, Z. H. Li,      **
+ **            A. W. Jasper, D. A. Bonhommeau, R. Valero,            **
+ **             S. L. Mielke, Z. Varga, and D. G. Truhlar            **
+ **                      University of Minnesota                     **
+ **********************************************************************
+   
+ Calculation run on 01/18/2025 at 01:55:05  
+...entering READIN...
+
+ Your inputfile:
+$control potflag=1 bulstoint nve temp0=400.0                                                                                                                                                            
+diabatic ranseed=314159265 hstep0=1.0 eps=1.d-8                                                                                                                                                         
+$end                                                                                                                                                                                                    
+$output outflag=5                                                                                                                                                                                       
+10 11 20 21 30                                                                                                                                                                                          
+maxprint nprint=100                                                                                                                                                                                     
+$end                                                                                                                                                                                                    
+$cell cubic                                                                                                                                                                                             
+200.0                                                                                                                                                                                                   
+$end                                                                                                                                                                                                    
+$surface nsurf0=1 nsurft=2 methflag=2 $end                                                                                                                                                              
+$atomdiatom                                                                                                                                                                                             
+escatad=2.5 vvad=0 jjad=0 rrad0=35.0 arrad=2 jzero                                                                                                                                                      
+$end                                                                                                                                                                                                    
+$termcon termflag=3 t_nstep=-1                                                                                                                                                                          
+nbondbreak=2                                                                                                                                                                                            
+1 3 20.0                                                                                                                                                                                                
+2 3 20.0                                                                                                                                                                                                
+$end                                                                                                                                                                                                    
+$analysis nstat=1 cohesive kinetic potential heatcapacity $end                                                                                                                                          
+$traject ntraj=3 tflag1=0 $end                                                                                                                                                                          
+$data                                                                                                                                                                                                   
+nmol=1                                                                                                                                                                                                  
+natom=3 initx=4 initp=-1                                                                                                                                                                                
+0 1                                                                                                                                                                                                     
+   li  7.016                                                                                                                                                                                            
+   h  1.00783                                                                                                                                                                                           
+   f  18.9984                                                                                                                                                                                           
+$end                                                                                                                                                                                                    
+ --------------------------------------------------------------------------
+ Potential information
+ --------------------------------------------------------------------------
+ POTFLAG =            1
+ PREPOT called for LiFH-J surface
+ Data finalized:  July 27, 2001
+ This version contains derivatives
+ 
+ Using the POTLIB 3-2V interface
+ REPFLAG=            1
+ The diabatic representation will be used.
+ --------------------------------------------------------------------------
+ Integrator information
+ --------------------------------------------------------------------------
+ INTFLAG =            0
+ Using the Bulirsch-Stoer integrator
+ with initial time step    1.00000000000000       fs
+ and with integrator tolerance   1.000000000000000E-008
+ 
+ --------------------------------------------------------------------------
+ Periodic and cell information
+ --------------------------------------------------------------------------
+ Doing a            1  AG calculation
+ The simulation is in a cubic cell with a =   0.20000000E+03 A
+ The initial volume of the cell =   0.80000000E+07 A^3
+ 
+ --------------------------------------------------------------------------
+ Random number generator information
+ --------------------------------------------------------------------------
+ --------------------------------------------------------------------------
+ Electronic surfaces
+ --------------------------------------------------------------------------
+ Initial electronic suface =            1
+ Initial condition prepared from electronic  surface          1
+ Number of electronic surfaces =            2
+ METHFLAG = 2: Electronically nonadiabatic calculation with
+ Semiclassical Ehrenfest method
+ Using traditional Hessian for initial normal mode analysis
+ TRAPZ is not used for the dynamics
+ 
+ --------------------------------------------------------------------------
+ Atom group (AG) specification
+ --------------------------------------------------------------------------
+ Doing a special atom-diatom simulation
+     # symb  mass (amu)
+     1   li     7.01600
+     2   h      1.00783
+     3   f     18.99840
+ Total energy =    2.50000000000000       eV
+ Initial vib. quantum number v =            0
+ Initial rot. quantum number j =            0
+ Initial distance =    66.1404282233679     
+ Initial arrangement = BC + A
+ --------------------------------------------------------------------------
+ AG initial orientation and translation motion
+ --------------------------------------------------------------------------
+ Single AG simulation. No orientation
+ --------------------------------------------------------------------------
+ Trajectory control flags
+ --------------------------------------------------------------------------
+ Running            3  trajectories
+ No special options for tflag1
+ Remove CoM motion every step
+ Move the CoM back to origin every step
+ Translation momentum will be removed before entering DRIVE.
+ Overall CoM angular momentum will reset after equilibrium run.
+ 
+ --------------------------------------------------------------------------
+ Termination condition information
+ --------------------------------------------------------------------------
+ Outcome label      Bond        Distance (A)
+ TERMFLAG = 3: Bond breaking termination conditions
+     1                1- 3       20.00000
+     2                2- 3       20.00000
+ Maximum number of steps per trajectory is unlimited
+ Default bond breaking/forming threshold used: 2.5/1.5 times of default atomic covalent bond distance
+ 
+ --------------------------------------------------------------------------
+ Output write to units:
+ --------------------------------------------------------------------------
+ OUTFLAG=          5: Write output to units
+  specified by user:
+          10          11          20          21          30
+ Print out maximum information
+ Print general information every          100  steps
+ NVE ensemble
+ 
+...exiting READIN...
+
+...entering PREMOL...
+
+ Precomputing info for AG            1
+ ------------------------------
+ INITx = 4:  Atom-diatom initial conditions
+ Asymptotic analysis
+  surf  arr      Emin (eV)      Rmin (A)
+ Preparing the diatom in arrangement     2 with v =     0 j =     0 surface =     1
+ 
+ Energetics (relative to zero of E)
+ At the classical minimum in this arrangement:
+ Re    =                           0.91709 A
+ Eelec =                       6.49172E-04 eV
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  1. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  2. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  3. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  4. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  5. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  6. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  7. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  8. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  9. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 10. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 11. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 12. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 13. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 14. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 15. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 16. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 17. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 18. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 19. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 20. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 21. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 22. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 23. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 24. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 25. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 26. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 27. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 28. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 29. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 30. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 30. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 30. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 30. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 30. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v = 30. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+ Semiclassical vibrational level
+   vibrationa level   energy   inner turning pointouter turning point
+   0.000000000    0.009392565    1.577260982    1.928373291
+   0.100000001    0.011241421    1.564134492    1.949480004
+   0.200000003    0.013081910    1.552308997    1.969309117
+   0.300000012    0.014914247    1.541508403    1.988137687
+   0.400000006    0.016738217    1.531543508    2.006154001
+   0.500000000    0.018554034    1.522274703    2.023498645
+   0.600000024    0.020361485    1.513598765    2.040273915
+   0.699999988    0.022160783    1.505433756    2.056562735
+   0.800000012    0.023952144    1.497714622    2.072431180
+   0.900000036    0.025735352    1.490390420    2.087929265
+   1.000000000    0.027510408    1.483418414    2.103099766
+   1.100000024    0.029277312    1.476762950    2.117978375
+   1.200000048    0.031036492    1.470392395    2.132598785
+   1.300000072    0.032787306    1.464283424    2.146981354
+   1.399999976    0.034530397    1.458411685    2.161153527
+   1.500000000    0.036265120    1.452760152    2.175129317
+   1.600000024    0.037992121    1.447309931    2.188930762
+   1.700000048    0.039711398    1.442046317    2.202572654
+   1.800000072    0.041422522    1.436957540    2.216064742
+   1.899999976    0.043125924    1.432030662    2.229422136
+   2.000000000    0.044821173    1.427256486    2.242651981
+   2.100000143    0.046508699    1.422624413    2.255767086
+   2.200000048    0.048188502    1.418126004    2.268775987
+   2.299999952    0.049860582    1.413753606    2.281686434
+   2.400000095    0.051524724    1.409500796    2.294503842
+   2.500000000    0.053181142    1.405360650    2.307236329
+   2.600000143    0.054829838    1.401327344    2.319889822
+   2.700000048    0.056470810    1.397395530    2.332469775
+   2.799999952    0.058104059    1.393560280    2.344981223
+   2.900000095    0.059729584    1.389817044    2.357428826
+   3.000000000    0.061347601    1.386161133    2.369818550
+   3.100000143    0.062957895    1.382589137    2.382152772
+   3.200000048    0.064560466    1.379097424    2.394435244
+   3.299999952    0.066155528    1.375682155    2.406671114
+   3.400000095    0.067742866    1.372340644    2.418862019
+   3.500000000    0.069322911    1.369069057    2.431014339
+   3.600000143    0.070895232    1.365865538    2.443127677
+   3.700000048    0.072460044    1.362727066    2.455206415
+   3.799999952    0.074017348    1.359651222    2.467253138
+   3.900000095    0.075567143    1.356635731    2.479270288
+   4.000000000    0.077109430    1.353678451    2.491260182
+   4.099999905    0.078644422    1.350776956    2.503226692
+   4.200000286    0.080171691    1.347930147    2.515168565
+   4.300000191    0.081691880    1.345135026    2.527092834
+   4.400000095    0.083204346    1.342391074    2.538996358
+   4.500000000    0.084709518    1.339695890    2.550884330
+   4.599999905    0.086207396    1.337047950    2.562758508
+   4.700000286    0.087697980    1.334445807    2.574620578
+   4.800000191    0.089181055    1.331888451    2.586470443
+   4.900000095    0.090656836    1.329374197    2.598311366
+   5.000000000    0.092125322    1.326901795    2.610144853
+   5.099999905    0.093586515    1.324470057    2.621972354
+   5.200000286    0.095040199    1.322078199    2.633793527
+   5.300000191    0.096487017    1.319724083    2.645614977
+   5.400000095    0.097926113    1.317408069    2.657431013
+   5.500000000    0.099358343    1.315127786    2.669249963
+   5.599999905    0.100783279    1.312882978    2.681069560
+   5.700000286    0.102200707    1.310673070    2.692889227
+   5.800000191    0.103611269    1.308496193    2.704715530
+   5.900000095    0.105014323    1.306352509    2.716544248
+   6.000000000    0.106410512    1.304240238    2.728381957
+   6.099999905    0.107799406    1.302159268    2.740226161
+   6.200000286    0.109181006    1.300108858    2.752077954
+   6.300000191    0.110555527    1.298087985    2.763940264
+   6.400000095    0.111922968    1.296095970    2.775814182
+   6.500000000    0.113283115    1.294132472    2.787698905
+   6.599999905    0.114636182    1.292196551    2.799597352
+   6.700000286    0.115982384    1.290287300    2.811512483
+   6.800000191    0.117321292    1.288404745    2.823441544
+   6.900000095    0.118653121    1.286548019    2.835387464
+   7.000000000    0.119977869    1.284716581    2.847351275
+   7.099999905    0.121295538    1.282909907    2.859334003
+   7.200000286    0.122606128    1.281127493    2.871336670
+   7.300000191    0.123909638    1.279368851    2.883360299
+   7.400000095    0.125206068    1.277633508    2.895405909
+   7.500000000    0.126495419    1.275921009    2.907474522
+   7.599999905    0.127777904    1.274230630    2.919569192
+   7.700000286    0.129053310    1.272562230    2.931688947
+   7.800000191    0.130321422    1.270915674    2.943832756
+   7.900000095    0.131582668    1.269290002    2.956005766
+   8.000000000    0.132837050    1.267684834    2.968209071
+   8.100000381    0.134084352    1.266100070    2.980441663
+   8.199999809    0.135324574    1.264535345    2.992704606
+   8.300000191    0.136557716    1.262990306    3.004998976
+   8.400000572    0.137783994    1.261464343    3.017328025
+   8.500000000    0.139003192    1.259957392    3.029690727
+   8.600000381    0.140215310    1.258469131    3.042088197
+   8.699999809    0.141420563    1.256998984    3.054523792
+   8.800000191    0.142618737    1.255546910    3.066996480
+   8.900000572    0.143809831    1.254112612    3.079507430
+   9.000000000    0.144994060    1.252695547    3.092060121
+   9.100000381    0.146171423    1.251295440    3.104655828
+   9.199999809    0.147341493    1.249912526    3.117291200
+   9.300000191    0.148504697    1.248546035    3.129972137
+   9.400000572    0.149660822    1.247195964    3.142697624
+   9.500000000    0.150810082    1.245861811    3.155471378
+   9.600000381    0.151952262    1.244543585    3.168292403
+   9.699999809    0.153087362    1.243241047    3.181162084
+   9.800000191    0.154215598    1.241953721    3.194084310
+   9.900000572    0.155336754    1.240681630    3.207058119
+  10.000000000    0.156450830    1.239424551    3.220085007
+  10.100000381    0.157557826    1.238182273    3.233166512
+  10.199999809    0.158657958    1.236954345    3.246306789
+  10.300000191    0.159751009    1.235740807    3.259504947
+  10.400000572    0.160836982    1.234541459    3.272762659
+  10.500000000    0.161915874    1.233356109    3.286081655
+  10.600000381    0.162987687    1.232184566    3.299463715
+  10.699999809    0.164052420    1.231026647    3.312910678
+  10.800000191    0.165110074    1.229882171    3.326424441
+  10.900000572    0.166160648    1.228750963    3.340006967
+  11.000000000    0.167204142    1.227632852    3.353660286
+  11.100000381    0.168240557    1.226527671    3.367386498
+  11.199999809    0.169269678    1.225435482    3.381184883
+  11.300000191    0.170291719    1.224355898    3.395060520
+  11.400000572    0.171306680    1.223288762    3.409015743
+  11.500000000    0.172314347    1.222234147    3.423049972
+  11.600000381    0.173314935    1.221191677    3.437168653
+  11.699999809    0.174308228    1.220161430    3.451371315
+  11.800000191    0.175294227    1.219143259    3.465660555
+  11.900000572    0.176273147    1.218136805    3.480042245
+  12.000000000    0.177244772    1.217142150    3.494516114
+  12.100000381    0.178209104    1.216159158    3.509085095
+  12.199999809    0.179166141    1.215187698    3.523752249
+  12.300000191    0.180115669    1.214227856    3.538517409
+  12.400000572    0.181058118    1.213279072    3.553390581
+  12.500000000    0.181993058    1.212341655    3.568368478
+  12.600000381    0.182920489    1.211415480    3.583454587
+  12.699999809    0.183840626    1.210500215    3.598656132
+  12.800000191    0.184753255    1.209595954    3.613973476
+  12.900000572    0.185658482    1.208702476    3.629412477
+  13.000000000    0.186556200    1.207819776    3.644975563
+  13.100000381    0.187446303    1.206947846    3.660665252
+  13.199999809    0.188328789    1.206086578    3.676486097
+  13.300000191    0.189203767    1.205235759    3.692444863
+  13.400000572    0.190070914    1.204395598    3.708540673
+  13.500000000    0.190930553    1.203565678    3.724784765
+  13.600000381    0.191782468    1.202746107    3.741178692
+  13.699999809    0.192626446    1.201936990    3.757724018
+  13.800000191    0.193462700    1.201138024    3.774430966
+  13.900000572    0.194291231    1.200349112    3.791306027
+  14.000000000    0.195111717    1.199570467    3.808349328
+  14.100000381    0.195924266    1.198801892    3.825570048
+  14.199999809    0.196728983    1.198043196    3.842977983
+  14.300000191    0.197525549    1.197294591    3.860574017
+  14.400000572    0.198313962    1.196555989    3.878366273
+  14.500000000    0.199094223    1.195827301    3.896363403
+  14.600000381    0.199866332    1.195108442    3.914574638
+  14.699999809    0.200630181    1.194399427    3.933007224
+  14.800000191    0.201385663    1.193700273    3.951668846
+  14.900000572    0.202132778    1.193010897    3.970570418
+  15.000000000    0.202871312    1.192331417    3.989718019
+  15.100000381    0.203601480    1.191661554    4.009129580
+  15.199999809    0.204322958    1.191001526    4.028809743
+  15.300000191    0.205035748    1.190351255    4.048772397
+  15.400000572    0.205739742    1.189710763    4.069029410
+  15.500000000    0.206434940    1.189079975    4.089596749
+  15.600000381    0.207121128    1.188459010    4.110485104
+  15.699999809    0.207798305    1.187847795    4.131712699
+  15.800000191    0.208466364    1.187246355    4.153295855
+  15.900000572    0.209125199    1.186654715    4.175252264
+  16.000000000    0.209774701    1.186072900    4.197601149
+  16.100000381    0.210414764    1.185500939    4.220363451
+  16.200000763    0.211045173    1.184938952    4.243558028
+  16.300001144    0.211665928    1.184386872    4.267213666
+  16.399999619    0.212276921    1.183844728    4.291357878
+  16.500000000    0.212877831    1.183312738    4.316012030
+  16.600000381    0.213468659    1.182790837    4.341213279
+  16.700000763    0.214049295    1.182279056    4.366998254
+  16.800001144    0.214619527    1.181777518    4.393402717
+  16.899999619    0.215179140    1.181286350    4.420466400
+  17.000000000    0.215727918    1.180805676    4.448233634
+  17.100000381    0.216265756    1.180335529    4.476759945
+  17.200000763    0.216792437    1.179876034    4.506102221
+  17.300001144    0.217307748    1.179427319    4.536324973
+  17.399999619    0.217811367    1.178989602    4.567494977
+  17.500000000    0.218303080    1.178563012    4.599695556
+  17.600000381    0.218782778    1.178147581    4.633030734
+  17.700000763    0.219249926    1.177743715    4.667589754
+  17.800001144    0.219704310    1.177351543    4.703501474
+  17.899999619    0.220145607    1.176971284    4.740909353
+  18.000000000    0.220573388    1.176603251    4.779974255
+  18.100000381    0.220987332    1.176247664    4.820900041
+  18.200000763    0.221386902    1.175904928    4.863911864
+  18.300001144    0.221771669    1.175575355    4.909299078
+  18.399999619    0.222140989    1.175259442    4.957395621
+  18.500000000    0.222494274    1.174957638    5.008632378
+  18.600000381    0.222830824    1.174670485    5.063550734
+  18.700000763    0.223149890    1.174398570    5.122859520
+  18.800001144    0.223450399    1.174142753    5.187455859
+  18.899999619    0.223731385    1.173903804    5.258628540
+  19.000000000    0.223991454    1.173682856    5.338147814
+  19.100000381    0.224229051    1.173481180    5.428697635
+  19.200000763    0.224442137    1.173300453    5.534529245
+  19.300001144    0.224628084    1.173142855    5.663114045
+  19.399999619    0.224783139    1.173011521    5.829483665
+  19.500000000    0.224901615    1.172911217    6.073031346
+  19.600000381    0.224972506    1.172851221    6.596175890
+  19.700000763 -100.000000000    1.172845491    6.945434523
+  19.800001144 -100.000000000    1.172845491    6.945434523
+  19.899999619 -100.000000000    1.172845491    6.945434523
+  20.000000000 -100.000000000    1.172845491    6.945434523
+  20.100000381 -100.000000000    1.172845491    6.945434523
+  20.200000763 -100.000000000    1.172845491    6.945434523
+  20.300001144 -100.000000000    1.172845491    6.945434523
+  20.399999619 -100.000000000    1.172845491    6.945434523
+  20.500000000 -100.000000000    1.172845491    6.945434523
+  20.600000381 -100.000000000    1.172845491    6.945434523
+  20.700000763 -100.000000000    1.172845491    6.945434523
+  20.800001144 -100.000000000    1.172845491    6.945434523
+  20.899999619 -100.000000000    1.172845491    6.945434523
+  21.000000000 -100.000000000    1.172845491    6.945434523
+  21.100000381 -100.000000000    1.172845491    6.945434523
+  21.200000763 -100.000000000    1.172845491    6.945434523
+  21.300001144 -100.000000000    1.172845491    6.945434523
+  21.399999619 -100.000000000    1.172845491    6.945434523
+  21.500000000 -100.000000000    1.172845491    6.945434523
+  21.600000381 -100.000000000    1.172845491    6.945434523
+  21.700000763 -100.000000000    1.172845491    6.945434523
+  21.800001144 -100.000000000    1.172845491    6.945434523
+  21.899999619 -100.000000000    1.172845491    6.945434523
+  22.000000000 -100.000000000    1.172845491    6.945434523
+  22.100000381 -100.000000000    1.172845491    6.945434523
+  22.200000763 -100.000000000    1.172845491    6.945434523
+  22.300001144 -100.000000000    1.172845491    6.945434523
+  22.399999619 -100.000000000    1.172845491    6.945434523
+  22.500000000 -100.000000000    1.172845491    6.945434523
+  22.600000381 -100.000000000    1.172845491    6.945434523
+  22.700000763 -100.000000000    1.172845491    6.945434523
+  22.800001144 -100.000000000    1.172845491    6.945434523
+  22.899999619 -100.000000000    1.172845491    6.945434523
+  23.000000000 -100.000000000    1.172845491    6.945434523
+  23.100000381 -100.000000000    1.172845491    6.945434523
+  23.200000763 -100.000000000    1.172845491    6.945434523
+  23.300001144 -100.000000000    1.172845491    6.945434523
+  23.399999619 -100.000000000    1.172845491    6.945434523
+  23.500000000 -100.000000000    1.172845491    6.945434523
+  23.600000381 -100.000000000    1.172845491    6.945434523
+  23.700000763 -100.000000000    1.172845491    6.945434523
+  23.800001144 -100.000000000    1.172845491    6.945434523
+  23.899999619 -100.000000000    1.172845491    6.945434523
+  24.000000000 -100.000000000    1.172845491    6.945434523
+  24.100000381 -100.000000000    1.172845491    6.945434523
+  24.200000763 -100.000000000    1.172845491    6.945434523
+  24.300001144 -100.000000000    1.172845491    6.945434523
+  24.399999619 -100.000000000    1.172845491    6.945434523
+  24.500000000 -100.000000000    1.172845491    6.945434523
+  24.600000381 -100.000000000    1.172845491    6.945434523
+  24.700000763 -100.000000000    1.172845491    6.945434523
+  24.800001144 -100.000000000    1.172845491    6.945434523
+  24.899999619 -100.000000000    1.172845491    6.945434523
+  25.000000000 -100.000000000    1.172845491    6.945434523
+  25.100000381 -100.000000000    1.172845491    6.945434523
+  25.200000763 -100.000000000    1.172845491    6.945434523
+  25.300001144 -100.000000000    1.172845491    6.945434523
+  25.399999619 -100.000000000    1.172845491    6.945434523
+  25.500000000 -100.000000000    1.172845491    6.945434523
+  25.600000381 -100.000000000    1.172845491    6.945434523
+  25.700000763 -100.000000000    1.172845491    6.945434523
+  25.800001144 -100.000000000    1.172845491    6.945434523
+  25.899999619 -100.000000000    1.172845491    6.945434523
+  26.000000000 -100.000000000    1.172845491    6.945434523
+  26.100000381 -100.000000000    1.172845491    6.945434523
+  26.200000763 -100.000000000    1.172845491    6.945434523
+  26.300001144 -100.000000000    1.172845491    6.945434523
+  26.399999619 -100.000000000    1.172845491    6.945434523
+  26.500000000 -100.000000000    1.172845491    6.945434523
+  26.600000381 -100.000000000    1.172845491    6.945434523
+  26.700000763 -100.000000000    1.172845491    6.945434523
+  26.800001144 -100.000000000    1.172845491    6.945434523
+  26.899999619 -100.000000000    1.172845491    6.945434523
+  27.000000000 -100.000000000    1.172845491    6.945434523
+  27.100000381 -100.000000000    1.172845491    6.945434523
+  27.200000763 -100.000000000    1.172845491    6.945434523
+  27.300001144 -100.000000000    1.172845491    6.945434523
+  27.399999619 -100.000000000    1.172845491    6.945434523
+  27.500000000 -100.000000000    1.172845491    6.945434523
+  27.600000381 -100.000000000    1.172845491    6.945434523
+  27.700000763 -100.000000000    1.172845491    6.945434523
+  27.800001144 -100.000000000    1.172845491    6.945434523
+  27.899999619 -100.000000000    1.172845491    6.945434523
+  28.000000000 -100.000000000    1.172845491    6.945434523
+  28.100000381 -100.000000000    1.172845491    6.945434523
+  28.200000763 -100.000000000    1.172845491    6.945434523
+  28.300001144 -100.000000000    1.172845491    6.945434523
+  28.399999619 -100.000000000    1.172845491    6.945434523
+  28.500000000 -100.000000000    1.172845491    6.945434523
+  28.600000381 -100.000000000    1.172845491    6.945434523
+  28.700000763 -100.000000000    1.172845491    6.945434523
+  28.800001144 -100.000000000    1.172845491    6.945434523
+  28.899999619 -100.000000000    1.172845491    6.945434523
+  29.000000000 -100.000000000    1.172845491    6.945434523
+  29.100000381 -100.000000000    1.172845491    6.945434523
+  29.200000763 -100.000000000    1.172845491    6.945434523
+  29.300001144 -100.000000000    1.172845491    6.945434523
+  29.399999619 -100.000000000    1.172845491    6.945434523
+  29.500000000 -100.000000000    1.172845491    6.945434523
+  29.600000381 -100.000000000    1.172845491    6.945434523
+  29.700000763 -100.000000000    1.172845491    6.945434523
+  29.800001144 -100.000000000    1.172845491    6.945434523
+  29.899999619 -100.000000000    1.172845491    6.945434523
+  30.000000000 -100.000000000    1.172845491    6.945434523
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+Input v =  0. j =  0.
+For v = 0, j =  0.
+Minimum energy for diatom in arr  2 is  6.4917224355E-04 eV at     1.7330439558 bohr
+ Local maximum or asym energy is    6.12199760725330       eV
+ Rmax=   100.000000000000     
+ Escat =                           2.50000 eV
+ Eint  = E(v=  0,j=  0) =          0.25558 eV
+ Evib  = E(v=  0,j=  0) =          0.25558 eV
+ Erot  = Eint  - Evib   =          0.00000 eV
+ Ecol  = Escat - Eint   =          2.24442 eV
+ Turning points =       0.83465 and       1.02045 A
+ Period for the vibration =          8.20244 fs
+ Range of impact parameters =       0.00000 to       0.01339 A
+ Initial relative momentum =         39.52146 au
+
+...exiting PREMOL...
+
+ CPU time in PREMOL is    1.31497 s
+
+ ***TRAJECTORY            1  OUT OF            3 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 4:  Atom-diatom initial conditions 
+ Impact parameter (in Angstrom):  1.093460585729855E-002
+ Placing CoM at origin
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =   8683.80413  K
+ 
+ Total angular momentum will not be removed
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   li           0.00000           0.00810         -26.16944
+     2   h           -0.00120          -0.00303          10.14643
+     3   f            0.00006          -0.00283           9.12598
+ 
+ Info for this AG only
+ Initial kinetic energy  =      2.24494  eV
+ Initial potential energy=      0.25506  eV
+ Initial total energy    =      2.50000  eV
+ Initial temp            =   8683.80413  K
+ Initial angular momentum=      0.00000  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   li           0.00000           0.00000          39.52146
+     2   h           -0.22950           0.12066          -1.99119
+     3   f            0.22950          -0.12066         -37.53028
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ This potential is not added in adtod subroutine
+  so the diabatic representation is still used for initial condition
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           2.24493960  eV
+ Initial potential energy   =           0.25506029  eV
+ Initial total energy       =           2.49999989  eV
+ Initial temp               =        8683.80413496  K
+ Total angular momentum     =           0.73272627  au
+ 
+ 
+ Total degrees of freedom:            6
+ Vibrational degrees of freedom:            3
+ Initial structure of trajectory:            1
+   li      0.0000000      0.0080956    -26.1694427
+   h      -0.0011981     -0.0030325     10.1464259
+   f       0.0000636     -0.0028288      9.1259757
+ 
+ Initial momenta of trajectory:            1
+   li      7.0160000      0.0000000      0.0000000     39.5214602
+   h       1.0078300     -0.2295008      0.1206586     -1.9911851
+   f      18.9984000      0.2295008     -0.1206586    -37.5302751
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00     9019.68   2.3317713      0.16822863       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000       1.0000000      0.37490252E-97   1.0000000    
+       162.15     9563.90   2.4724614      0.27538529E-01   2.4999999       0.0000000       0.0000000       0.0000000       0.0000000       1.0000000      0.20266933E-51   1.0000000    
+       326.19     9576.20   2.4756431      0.24356804E-01   2.4999999       0.0000000       0.0000000       0.0000000       0.0000000      0.99999995      0.48980916E-07   1.0000000    
+       434.41     7100.69   1.8356729      0.66432698       2.4999998       0.0000000       0.0000000       0.0000000       0.0000000      0.60122238E-03  0.99939872       2.0000000    
+ 
+ Final information for trajectory           1
+       551.74     2634.18  0.68098897       1.8190109       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000      0.60103944E-03  0.99939891       2.0000000    
+ 
+       Lowest potential energy (eV):         -0.20655013
+ Lowest energy structure (A):
+   li      0.0031594      0.0063562     -1.5425742
+   h      -0.7505209      0.3913580      0.7824213
+   f       0.0386470     -0.0231081      0.5281578
+
+      Highest potential energy (eV):      2.22953148E+00
+Highest energy structure (A):
+   li     -0.0002197      0.0092445     -0.9301658
+   h      -1.0683238      0.5581189      0.6551877
+   f       0.0567537     -0.0330211      0.3087484
+ 
+ Final structure (A):
+   li     -0.4496873      0.3319124     -1.0917016
+   h     -17.2969189      9.1023550      0.0860953
+   f       1.0836365     -0.6054365      0.3985919
+ Final momenta (au):
+   li      7.0160000      5.5281608     -3.2284290      7.0321262
+   h       1.0078300     -7.7225527      4.0661199     -0.2824404
+   f      18.9984000      2.1943919     -0.8376909     -6.7496858
+ Total angular momentum   =           0.73272627  au
+  Thermal properties at temperature        7907.61068024 statistic on        327 steps
+      Potential energy minimum (eV):         -0.20655013
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=      -0.15208400       0.20354581      -1.33837755
+   Kinetic energy (eV)=       2.04374790       0.61063743       0.29878315
+ Potential energy (eV)=       0.45625199       0.61063742       1.33837755
+     Total energy (eV)=       2.49999988       0.00000009       0.00000004
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  1.4 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         2.49999989 eV
+                  Final total energy   =         2.49999987 eV
+                    Converged to       =    -2.23393316E-08 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.73272627 au
+                  Final angular mom.   =         0.73272627 au
+                     Converged to      =    -9.03841446E-11 au
+ 
+ Electronic state population conservation
+                                  total              1              2
+ Initial populations  =         1.00000        1.00000        0.00000
+ Final populations    =         1.00000        0.00060        0.99940
+ Converged to         =    -0.52715669E-07
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           2
+ 
+ Initial arrangement       =           2
+ Final arrangement         =           3
+ 
+ Final diatomic kinetic energy  =  3.469026379689276E-003
+ Final relative kinetic energy  =  2.155685822758519E-002
+ Final potential energy  =  6.684742192935381E-002
+ Final diatomic rotational energy  =  0.000000000000000E+000
+ Final diatomic energy  =  7.031644830904309E-002
+ Final diatomic internal energy =  6.388378699231298E-002
+ Final surface =           2
+ Classical equilibrium energy =  6.432661316730114E-003
+ Final diatomic rotational quantum number  =   11.7133369944726     
+ Final diatomic vibrational energy  =  6.296948188330467E-002
+ Final diatomic potential at dissociation limit =  0.224979271036343     
+ Ground state diatomic potential with and without rotational contribution, j set
+  to 201
+  0.700000047683716        40.1024144130837        35.6665449249467     
+  0.800000011920929        29.8110596030381        26.4148466647010     
+  0.900000035762787        22.2475237435825        19.5640963700355     
+   1.00000000000000        16.6667271476398        14.4931508023264     
+   1.10000002384186        12.5376289468040        10.7412849376375     
+   1.20000004768372        9.47624348317793        7.96681558555775     
+   1.29999995231628        7.20250869326098        5.91636874961246     
+   1.40000009536743        5.51104296702735        4.40207559499310     
+   1.50000000000000        4.25071260165706        3.28467867040667     
+   1.60000002384186        3.31000800484342        2.46095477025914     
+   1.70000004768372        2.60652321055487        1.85442071111576     
+   1.80000007152557        2.07927340257088        1.40841655918413     
+   1.90000009536743        1.68308026192222        1.08098161175183     
+   2.00000000000000        1.38444655062362       0.841052464295272     
+   2.09999990463257        1.15851641557174       0.665641916086278     
+   2.20000004768372       0.986834089907641       0.537748087616034     
+   2.30000019073486       0.855687687482228       0.444803758406261     
+   2.40000009536743       0.754882234779839       0.377525260374795     
+   2.50000000000000       0.676832035096242       0.329059819846102     
+   2.59999990463257       0.615889125533623       0.294354139621494     
+   2.70000028610229       0.567844249509756       0.269685691941502     
+   2.80000019073486       0.529557997923979       0.252316154915417     
+   2.90000009536743       0.498685120488681       0.240233729007603     
+   3.00000000000000       0.473471840580404       0.231963357767807     
+   3.09999990463257       0.452604376295605       0.226425762450878     
+   3.20000028610229       0.435096528374387       0.222833251358012     
+   3.30000019073486       0.420206519892392       0.220612755516383     
+   3.40000009536743       0.407374443411776       0.219348818551999     
+   3.50000000000000       0.396176455278644       0.218741651579593     
+   3.59999990463257       0.386290348377381       0.218576115316147     
+   3.70000028610229       0.377469953581285       0.218698879134969     
+   3.80000019073486       0.369526267617443       0.219001605074847     
+   3.90000009536743       0.362313016257552       0.219408595546728     
+   4.00000000000000       0.355716246943067       0.219867725360981     
+   4.09999990463257       0.349646387545250       0.220343802986674     
+   4.20000028610229       0.344032320134138       0.220813723241443     
+   4.30000019073486       0.338817071682262       0.221262926063713     
+   4.40000009536743       0.333954346681005       0.221682846108103     
+   4.50000000000000       0.329406153903480       0.222069050431214     
+   4.59999990463257       0.325140911725053       0.222419908159894     
+   4.69999980926514       0.321132040428136       0.222735638358012     
+   4.80000019073486       0.317356880034153       0.223017636432892     
+   4.90000009536743       0.313795952994263       0.223267995447164     
+   5.00000000000000       0.310432240185149       0.223489186372614     
+   5.09999990463257       0.307250781808993       0.223683829613571     
+   5.19999980926514       0.304238294965058       0.223854548487026     
+   5.30000019073486       0.301382877992395       0.224003875184659     
+   5.40000009536743       0.298673843305724       0.224134190749486     
+   5.50000000000000       0.296101461508824       0.224247698027390     
+   5.59999990463257       0.293656877709366       0.224346405153724     
+   5.69999980926514       0.291331985768949       0.224432124556917     
+   5.80000019073486       0.289119327021497       0.224506479151228     
+   5.90000009536743       0.287012057005179       0.224570911499688     
+   6.00000000000000       0.285003819766721       0.224626699063572     
+ Final state analysis for TERMFLAG =            3
+ Broke a h -f  bond with atoms indices           2  and            3
+ No bond formation for this trajectory
+ Assigning fragment # based on bonding formation
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        li   -0.44968732    0.33191242   -1.09170157
+          2         3        f     1.08363652   -0.60543646    0.39859192
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         2        h   -17.29691887    9.10235496    0.08609531
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     26.014400    0.67010401   -0.35263648   -0.00333544
+        2      1.007830  -17.29691887    9.10235496    0.08609531
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.021878    0.00016285   -0.00008575    0.00000596
+        2      0.564714   -0.00420362    0.00221331   -0.00015374
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     10.452175    6.31760669   10.45217484    0.07407767
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2   20.30317148    0.10801370   -0.09552503    0.05029635   -0.00349368
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            2  OUT OF            3 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 4:  Atom-diatom initial conditions 
+ Impact parameter (in Angstrom):  1.194503430441222E-002
+ Placing CoM at origin
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =   8683.80413  K
+ 
+ Total angular momentum will not be removed
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   li           0.00000           0.00884         -26.09715
+     2   h            0.36461          -0.61650           8.49640
+     3   f           -0.01934           0.02944           9.18681
+ 
+ Info for this AG only
+ Initial kinetic energy  =      2.24494  eV
+ Initial potential energy=      0.25506  eV
+ Initial total energy    =      2.50000  eV
+ Initial temp            =   8683.80413  K
+ Initial angular momentum=      0.73273  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   li           0.00000           0.00000          39.52146
+     2   h            0.23755           0.03768          -1.89407
+     3   f           -0.23755          -0.03768         -37.62739
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ This potential is not added in adtod subroutine
+  so the diabatic representation is still used for initial condition
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           2.24493960  eV
+ Initial potential energy   =           0.25506031  eV
+ Initial total energy       =           2.49999992  eV
+ Initial temp               =        8683.80413496  K
+ Total angular momentum     =           0.96053990  au
+ 
+ 
+ Total degrees of freedom:            6
+ Vibrational degrees of freedom:            3
+ Initial structure of trajectory:            2
+   li      0.0000000      0.0088436    -26.0971530
+   h       0.3646100     -0.6164961      8.4963975
+   f      -0.0193419      0.0294381      9.1868105
+ 
+ Initial momenta of trajectory:            2
+   li      7.0160000      0.0000000      0.0000000     39.5214602
+   h       1.0078300      0.2375476      0.0376784     -1.8940718
+   f      18.9984000     -0.2375476     -0.0376784    -37.6273885
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00     9019.68   2.3317713      0.16822865       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000       1.0000000      0.79794692E-92   1.0000000    
+       170.49     9492.74   2.4540664      0.45933500E-01   2.4999999       0.0000000       0.0000000       0.0000000       0.0000000       1.0000000      0.77111631E-46   1.0000000    
+       336.43     8704.08   2.2501819      0.24981807       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000      0.99998393      0.16072254E-04   1.0000000    
+       450.03     2929.94  0.75744836       1.7425515       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000      0.28385670E-02  0.99716138       2.0000000    
+ 
+ Final information for trajectory           2
+       534.70     4394.20   1.1359893       1.3640106       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000      0.28385736E-02  0.99716137       2.0000000    
+ 
+       Lowest potential energy (eV):         -0.23263192
+ Lowest energy structure (A):
+   li     -0.0034066      0.0087519     -1.4484751
+   h       0.8140875      0.0324226      0.8212662
+   f      -0.0419278     -0.0049520      0.4913469
+
+      Highest potential energy (eV):      2.16332869E+00
+Highest energy structure (A):
+   li      0.0019660      0.0105355     -0.9400333
+   h       1.1622953      0.0752998      0.7970064
+   f      -0.0623837     -0.0078852      0.3048692
+ 
+ Final structure (A):
+   li      0.4248397      0.1259168     -1.1805559
+   h      18.8131695      1.5685226      3.4025753
+   f      -1.1548947     -0.1297076      0.2554722
+ Final momenta (au):
+   li      7.0160000     12.3688273      2.1633274     -9.8241913
+   h       1.0078300      9.2408056      0.7815085      1.3541920
+   f      18.9984000    -21.6096329     -2.9448359      8.4699994
+ Total angular momentum   =           0.96053990  au
+  Thermal properties at temperature        8109.44651085 statistic on        318 steps
+      Potential energy minimum (eV):         -0.23263192
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=      -0.13466337       0.18284072      -1.35776142
+   Kinetic energy (eV)=       2.09600983       0.54852218       0.26169829
+ Potential energy (eV)=       0.40399010       0.54852217       1.35776142
+     Total energy (eV)=       2.49999992       0.00000000       0.00000000
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.1 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         2.49999992 eV
+                  Final total energy   =         2.49999988 eV
+                    Converged to       =    -4.02549118E-08 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.96053990 au
+                  Final angular mom.   =         0.96053990 au
+                     Converged to      =    -1.99297245E-11 au
+ 
+ Electronic state population conservation
+                                  total              1              2
+ Initial populations  =         1.00000        1.00000        0.00000
+ Final populations    =         1.00000        0.00284        0.99716
+ Converged to         =    -0.55575408E-07
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           2
+ 
+ Initial arrangement       =           2
+ Final arrangement         =           3
+ 
+ Final diatomic kinetic energy  =  1.691446525505124E-002
+ Final relative kinetic energy  =  2.483237411714216E-002
+ Final potential energy  =  5.012646742372512E-002
+ Final diatomic rotational energy  =  0.000000000000000E+000
+ Final diatomic energy  =  6.704093267877635E-002
+ Final diatomic internal energy =  6.060827136204624E-002
+ Final surface =           2
+ Classical equilibrium energy =  6.432661316730114E-003
+ Final diatomic rotational quantum number  =   11.7354803773968     
+ Final diatomic vibrational energy  =  5.969064788698083E-002
+ Final diatomic potential at dissociation limit =  0.224979271036343     
+ Ground state diatomic potential with and without rotational contribution, j set
+  to 201
+  0.700000047683716        40.1024144130837        35.6665449249467     
+  0.800000011920929        29.8110596030381        26.4148466647010     
+  0.900000035762787        22.2475237435825        19.5640963700355     
+   1.00000000000000        16.6667271476398        14.4931508023264     
+   1.10000002384186        12.5376289468040        10.7412849376375     
+   1.20000004768372        9.47624348317793        7.96681558555775     
+   1.29999995231628        7.20250869326098        5.91636874961246     
+   1.40000009536743        5.51104296702735        4.40207559499310     
+   1.50000000000000        4.25071260165706        3.28467867040667     
+   1.60000002384186        3.31000800484342        2.46095477025914     
+   1.70000004768372        2.60652321055487        1.85442071111576     
+   1.80000007152557        2.07927340257088        1.40841655918413     
+   1.90000009536743        1.68308026192222        1.08098161175183     
+   2.00000000000000        1.38444655062362       0.841052464295272     
+   2.09999990463257        1.15851641557174       0.665641916086278     
+   2.20000004768372       0.986834089907641       0.537748087616034     
+   2.30000019073486       0.855687687482228       0.444803758406261     
+   2.40000009536743       0.754882234779839       0.377525260374795     
+   2.50000000000000       0.676832035096242       0.329059819846102     
+   2.59999990463257       0.615889125533623       0.294354139621494     
+   2.70000028610229       0.567844249509756       0.269685691941502     
+   2.80000019073486       0.529557997923979       0.252316154915417     
+   2.90000009536743       0.498685120488681       0.240233729007603     
+   3.00000000000000       0.473471840580404       0.231963357767807     
+   3.09999990463257       0.452604376295605       0.226425762450878     
+   3.20000028610229       0.435096528374387       0.222833251358012     
+   3.30000019073486       0.420206519892392       0.220612755516383     
+   3.40000009536743       0.407374443411776       0.219348818551999     
+   3.50000000000000       0.396176455278644       0.218741651579593     
+   3.59999990463257       0.386290348377381       0.218576115316147     
+   3.70000028610229       0.377469953581285       0.218698879134969     
+   3.80000019073486       0.369526267617443       0.219001605074847     
+   3.90000009536743       0.362313016257552       0.219408595546728     
+   4.00000000000000       0.355716246943067       0.219867725360981     
+   4.09999990463257       0.349646387545250       0.220343802986674     
+   4.20000028610229       0.344032320134138       0.220813723241443     
+   4.30000019073486       0.338817071682262       0.221262926063713     
+   4.40000009536743       0.333954346681005       0.221682846108103     
+   4.50000000000000       0.329406153903480       0.222069050431214     
+   4.59999990463257       0.325140911725053       0.222419908159894     
+   4.69999980926514       0.321132040428136       0.222735638358012     
+   4.80000019073486       0.317356880034153       0.223017636432892     
+   4.90000009536743       0.313795952994263       0.223267995447164     
+   5.00000000000000       0.310432240185149       0.223489186372614     
+   5.09999990463257       0.307250781808993       0.223683829613571     
+   5.19999980926514       0.304238294965058       0.223854548487026     
+   5.30000019073486       0.301382877992395       0.224003875184659     
+   5.40000009536743       0.298673843305724       0.224134190749486     
+   5.50000000000000       0.296101461508824       0.224247698027390     
+   5.59999990463257       0.293656877709366       0.224346405153724     
+   5.69999980926514       0.291331985768949       0.224432124556917     
+   5.80000019073486       0.289119327021497       0.224506479151228     
+   5.90000009536743       0.287012057005179       0.224570911499688     
+   6.00000000000000       0.285003819766721       0.224626699063572     
+ Final state analysis for TERMFLAG =            3
+ Broke a h -f  bond with atoms indices           2  and            3
+ No bond formation for this trajectory
+ Assigning fragment # based on bonding formation
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        li    0.42483971    0.12591679   -1.18055586
+          2         3        f    -1.15489473   -0.12970757    0.25547217
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         2        h    18.81316946    1.56852262    3.40257533
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     26.014400   -0.72884543   -0.06076650   -0.13181997
+        2      1.007830   18.81316946    1.56852262    3.40257533
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.025202   -0.00019487   -0.00001648   -0.00002856
+        2      0.650521    0.00503006    0.00042540    0.00073713
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1     12.090873    1.87333814  -12.09087336   -0.09146412
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2   19.92578428    0.11592984    0.11430524    0.00966696    0.01675084
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ ***TRAJECTORY            3  OUT OF            3 ***
+ 
+...entering INITMOL...
+
+ Generating initial conditions for AG            1
+ -------------------------------------------
+ INITx = 4:  Atom-diatom initial conditions 
+ Impact parameter (in Angstrom):  1.261955207089331E-002
+ Placing CoM at origin
+ 
+ INITp = -1:  Initial momenta selected along with other choices
+ 
+ Removed CoM motion
+ Calculated temp =   8683.80413  K
+ 
+ Total angular momentum will not be removed
+ Initial coordinates
+     # symb       x (A)       y (A)       z (A)
+     1   li           0.00000           0.00934         -26.02411
+     2   h           -0.63567           0.66364           9.42674
+     3   f            0.03372          -0.03866           9.11048
+ 
+ Info for this AG only
+ Initial kinetic energy  =      2.24494  eV
+ Initial potential energy=      0.25506  eV
+ Initial total energy    =      2.50000  eV
+ Initial temp            =   8683.80413  K
+ Initial angular momentum=      0.96054  au
+ 
+ Initial momenta for this AG
+     # symb      x (au)      y (au)      z (au)
+     1   li           0.00000           0.00000          39.52146
+     2   h           -0.18820          -0.11995          -2.12291
+     3   f            0.18820           0.11995         -37.39855
+ 
+ Orienting AGs with respect to each other
+ Setting initial CoM momenta to          0.00000     0.00000     0.00000  au
+ Setting initial CoM coordinates to      0.00000     0.00000     0.00000  A
+ 
+ This potential is not added in adtod subroutine
+  so the diabatic representation is still used for initial condition
+...exiting INITMOL...
+
+...entering DRIVER...
+
+ Initial kinetic energy     =           2.24493960  eV
+ Initial potential energy   =           0.25506033  eV
+ Initial total energy       =           2.49999993  eV
+ Initial temp               =        8683.80413496  K
+ Total angular momentum     =           0.97120328  au
+ 
+ 
+ Total degrees of freedom:            6
+ Vibrational degrees of freedom:            3
+ Initial structure of trajectory:            3
+   li      0.0000000      0.0093430    -26.0241137
+   h      -0.6356747      0.6636364      9.4267374
+   f       0.0337214     -0.0386550      9.1104847
+ 
+ Initial momenta of trajectory:            3
+   li      7.0160000      0.0000000      0.0000000     39.5214602
+   h       1.0078300     -0.1882032     -0.1199528     -2.1229106
+   f      18.9984000      0.1882032      0.1199528    -37.3985496
+ 
+ CoM momentums in amu*A/fs
+   time(fs)     T(K)           KE(eV)          PE(eV)          TE(eV)         P_CoM(x)        P_CoM(y)        P_CoM(z)       P_CoM(tot)         Probs                           Nsurf    
+         1.00     9019.68   2.3317713      0.16822867       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000       1.0000000      0.17127992E-94   1.0000000    
+       167.53     8994.71   2.3253141      0.17468589       2.5000000       0.0000000       0.0000000       0.0000000       0.0000000       1.0000000      0.42253326E-47   1.0000000    
+       331.39     9180.97   2.3734661      0.12653386       2.5000000       0.0000000       0.0000000       0.0000000       0.0000000      0.99998883      0.11170778E-04   1.0000000    
+       448.87     5143.76   1.3297674       1.1702326       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000      0.84075139E-05  0.99999159       2.0000000    
+ 
+ Final information for trajectory           3
+       507.93     5514.48   1.4256056       1.0743944       2.4999999       0.0000000       0.0000000       0.0000000       0.0000000      0.84074170E-05  0.99999159       2.0000000    
+ 
+       Lowest potential energy (eV):         -0.05616598
+ Lowest energy structure (A):
+   li      0.0092236      0.0128977     -1.3529190
+   h      -0.8330715     -0.3525351      0.2191688
+   f       0.0407867      0.0139383      0.4879987
+
+      Highest potential energy (eV):      1.89368447E+00
+Highest energy structure (A):
+   li      0.0419408      0.0277458     -0.9485504
+   h      -1.1115374     -0.5018943      0.5384606
+   f       0.0434765      0.0163782      0.3217299
+ 
+ Final structure (A):
+   li      0.6002560      0.3190578     -1.2490901
+   h     -16.3397997     -7.6875516      7.7187379
+   f       0.6451251      0.2899842      0.0518170
+ Final momenta (au):
+   li      7.0160000      2.8587064      0.9046736     15.8052911
+   h       1.0078300     -9.5110357     -4.4869673      4.4617348
+   f      18.9984000      6.6523293      3.5822937    -20.2670259
+ Total angular momentum   =           0.97120328  au
+  Thermal properties at temperature        8367.79686871 statistic on        308 steps
+      Potential energy minimum (eV):         -0.05616598
+           energy (eV)             Aver              Var          Rel Var
+  Cohesive energy (eV)=      -0.11236345       0.14665450      -1.30517980
+   Kinetic energy (eV)=       2.16290961       0.43996350       0.20341280
+ Potential energy (eV)=       0.33709034       0.43996350       1.30517980
+     Total energy (eV)=       2.49999995       0.00000000       0.00000000
+...exiting DRIVER...
+
+ CPU time for this trajectory is                  0.1 s
+
+...entering FINALSTATE...
+
+ Number of entry in TRAPZ-like methods =            0
+ 
+ Energy conservation
+                  Initial total energy =         2.49999993 eV
+                  Final total energy   =         2.49999994 eV
+                    Converged to       =     3.70923192E-09 eV
+ 
+ Angular momentum conservation
+                  Initial angular mom. =         0.97120328 au
+                  Final angular mom.   =         0.97120328 au
+                     Converged to      =     1.39094958E-10 au
+ 
+ Electronic state population conservation
+                                  total              1              2
+ Initial populations  =         1.00000        1.00000        0.00000
+ Final populations    =         1.00000        0.00001        0.99999
+ Converged to         =    -0.42363594E-08
+ 
+ Initial electronic state  =           1
+ Final electronic state    =           2
+ 
+ Initial arrangement       =           2
+ Final arrangement         =           3
+ 
+ Final diatomic kinetic energy  =  1.549652570682373E-002
+ Final relative kinetic energy  =  3.689351627510253E-002
+ Final potential energy  =  3.948326704363660E-002
+ Final diatomic rotational energy  =  6.938893903907228E-018
+ Final diatomic energy  =  5.497979275046033E-002
+ Final diatomic internal energy =  4.854713143373022E-002
+ Final surface =           2
+ Classical equilibrium energy =  6.432661316730114E-003
+ Final diatomic rotational quantum number  =  0.243452569720712     
+ Final diatomic vibrational energy  =  4.854374354608216E-002
+ Final diatomic potential at dissociation limit =  0.224979271036343     
+ Ground state diatomic potential with and without rotational contribution, j set
+  to 201
+  0.700000047683716        40.1024144130837        35.6665449249467     
+  0.800000011920929        29.8110596030381        26.4148466647010     
+  0.900000035762787        22.2475237435825        19.5640963700355     
+   1.00000000000000        16.6667271476398        14.4931508023264     
+   1.10000002384186        12.5376289468040        10.7412849376375     
+   1.20000004768372        9.47624348317793        7.96681558555775     
+   1.29999995231628        7.20250869326098        5.91636874961246     
+   1.40000009536743        5.51104296702735        4.40207559499310     
+   1.50000000000000        4.25071260165706        3.28467867040667     
+   1.60000002384186        3.31000800484342        2.46095477025914     
+   1.70000004768372        2.60652321055487        1.85442071111576     
+   1.80000007152557        2.07927340257088        1.40841655918413     
+   1.90000009536743        1.68308026192222        1.08098161175183     
+   2.00000000000000        1.38444655062362       0.841052464295272     
+   2.09999990463257        1.15851641557174       0.665641916086278     
+   2.20000004768372       0.986834089907641       0.537748087616034     
+   2.30000019073486       0.855687687482228       0.444803758406261     
+   2.40000009536743       0.754882234779839       0.377525260374795     
+   2.50000000000000       0.676832035096242       0.329059819846102     
+   2.59999990463257       0.615889125533623       0.294354139621494     
+   2.70000028610229       0.567844249509756       0.269685691941502     
+   2.80000019073486       0.529557997923979       0.252316154915417     
+   2.90000009536743       0.498685120488681       0.240233729007603     
+   3.00000000000000       0.473471840580404       0.231963357767807     
+   3.09999990463257       0.452604376295605       0.226425762450878     
+   3.20000028610229       0.435096528374387       0.222833251358012     
+   3.30000019073486       0.420206519892392       0.220612755516383     
+   3.40000009536743       0.407374443411776       0.219348818551999     
+   3.50000000000000       0.396176455278644       0.218741651579593     
+   3.59999990463257       0.386290348377381       0.218576115316147     
+   3.70000028610229       0.377469953581285       0.218698879134969     
+   3.80000019073486       0.369526267617443       0.219001605074847     
+   3.90000009536743       0.362313016257552       0.219408595546728     
+   4.00000000000000       0.355716246943067       0.219867725360981     
+   4.09999990463257       0.349646387545250       0.220343802986674     
+   4.20000028610229       0.344032320134138       0.220813723241443     
+   4.30000019073486       0.338817071682262       0.221262926063713     
+   4.40000009536743       0.333954346681005       0.221682846108103     
+   4.50000000000000       0.329406153903480       0.222069050431214     
+   4.59999990463257       0.325140911725053       0.222419908159894     
+   4.69999980926514       0.321132040428136       0.222735638358012     
+   4.80000019073486       0.317356880034153       0.223017636432892     
+   4.90000009536743       0.313795952994263       0.223267995447164     
+   5.00000000000000       0.310432240185149       0.223489186372614     
+   5.09999990463257       0.307250781808993       0.223683829613571     
+   5.19999980926514       0.304238294965058       0.223854548487026     
+   5.30000019073486       0.301382877992395       0.224003875184659     
+   5.40000009536743       0.298673843305724       0.224134190749486     
+   5.50000000000000       0.296101461508824       0.224247698027390     
+   5.59999990463257       0.293656877709366       0.224346405153724     
+   5.69999980926514       0.291331985768949       0.224432124556917     
+   5.80000019073486       0.289119327021497       0.224506479151228     
+   5.90000009536743       0.287012057005179       0.224570911499688     
+   6.00000000000000       0.285003819766721       0.224626699063572     
+ Final state analysis for TERMFLAG =            3
+ Broke a h -f  bond with atoms indices           2  and            3
+ No bond formation for this trajectory
+ Assigning fragment # based on bonding formation
+ Fragment analysis information
+ Number of fragments found:            2
+ Analyzing fragment            1
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         1        li    0.60025595    0.31905776   -1.24909013
+          2         3        f     0.64512509    0.28998420    0.05181703
+ --------------------------------------------------------------------------
+ Analyzing fragment            2
+ Coordinates: 
+ --------------------------------------------------------------------------
+          #     Index    Symbol             x             y             z
+ --------------------------------------------------------------------------
+          1         2        h   -16.33979969   -7.68755158    7.71873793
+ --------------------------------------------------------------------------
+ Center of mass coordinate (A)
+ --------------------------------------------------------------------------
+ Fragment          Mass             x             y             z
+ --------------------------------------------------------------------------
+        1     26.014400    0.63302403    0.29782525   -0.29903344
+        2      1.007830  -16.33979969   -7.68755158    7.71873793
+ --------------------------------------------------------------------------
+ Center of mass velocity (au)
+ --------------------------------------------------------------------------
+ Fragment        KE(eV)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.037443    0.00020057    0.00009462   -0.00009409
+        2      0.966481   -0.00517715   -0.00244239    0.00242866
+ --------------------------------------------------------------------------
+ Angular momentum (au) around the CoM of a fragment
+ Single atoms are not shown
+ --------------------------------------------------------------------------
+     Frag       Tot(au)             x             y             z
+ --------------------------------------------------------------------------
+        1      0.720366    0.18357267    0.72036615    0.00976769
+ --------------------------------------------------------------------------
+ Relative translation speed and its vector
+ --------------------------------------------------------------------------------
+  Frag Frag         R (A)   Vrel (A/fs)             x             y             z
+ --------------------------------------------------------------------------------
+     1    2   20.39920699    0.14130617   -0.11764788   -0.05550207    0.05518996
+ --------------------------------------------------------------------------------
+ Weight of this trajectory is  1.000000E+000
+...exiting FINALSTATE...
+
+ CPU time for all trajectories is                  1.6 s or                  0.5 s per trajectory.
+
+ Calculation ended on 01/18/2025 at 01:55:07  
+Well done!

@@ -1,0 +1,53 @@
+# Input for simulated heating of Al13 cluster from 1100.0 to 1300.0 K
+# Control Deck
+$control potflag=0 runkut4 nvt temp0=1100.0
+ranseed=304159265 hstep0=2.0 eps=1.d-7
+$end
+$output outflag=5
+40 10 11 20 21
+nprint=1000 maxprint
+$end
+$cell cubic
+500.0
+$end
+$surface nsurf0=1 nsurft=1 methflag=0 $end
+$termcon termflag=1 t_stime=800000000.0
+bondbrthre=1.0 bondfmthre=1.0
+ nbondtype=1
+ Al Al 5.38168017855
+$end
+$analysis nstat=1000 cohesive kinetic potential heatcapacity 
+$end
+$traject ntraj=1 tflag1=3 iadjtemp=3 noequilibrium sysfreq=0.05
+# tflag1=3:   simulated annealing
+keepangmom
+# keepangmom: keep the angular momentum of the molecule during simulation
+nramp=2 n_ramp=1000 nequilramp=10000 rampfact=100.0 nrampstep0=11000
+# nramp:      controls the overall times to change the temperature
+# n_ramp:     controls the number of steps between changing the temperature
+#             and the step beginning to average properties
+# nequilramp: controls the number of steps to average properties after changing
+#             temperature
+# rambfact:   controls the temperature changed each time: negative, cooling, 
+#             positive, heating
+# nrampstep0: controls the step beginning to change the temperature
+$end
+$data 
+nmol=1
+natom=13 initx=0 initp=-1 vibselect=2
+0 1
+    Al    26.98154000    -1.80012844    -1.97978949    -0.36557683
+    Al    26.98154000     1.48315763    -0.11719767     2.25392621
+    Al    26.98154000     0.00000000     0.00000000     0.00000000
+    Al    26.98154000     0.57191514    -1.81344756    -1.91781027
+    Al    26.98154000     1.80012844     1.97978949     0.36557683
+    Al    26.98154000     2.60109752    -0.66230251    -0.29886836
+    Al    26.98154000    -0.72408006     2.46154709    -0.84271537
+    Al    26.98154000    -0.57191514     1.81344756     1.91781027
+    Al    26.98154000    -1.48315763     0.11719767    -2.25392621
+    Al    26.98154000    -1.23694960    -0.93144940     2.21269811
+    Al    26.98154000    -2.60109752     0.66230251     0.29886836
+    Al    26.98154000     1.23694960     0.93144940    -2.21269811
+    Al    26.98154000     0.72408006    -2.46154709     0.84271537
+$end
+

@@ -1,0 +1,65 @@
+May 17,2013
+This is version made on May 17,2013. For all the changes made so far, please check the maunal in 
+doc/ant_Manual_v2013.2013.05.17.pdf 
+
+June 6, 2013
+Two more bugs are fixed, which can significantly change the trajecotories of
+nonadabatic dynamics. 
+
+In this version, .for is used for code with openmp implementation. 
+
+(1) In decocheck.F: Add "mxtmp=0" and "mntmp=0" to initialize two variables. 
+(2) In gepol_mod.F: Add "NEJCI=0" to initialize variable NEJCI. This bug could
+cause segmentation fault in some cases and also have visible impact on
+nonadabatic dynamics.
+(3) The getdvec3.f is changed to getdvec3.for by adding openmp derivatives.
+This change significantly improve the CH2BrCl dynamics by a factor of 10
+speedup with one processor.
+(3) BrCH2Cl potential is parallelized by OpenMP. 
+
+June 10, 2013
+Bug fixes:
+
+1. In driver.F, "itp_c_min = 0" is added to initialize the itp_c_min variable
+for termflag = 4 case. 
+
+February 13, 2015:
+1) The method to set the initial conditions for atom-diatom has been fixed.
+The keyword bparam has been added to the $ATOMDIATOM input deck section.
+
+2) All the calls to SPRNG library had been centralized in a few specialized subroutines
+that are located in the rng_interface.F file. They use a module (fortran90) for common variables.
+
+3) The library SPRNG has updated to the version 2.0.
+These are the available methods to generate randoms numbers in SPRNG2.0.
+
+       SPRNG_LFG   (modified) lagged fibonacci generator
+       SPRNG_LCG   (48 bit) linear congruential generator (with prime addend)
+       SPRNG_LCG64 64 bit linear congruential generator (with prime addend)
+       SPRNG_CMRG  combined multiple recursive generator
+       SPRNG_MLFG  multiplicative lagged fibonnaci generator
+
+Any of this/these method/s can be used in the code.
+Currently, the ANT code uses the multiplicative lagged fibonnaci generator.
+
+4) All the dependences in the Makefile had been updated. The extension .F is not anymore
+need for any the source files of the code except for rng_interface.F. 
+
+5) The file gaudist.f (generation of random numbers according a Gaussian distribution) has been deleted.
+
+6) The keyword flagdiat has been added, it defines how the diatomic potential
+is computed, either with a external subroutine specific for diatoms or 
+of with the regular PES subroutine.
+
+The N4 PES includes the diapot_int subroutine that has been modified, the gradient is not needed neither
+for the initial conditions nor for to propagate the trajectory.
+
+7) The "formats" file was deleted.
+
+8) The keywor Ecol has been created, in order that the collision energy is proved by input for the user.
+The keyword EMODE in the atomdiatom input deck, is set to 1 or 2 depending if the energy of scattering or
+the collision energy is input, respectively.
+
+
+
+
