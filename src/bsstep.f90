@@ -12,6 +12,7 @@
 !     hnext is the step size to be tried next
 
       use param, only: mnyarray, autofs
+      use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
 
       implicit none
       INTEGER :: nv,KMAXX,IMAX
@@ -27,13 +28,21 @@
       DOUBLE PRECISION :: eps1,epsold,errmax,fact,h,red,scale,work,wrkmin, &
                           xest,xnew,a(IMAX),alf(KMAXX,KMAXX),err(KMAXX),&
                           yerr(mnyarray),ysav(mnyarray),yseq(mnyarray)
-      LOGICAL :: first,reduct
+      LOGICAL :: first,reduct,midpoint_failed
+      INTEGER, SAVE :: previous_nsurf=-1
       SAVE a,alf,epsold,first,kmax,kopt,nseq,xnew
       DATA first/.true./,epsold/-1.d0/
       DATA nseq /2,4,6,8,10,12,14,16,18/
 !      DATA nseq /2,4,6,8,10,12,14,16,24,32,48,64,96,128,192,256,384/
       double precision :: minstep
       minstep=0.001d0/autofs
+
+! An invalid accepted state/RHS cannot be repaired by shrinking a trial.
+      if (.not.all(ieee_is_finite(y(1:nv))) .or. &
+          .not.all(ieee_is_finite(dydx(1:nv)))) then
+        write(6,*) 'BSSTEP: nonfinite starting state or derivative'
+        stop 1
+      endif
 
       if(eps.ne.epsold)then
         hnext=-1.d29
@@ -59,17 +68,37 @@
       do 15 i=1,nv
         ysav(i)=y(i)
 15    continue
-      if(h.ne.hnext.or.x.ne.xnew)then
+! A pointer change invalidates the previous adaptive-order history.
+      if(h.ne.hnext.or.x.ne.xnew.or.nsurf.ne.previous_nsurf)then
         first=.true.
         kopt=kmax
       endif
+      previous_nsurf=nsurf
       reduct=.false.
 2     do 17 k=1,kmax
         xnew=x+h
-        if(xnew.eq.x) stop 'step size underflow in bsstep'
-        call mmid(ysav,dydx,nv,x,h,nseq(k),yseq)
+        if(xnew.eq.x) then
+          write(6,*) 'BSSTEP: step size underflow at time = ',x
+          stop 1
+        endif
+        call mmid(ysav,dydx,nv,x,h,nseq(k),yseq,midpoint_failed)
+        if (midpoint_failed) then
+! Reject the entire trial; do not extrapolate or normalize a bad stage.
+          red=0.25d0
+          first=.true.
+          kopt=kmax
+          goto 3
+        endif
         xest=(h/nseq(k))**2
         call pzextr(k,xest,yseq,y,yerr,nv)
+        if (.not.all(ieee_is_finite(y(1:nv))) .or. &
+            .not.all(ieee_is_finite(yerr(1:nv)))) then
+          midpoint_failed=.true.
+          red=0.25d0
+          first=.true.
+          kopt=kmax
+          goto 3
+        endif
         if(k.ne.1)then
           errmax=TINY
           do 16 i=1,nv
@@ -104,6 +133,16 @@
       red=max(red,REDMAX)
       h=h*red
       reduct=.true.
+! Restore the saved state/RHS after a new invalid-stage rejection.
+! X has not advanced. Restarting at K=1 rebuilds PZEXTR's table.
+      if (midpoint_failed) then
+        y(1:nv)=ysav(1:nv)
+        call derivs(x,y,dydx,nv,0)
+        if (.not.all(ieee_is_finite(dydx(1:nv)))) then
+          write(6,*) 'BSSTEP: nonfinite derivative at restored starting state'
+          stop 1
+        endif
+      endif
       goto 2
 4     x=xnew
       hdid=h
@@ -128,3 +167,4 @@
       endif
 !      hnext=max(hnext,minstep)
       END SUBROUTINE bsstep
+

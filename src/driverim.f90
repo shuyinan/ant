@@ -349,7 +349,7 @@
 
 !
 ! reinitialize CSDM
-      if (methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
       if (istep.gt.2) then
         if( (dmag1-dmag2).lt.0.d0 .AND. (dmag-dmag1).gt.0.d0 ) then
           write(6,*)'Electronic reinitialization!'
@@ -509,7 +509,7 @@
       endif
 
 ! SCDM and CSDM, check for a decoherence state switch
-      if (methflag.eq.3.or.methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
         lhop = .false.
 ! added neglected arguments to decocheck call on 12/3/15 
 !xxx        call decocheck(phop,nsurf,lhop)

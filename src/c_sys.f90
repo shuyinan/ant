@@ -35,16 +35,20 @@ module c_sys
 !
 !
 ! dtmin minimal time step for adaptive RK4 integrator in fs
+! lifetime_correction a correction term to decay the population of pointer state 
+!                     whose potential energy is higher than total energy of the dynamics
       use param, only: mntraj, mndecay, mnsurf
       integer :: potflag,ntraj,methflag,tflag(2),repflag,itherm,ieqtherm, &
                  nsurft,dimen,maxtraj,trajlist(mntraj),qcpack
       logical :: periodic,reactcol,itempzpe
       double precision :: temp0,p0,vol0,cparam,e0param
       integer :: couplingdecay,decay_pairs(mndecay,2)
+      integer :: decay_method
       integer :: decay_function
       real*8 :: decay_parameters(3)
       double precision :: dtmin
       double precision :: decay_threshold(mndecay)
+      integer :: lifetime_correction
 !
 ! **********************************************************************
 ! INTEGRATOR VARIABLES

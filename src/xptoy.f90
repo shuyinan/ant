@@ -72,7 +72,7 @@
           gcim(i) = dydx(nat6+2*nsurft+i)
         enddo
 
-        if (methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+        if (methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
 ! CSDM (coherent terms)
           do i=1,nsurft
             i2 = i + nsurft
@@ -117,7 +117,7 @@
           dydx(nat6+2*nsurft+i) = gcim(i)
         enddo
 
-        if (methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+        if (methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
 !       CSDM (coherent terms)
           do i=1,nsurft
             i2 = i + nsurft

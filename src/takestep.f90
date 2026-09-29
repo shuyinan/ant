@@ -53,12 +53,12 @@
 !  RVM define kels
       kels = nsurft*(nsurft-1)/2
 !  RVM
-      if (methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) nv = nv + 2*nsurft
+      if (methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) nv = nv + 2*nsurft
 ! RVM   Add 3*kels variables for integration of bjk, bjk+ and bjk-
       if (intflag.eq.6) then
         if(methflag.ne.4) then
           nv = nv + 2*nsurft + 3*kels
-        elseif(methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+        elseif(methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then 
           nv = nv + 3*kels
         endif
       endif
@@ -109,7 +109,7 @@
           do i=1,nsurft
             rhoro(i,i) = rhor(i,i)
           enddo
-        elseif(methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+        elseif(methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
           call getrhocsdm(cre,cim,rhor,rhoi,nsurft)
 
           do i=1,nsurft
@@ -175,8 +175,7 @@
            else if (repflag==1) then 
              tmp_pe = tmp_pemd(nsurf,nsurf)
            endif
-         else if (methflag==2 .or. methflag==3 .or. methflag==4 .or. &
-           &methflag==6 .or. methflag==7) then
+         else if (methflag==2 .or. methflag==3 .or. methflag==4 .or. (methflag.ge.6 .and. methflag.le.13)) then 
            if (repflag==0) then
              tmp_pe = 0.d0
              do k=1,nsurft

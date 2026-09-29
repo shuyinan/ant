@@ -100,6 +100,12 @@
 ! local N2O Singlet A' variable 
       double precision :: uun2o_sap(13,13), vvn2o_sap(13), guun2o_sap(3,3,13,13), ccn2o_sap(13,13)
       double precision :: gvvn2o_sap(3,3,13), dvec10n2o_sap(3,3,13,13), xn2o_sap(3,3)
+! local N2O Singlet A'' variable 
+      double precision :: uun2o_sapp(11,11), vvn2o_sapp(11), guun2o_sapp(3,3,11,11), ccn2o_sapp(11,11)
+      double precision :: gvvn2o_sapp(3,3,11), dvec10n2o_sapp(3,3,11,11), xn2o_sapp(3,3)
+! local O3 Triplet A'' variable 
+      double precision :: uuo3_tapp(16,16), vvo3_tapp(16),guuo3_tapp(3,3,16,16), cco3_tapp(16,16)
+      double precision :: gvvo3_tapp(3,3,16), dvec10o3_tapp(3,3,16,16),xo3_tapp(3,3)
 ! HOCO variable
       integer numstep
       common /numstep/ numstep
@@ -303,7 +309,6 @@
       enddo
       enddo
 
-      IF(METHFLAG.EQ.1.OR.METHFLAG.EQ.5) THEN
       if(repflag.eq.1) then
 !           diabatic
 !RMP100813
@@ -369,7 +374,6 @@
 !      enddo
 !-----------Cleaning the code---------------------------------------------
       endif
-      ENDIF
 
 ! ######################################################################
 !     POTLIB 4-XS interface
@@ -1173,7 +1177,69 @@
        enddo
       enddo
 !
+! YS and QM
+!##################################################################
+!     N2O singlet A'' potential 
+! #################################################################
+      elseif(potflag .eq. 19) then
+        do i = 1, nclu
+        do j = 1, 3
+          xn2o_sapp(j,i) = xx(j,i)
+        enddo
+        enddo
+        call pot(1,xn2o_sapp,uun2o_sapp,guun2o_sapp,vvn2o_sapp,gvvn2o_sapp,dvec10n2o_sapp,ccn2o_sapp,repflag)
+! Energies
+        do i=1,nsurft
+          pema(i)=vvn2o_sapp(i)
+        do j=1,nsurft
+          pemd(i,j)=uun2o_sapp(i,j)
+        enddo
+        enddo
+! Gradients and nonadiabatic coupling vectors
+       do i=1,3
+       do j=1,nclu
+         do k=1,nsurft
+           gpema(i,j,k)=gvvn2o_sapp(i,j,k)
+           do l=1,nsurft
+            gpemd(i,j,k,l) = guun2o_sapp(i,j,k,l)
+            dvec(i,j,k,l)  = dvec10n2o_sapp(i,j,k,l)
+           enddo
+         enddo
+       enddo
+      enddo
+!
 
+! QM
+!##################################################################
+!     O3 triplet A'' potential 
+! #################################################################
+      elseif(potflag .eq. 20) then
+        do i = 1, nclu
+        do j = 1, 3
+          xo3_tapp(j,i) = xx(j,i)
+        enddo
+        enddo
+        call pot(1,xo3_tapp,uuo3_tapp,guuo3_tapp,vvo3_tapp,gvvo3_tapp,dvec10o3_tapp,cco3_tapp,repflag)
+! Energies
+        do i=1,nsurft
+          pema(i)=vvo3_tapp(i)
+        do j=1,nsurft
+          pemd(i,j)=uuo3_tapp(i,j)
+        enddo
+        enddo
+! Gradients and nonadiabatic coupling vectors
+       do i=1,3
+       do j=1,nclu
+         do k=1,nsurft
+           gpema(i,j,k)=gvvo3_tapp(i,j,k)
+           do l=1,nsurft
+            gpemd(i,j,k,l) = guuo3_tapp(i,j,k,l)
+            dvec(i,j,k,l)  = dvec10o3_tapp(i,j,k,l)
+           enddo
+         enddo
+       enddo
+      enddo
+!
 
 ! ######################################################################
 !     direct dynamics interface for G09 and Molpro

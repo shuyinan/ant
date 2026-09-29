@@ -20,8 +20,9 @@
                        itempzpe, itherm, dimen, p0, intflag, reactcol, &
                        hstep0, temp0, e0param, nramp, vol0, ntraj, &
                        trajlist, periodic, maxtraj, eps, potflag, &
-                       ieqtherm, iadjpress, couplingdecay, decay_pairs,&
-                       decay_threshold, decay_function, decay_parameters, dtmin
+                       ieqtherm, iadjpress, decay_method, couplingdecay, decay_pairs,&
+                       decay_threshold, decay_function, decay_parameters, &
+                       dtmin, lifetime_correction
       use c_initial, only: deltate, lfixte, ifreinitrot, ifnoang, &
                            demax, demin, ipicktrj, pickthr, repflgi, &
                            jjad, equilibrium, vibene, temp0im, ewell, &
@@ -329,6 +330,22 @@
              write(13,*) records(ifkeyexist+len('methflag')+1:)
              rewind(13)
              read(13,*) methflag
+             rewind(13)
+           endif
+!          Lifetime correction term 
+           ifkeyexist=index(records,'lifetime_correction')
+           if (ifkeyexist .GT. 0) then
+             write(13,*) records(ifkeyexist+len('lifetime_correction')+1:)
+             rewind(13)
+             read(13,*) lifetime_correction
+             rewind(13)
+           endif
+!          Decay method
+           ifkeyexist=index(records,'decay_method')
+           if (ifkeyexist .GT. 0) then
+             write(13,*) records(ifkeyexist+len('decay_method')+1:)
+             rewind(13)
+             read(13,*) decay_method
              rewind(13)
            endif
 !          Coupling decay function 
@@ -2387,6 +2404,10 @@
           write(6,*) "Using the O3 Triplet A' interface"
         elseif (potflag.eq.18) then 
           write(6,*) "Using the N2O Singlet A' interface"
+        elseif (potflag.eq.19) then 
+          write(6,*) "Using the N2O Singlet A'' interface"
+        elseif (potflag.eq.20) then 
+          write(6,*) "Using the O3 Triplet A'' interface"
         elseif (potflag.eq.-1) then
           if(qcpack .eq. 1) then
             write(6,*) ' Direct dynamics with Gaussian package'
@@ -2645,8 +2666,76 @@
         write(6,108) 'Curvature-Driven Coherent switching with', &
                      ' decay of mixing method - nuclear EOM using', &
                      ' gradient sum vector'
+      elseif (methflag.eq.10) then
+        write(6,108) 'METHFLAG = 10: Electronically nonadiabatic', &
+                   ' calculation with'
+        write(6,108) 'Coordinate-Curvature-Driven Coherent switching', &
+                     ' with decay of mixing method - nuclear EOM using', &
+                     ' effective NAC'
+      elseif (methflag.eq.11) then
+        write(6,108) 'METHFLAG = 11: Electronically nonadiabatic', &
+                   ' calculation with'
+        write(6,108) 'Coordinate-Curvature-Driven Coherent switching', &
+                     ' with decay of mixing method - nuclear EOM using', &
+                     ' NAC'
+      elseif (methflag.eq.12) then
+        write(6,108) 'METHFLAG = 12: Electronically nonadiabatic', &
+                   ' calculation with'
+        write(6,108) 'Coordinate-Curvature-Driven Coherent switching', &
+                     ' with decay of mixing method - nuclear EOM using', &
+                     ' vibrational velocity'
+      elseif (methflag.eq.13) then
+        write(6,108) 'METHFLAG = 13: Electronically nonadiabatic', &
+                   ' calculation with'
+        write(6,108) 'Coordinate-Curvature-Driven Coherent switching', &
+                     ' with decay of mixing method - nuclear EOM using', &
+                     ' gradient sum vector'
       else
         write(6,*) 'METHFLAG = ',methflag,' is not allowed'
+        stop
+      endif
+      if (lifetime_correction.eq.0) then
+        write(6,108) 'lifetime correction is turned off'
+      elseif (lifetime_correction.eq.1) then
+        write(6,108) 'lifetime correction is turned on'
+        if (methflag.eq.0) then 
+          write(6,108) 'lifetime correction does not work with single surface dynamics.'
+          stop
+        endif
+      else
+        write(6,108) 'lifetime correction',lifetime_correction,'is not allowed'
+        stop
+      endif
+      if (couplingdecay>0 .and. decay_method==0 .and. decay_function==0) then
+        write(6,*) 'found keyword couplingdecay, automatically set decay_method=1'
+      endif
+      if (decay_function>0 .and. decay_method==0 .and. couplingdecay==0) then
+        write(6,*) 'found keyword decay_function, automatically set decay_method=2'
+      endif
+      if (couplingdecay>0 .and. decay_function>0 .and. decay_method==0) then
+        write(6,*) 'found both ways of decay couplings: couplingdecay and decay_function'
+        write(6,*) 'please be specific which method to use, program will stop'
+        stop
+      endif
+      if (decay_method>0) then
+        write(6,*) 'Coupling decay enabled'
+        if (decay_method==1) then
+          write(6,*) 'coupling decay uses keyword couplingdecay'
+          write(6,*) 'couplingdecay sets coupling to zero when selected bond distance exceed threshold'
+        else if (decay_method==2) then 
+          write(6,*) 'coupling decay uses keyword decay_function'
+          write(6,*) 'decay_function employs hyerbolic tangent function to gradually decay the coupling, only works for atom-diatom systems'
+        else
+          write(6,*) 'Uknown decay_method'
+          stop
+        endif
+      endif
+      if (decay_method==1 .and. couplingdecay==0) then
+        write(6,*) 'for decay_method=1, one needs to set couplingdecay keyword'
+        stop
+      endif
+      if (decay_method==2 .and. decay_function==0) then 
+        write(6,*) 'for decay_method=2, one needs to set decay_function keyword'
         stop
       endif
       if (couplingdecay>0) then 

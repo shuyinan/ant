@@ -34,14 +34,15 @@
       use c_struct, only: xxm, indmm, symbolm, cell, natoms, mmm, iflinear, &
                           icharge, imulti
       use c_sys, only: nsurft, methflag, e0param, cparam, intflag, &
-                       repflag, nsurft, hstep, couplingdecay, &
+                       repflag, nsurft, hstep, decay_method, couplingdecay, &
                        decay_pairs, decay_threshold, &
-                       decay_function, decay_parameters
+                       decay_function, decay_parameters, &
+                       lifetime_correction
       use c_traj, only: ppm, bfunc, gcim, gcre, phop, phase, gv, &
                         cim, cre, phop, pe, nsurf, dvec, pem, &
                         gpem, tinyrho, gpema, gpemd, pema, pemd, &
                         ppm_old, gpema_old, step, step_old, istep, &
-                        istep_old, time_prev, edcflag, ktdc_old
+                        istep_old, time_prev, edcflag, ktdc_old, te
 
       implicit none
       integer :: i,j,k,l,m,ii,i2,j2,kk
@@ -96,6 +97,14 @@
       double precision :: bigjm(3),bigjtm
       integer :: is_laststep
 
+! Lifetime correction terms 
+      double precision :: energy_deficit, tau_lc
+      integer :: nsurf_avail
+      double precision :: gcrelc(2*mnsurf), gcimlc(2*mnsurf)
+      double precision :: tdc_lc(mnsurf,mnsurf), sum_tdc, weight_tdc(mnsurf)
+      double precision :: lc_vec(3,mnat,mnsurf), vdotlc_vec(mnsurf)
+      double precision :: lc_grad(3,mnat)
+
       common /c_taui/ taui
 
 ! Check if it is TFS-EDC or FSTU-EDC
@@ -116,6 +125,32 @@
       endif
       call getpem(xxm,indmm,symbolm,cell,natoms,pema,pemd,gpema,  &
                   gpemd,dvec,mmm,0,nsurf,jcharge,jmulti)
+
+      if (decay_method==1) then 
+
+      !=====remove coupling for dissociation limits
+      distance=0.d0
+      do i=1,natoms
+      do j=1,natoms
+      do k=1,3
+        distance(i,j)=distance(i,j)+(xxm(k,i)-xxm(k,j))**2
+      enddo
+      distance(i,j)=sqrt(distance(i,j))
+      enddo
+      enddo
+      do k=1, couplingdecay
+        if (distance(decay_pairs(k,1),decay_pairs(k,2)).gt.decay_threshold(k)) then
+          dvec(:,:,:,:)=0.d0
+          do l=1,nsurft
+            do m=k+1,nsurft
+              pemd(l,m)=0.d0
+              pemd(m,l)=0.d0
+            enddo
+          enddo
+        endif
+      enddo
+
+      else if (decay_method==2) then 
 
 ! Compute decay function 
       if (natoms.ne.3) then
@@ -165,6 +200,8 @@
           endif
         endif
       endif ! if (natoms.ne.3) then
+
+      endif ! if (decay_method==1) then
 
 ! for multiple surface trajectories (nsurft > 1)
       if (nsurft.gt.1) then
@@ -272,59 +309,74 @@
         stop
       endif
 
-      ELSE IF (METHFLAG.EQ.6.OR.METHFLAG.EQ.7.OR.METHFLAG.EQ.8.OR.METHFLAG.EQ.9) THEN
+      ELSE IF (METHFLAG.GE.6 .AND. METHFLAG.LE.13) THEN
 !     Curvature-Driven semiclassical Ehrenfest and DM methods
 
 !     convert electronic variables to density matrix
       call getrho(cre,cim,rhor,rhoi,nsurft)
 
       !===compute kappa TDC
-      !compute velocity-dot-gradient
       ktdc(:,:)=0.d0
       if (istep>=2) then 
-      do k=1,nsurft
-        gdotv(k) = 0.d0
-        gdotv_old(k) = 0.d0
-      do i=1,3
-      do j=1,natoms
-        gdotv(k) = gdotv(k) + gpema(i,j,k)*ppm(i,j)/mmm(j)
-        gdotv_old(k) = gdotv_old(k) + gpema_old(i,j,k)*ppm_old(i,j)/mmm(j)
-      enddo
-      enddo
-      enddo
+        IF (METHFLAG.GE.6 .AND. METHFLAG.LE.9) THEN
+          !compute velocity-dot-gradient
+          !this uses the original definition of kTDC
+          do k=1,nsurft
+            gdotv(k) = 0.d0
+            gdotv_old(k) = 0.d0
+          do i=1,3
+          do j=1,natoms
+            gdotv(k) = gdotv(k) + gpema(i,j,k)*ppm(i,j)/mmm(j)
+            gdotv_old(k) = gdotv_old(k) + gpema_old(i,j,k)*ppm_old(i,j)/mmm(j)
+          enddo
+          enddo
+          enddo
+        ELSE IF (METHFLAG.GE.10 .AND. METHFLAG.LE.13) THEN
+          !this uses the Leticia's coordinate-curvature kTDC
+          do k=1,nsurft
+            gdotv(k) = 0.d0
+            gdotv_old(k) = 0.d0
+          do i=1,3
+          do j=1,natoms
+            gdotv(k) = gdotv(k) + gpema(i,j,k)*ppm(i,j)/mmm(j)
+            gdotv_old(k) = gdotv_old(k) + gpema_old(i,j,k)*ppm(i,j)/mmm(j)
+          enddo
+          enddo
+          enddo
+        ENDIF
 
-      ktdc_threshold=5.0
-      do k=1,nsurft
-        if ((time_in-time_prev)>ktdc_threshold) then
-          eh(k)=(gdotv(k)-gdotv_old(k))/(time_in - time_prev)
-        else 
-          eh(k)=(gdotv(k)-gdotv_old(k))/ktdc_threshold
-        endif
-        !write(6,'(A1,X,I3,X,6F30.20)') "A",k,eh(k), (gdotv(k)-gdotv_old(k))/(time_in - time_prev), gdotv(k), gdotv_old(k), time_in, time_prev
-      enddo
+        ktdc_threshold=5.0
+        do k=1,nsurft
+          if ((time_in-time_prev)>ktdc_threshold) then
+            eh(k)=(gdotv(k)-gdotv_old(k))/(time_in - time_prev)
+          else 
+            eh(k)=(gdotv(k)-gdotv_old(k))/ktdc_threshold
+          endif
+          !write(6,'(A1,X,I3,X,6F30.20)') "A",k,eh(k), (gdotv(k)-gdotv_old(k))/(time_in - time_prev), gdotv(k), gdotv_old(k), time_in, time_prev
+        enddo
 
-      do k=1,nsurft
-      do l=k+1,nsurft
-        if (pema(k)==pema(l)) then 
-          fmag=(eh(l)-eh(k))/1.d-8
-        else
-          fmag=(eh(l)-eh(k))/(pema(l)-pema(k))
-        endif
-        if (fmag>0.d0) then 
-          ktdc(k,l)=0.5*sqrt(fmag)
-        else
-          ktdc(k,l)=0.d0
-        endif
-      enddo
-      enddo
-      do k=1,nsurft
-      do l=1,nsurft
-        if (l<k) then 
-          ktdc(k,l)=-ktdc(l,k)
-        endif
-      enddo
-      enddo
-      endif ! if (istep>=1) then
+        do k=1,nsurft
+        do l=k+1,nsurft
+          if (pema(k)==pema(l)) then 
+            fmag=(eh(l)-eh(k))/1.d-8
+          else
+            fmag=(eh(l)-eh(k))/(pema(l)-pema(k))
+          endif
+          if (fmag>0.d0) then 
+            ktdc(k,l)=0.5*sqrt(fmag)
+          else
+            ktdc(k,l)=0.d0
+          endif
+        enddo
+        enddo
+        do k=1,nsurft
+        do l=1,nsurft
+          if (l<k) then 
+            ktdc(k,l)=-ktdc(l,k)
+          endif
+        enddo
+        enddo
+      endif ! if (istep>=2) then
 
       !write(6,*) 'ktdc'
       !do k=1,nsurft
@@ -334,8 +386,16 @@
       !enddo
 
       !=====remove kappaTDC for dissociation limits
-      if (natoms==3 .and. decay_function .ne. 0) then
-        ktdc=decay_value*ktdc
+      if (decay_method==1) then
+        do k=1, couplingdecay
+          if (distance(decay_pairs(k,1),decay_pairs(k,2)).gt.decay_threshold(k)) then
+            ktdc(:,:)=0.d0
+          endif
+        enddo
+      else if (decay_method==2) then 
+        if (natoms==3 .and. decay_function .ne. 0) then
+          ktdc=decay_value*ktdc
+        endif
       endif
 
       !====manipulate ktdc
@@ -370,7 +430,7 @@
       endif
       
       !====compute effective NAC
-      if (methflag.eq.6) then
+      if (methflag.eq.6 .or. methflag.eq.10) then
       nacgv(:,:,:,:)=0.d0
 
       if (istep>=2) then
@@ -473,7 +533,7 @@
       enddo
       endif ! if (methflag.eq.6) then
 
-      if (methflag.eq.7) then 
+      if (methflag.eq.7 .or. methflag.eq.11) then 
       vdotnac(:,:)=0.d0
       do k=1,nsurft
       do l=1,nsurft
@@ -486,7 +546,7 @@
       enddo
       endif
 
-      if (methflag.eq.8) then 
+      if (methflag.eq.8 .or. methflag.eq.12) then 
       vdotvvib=0.d0
       do i=1,3
       do j=1,natoms
@@ -509,7 +569,7 @@
       endif
 
 
-      if (methflag.eq.9) then 
+      if (methflag.eq.9 .or. methflag.eq.13) then 
       do k=1,nsurft
       do l=1,nsurft
       do i=1,3
@@ -531,7 +591,7 @@
       !call dgemm('N','N',3*natoms,1,3*natoms,1.d0,projector,3*natoms,nacvector,3*natoms,0.d0,projected_nacgv_vector,3*natoms)
       do i=1,3
       do j=1,natoms
-        projected_sumgrad(i,j,k,l)=projected_nacgv_vector((j-1)*3+i)
+        projected_sumgrad(i,j,k,l)=projected_sumgrad_vector((j-1)*3+i)
         enddo
         enddo
       enddo
@@ -578,13 +638,13 @@
             cstmp = cos(tmp)
             rhotmp = rhor(l,k)*cstmp-rhoi(l,k)*sntmp
             if (ktdc(k,l).ne.0.d0) then 
-              if (methflag.eq.6 .and. vdotnacgv(k,l).ne.0.d0) then 
+              if ((methflag.eq.6 .or. methflag.eq.10) .and. vdotnacgv(k,l).ne.0.d0) then 
                 gv(:,:)=gv(:,:)-2.d0*rhotmp*ktdc(k,l)/vdotnacgv(k,l)*nacgv(:,:,k,l)*pema(k)
-              else if (methflag.eq.7 .and. vdotnac(k,l).ne.0.d0) then 
+              else if ((methflag.eq.7 .or. methflag.eq.11) .and. vdotnac(k,l).ne.0.d0) then 
                 gv(:,:)=gv(:,:)-2.d0*rhotmp*ktdc(k,l)/vdotnac(k,l)*dvec(:,:,k,l)*pema(k)
-              else if (methflag.eq.8 .and. vdotvvib.ne.0.d0) then
+              else if ((methflag.eq.8 .or. methflag.eq.12) .and. vdotvvib.ne.0.d0) then
                 gv(:,:)=gv(:,:)-2.d0*rhotmp*ktdc(k,l)/vdotvvib*vibrational_velocity(:,:)*pema(k)
-              else if (methflag.eq.9 .and. vdotsumgrad(k,l).ne.0.d0) then 
+              else if ((methflag.eq.9 .or. methflag.eq.13) .and. vdotsumgrad(k,l).ne.0.d0) then 
                 gv(:,:)=gv(:,:)-2.d0*rhotmp*ktdc(k,l)/vdotsumgrad(k,l)*sumgrad(:,:,k,l)*pema(k)
               endif
             endif
@@ -594,13 +654,13 @@
           do i=1,nsurft
           do l=1,nsurft
             if (ktdc(k,l).ne.0.d0) then
-              if (methflag.eq.6 .and. vdotnacgv(k,l).ne.0.d0) then
+              if ((methflag.eq.6 .or. methflag.eq.10) .and. vdotnacgv(k,l).ne.0.d0) then
                 gv(:,:)=gv(:,:)-2.d0*rhor(l,k)*ktdc(k,l)/vdotnacgv(k,l)*nacgv(:,:,k,l)*pema(k)
-              else if (methflag.eq.7 .and. vdotnac(k,l).ne.0.d0) then
+              else if ((methflag.eq.7 .or. methflag.eq.11) .and. vdotnac(k,l).ne.0.d0) then
                 gv(:,:)=gv(:,:)-2.d0*rhor(l,k)*ktdc(k,l)/vdotnac(k,l)*dvec(:,:,k,l)*pema(k)
-              else if (methflag.eq.8 .and. vdotvvib.ne.0.d0) then
+              else if ((methflag.eq.8 .or. methflag.eq.12) .and. vdotvvib.ne.0.d0) then
                 gv(:,:)=gv(:,:)-2.d0*rhor(l,k)*ktdc(k,l)/vdotvvib*vibrational_velocity(:,:)*pema(k)
-              else if (methflag.eq.9 .and. vdotsumgrad(k,l).ne.0.d0) then
+              else if ((methflag.eq.9 .or. methflag.eq.13) .and. vdotsumgrad(k,l).ne.0.d0) then
                 gv(:,:)=gv(:,:)-2.d0*rhor(l,k)*ktdc(k,l)/vdotsumgrad(k,l)*sumgrad(:,:,k,l)*pema(k)
               endif
             endif
@@ -620,7 +680,7 @@
       ENDIF ! IF (METHFLAG.EQ.0.OR.METHFLAG.EQ.1.OR.METHFLAG.EQ.5) THEN
 
 ! FOR USE BY CSDM, MAGNITUDE OF D
-      if ((methflag.eq.4.or.methflag.eq.7).and.repflag.eq.0) then
+      if ((methflag.eq.4.or.methflag.eq.7.or.methflag.eq.11).and.repflag.eq.0) then
 !       compute sum of magnitude of coupled DVECs
         dmag = 0.d0
         dsum2 = 0.d0
@@ -640,11 +700,11 @@
       endif
 
 ! FOR kappaCSDM, we use CSDM-C
-      if ( (methflag.eq.6 .or. methflag.eq.8 .or. methflag.eq.9) .and.repflag.eq.0) then
+      if ( (methflag.eq.6 .or. methflag.eq.8 .or. methflag.eq.9 .or. methflag.eq.10 .or. methflag.eq.12 .or. methflag.eq.13) .and.repflag.eq.0) then
         dmag = 0.d0
         do k=1,nsurft
           if (k.ne.nsurf) then
-            dsum2=abs(ktdc(k,l))
+            dsum2=abs(ktdc(k,nsurf))
           endif
           dmag = dmag + dsum2
         enddo
@@ -762,7 +822,7 @@
                 if (methflag<6) then 
                   tmpr = -(cstmp*cre(j)+sntmp*cim(j))*vdotd(i,j)
                   tmpi = -(cstmp*cim(j)-sntmp*cre(j))*vdotd(i,j)
-                else if (methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+                else if (methflag.ge.6 .and. methflag.le.13) then
                   tmpr = -(cstmp*cre(j)+sntmp*cim(j))*ktdc(i,j)
                   tmpi = -(cstmp*cim(j)-sntmp*cre(j))*ktdc(i,j)
                 endif
@@ -817,7 +877,7 @@
                 if (methflag<6) then
                   tmpr = -(cstmp*cre(j)+sntmp*cim(j))*vdotd(i,j)
                   tmpi = -(cstmp*cim(j)-sntmp*cre(j))*vdotd(i,j)
-                else if (methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+                else if (methflag.ge.6 .and. methflag.le.13) then
                   tmpr = -(cstmp*cre(j)+sntmp*cim(j))*ktdc(i,j)
                   tmpi = -(cstmp*cim(j)-sntmp*cre(j))*ktdc(i,j)
                 endif
@@ -834,7 +894,7 @@
                 if (methflag<6) then
                   tmpr = -(cstmp*cre(j)+sntmp*cim(j))*vdotd(i,j)
                   tmpi = -(cstmp*cim(j)-sntmp*cre(j))*vdotd(i,j)
-                else if (methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+                else if (methflag.ge.6 .and. methflag.le.13) then
                   tmpr = -(cstmp*cre(j)+sntmp*cim(j))*ktdc(i,j)
                   tmpi = -(cstmp*cim(j)-sntmp*cre(j))*ktdc(i,j)
                 endif
@@ -848,7 +908,7 @@
           stop
         endif
 
-      if (methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.4.or.(methflag.ge.6 .and. methflag.le.13)) then
 !       CSDM
 !       propagate coherent part of the electronic coordinates
 !       put these quantities in CRE and CIM after real coefficients
@@ -965,7 +1025,7 @@
                 if (methflag<6) then
                   tmpr=-(cstmp*cre(j2)+sntmp*cim(j2))*vdotd(i,j)
                   tmpi=-(cstmp*cim(j2)-sntmp*cre(j2))*vdotd(i,j)
-                else if (methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+                else if (methflag.ge.6 .and. methflag.le.13) then
                   tmpr=-(cstmp*cre(j2)+sntmp*cim(j2))*ktdc(i,j)
                   tmpi=-(cstmp*cim(j2)-sntmp*cre(j2))*ktdc(i,j)
                 endif
@@ -1023,7 +1083,7 @@
                 if (methflag<6) then
                   tmpr=-(cstmp*cre(j2)+sntmp*cim(j2))*vdotd(i,j)
                   tmpi=-(cstmp*cim(j2)-sntmp*cre(j2))*vdotd(i,j)
-                else if (methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+                else if (methflag.ge.6 .and. methflag.le.13) then
                   tmpr=-(cstmp*cre(j2)+sntmp*cim(j2))*ktdc(i,j)
                   tmpi=-(cstmp*cim(j2)-sntmp*cre(j2))*ktdc(i,j)
                 endif
@@ -1042,7 +1102,7 @@
                 if (methflag<6) then
                   tmpr=-(cstmp*cre(j2)+sntmp*cim(j2))*vdotd(i,j)
                   tmpi=-(cstmp*cim(j2)-sntmp*cre(j2))*vdotd(i,j)
-                else if (methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+                else if (methflag.ge.6 .and. methflag.le.13) then
                   tmpr=-(cstmp*cre(j2)+sntmp*cim(j2))*ktdc(i,j)
                   tmpi=-(cstmp*cim(j2)-sntmp*cre(j2))*ktdc(i,j)
                 endif
@@ -1101,7 +1161,7 @@
 
 ! SPECIAL DM TERMS
       dmag = 0.d0
-      if (methflag.eq.3.or.methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
 !       DM methods
 !       compute pvib
         if (natoms.eq.3) then
@@ -1139,7 +1199,7 @@
             call getdvec2(natoms,u2b2,gu2b2,dvec2b2)
 ! RVM These lines added from beginning of subroutine
 ! FOR USE BY CSDM, MAGNITUDE OF D
-      if (methflag.eq.4 .or. methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.4 .or. (methflag.ge.6.and.methflag.le.13)) then
 !       compute sum of magnitude of coupled DVECs
            dsum2 = 0.d0
             do i=1,3
@@ -1154,25 +1214,25 @@
           else
 !           adiabatic rep
 !           just use real DVEC
-            if (methflag<6 .or. methflag.eq.7) then 
+            if (methflag<6 .or. methflag.eq.7 .or. methflag.eq.11) then 
               do i=1,3
               do j=1,natoms
                 dvec2b2(i,j) = dvec(i,j,k,nsurf)
               enddo
               enddo
-            else if (methflag.eq.6) then 
+            else if (methflag.eq.6 .or. methflag.eq.10) then 
               do i=1,3
               do j=1,natoms
                 dvec2b2(i,j) = nacgv(i,j,k,nsurf)
               enddo
               enddo
-            else if (methflag.eq.8) then
+            else if (methflag.eq.8 .or. methflag.eq.12) then
               do i=1,3
               do j=1,natoms
                 dvec2b2(i,j) = vibrational_velocity(i,j)
               enddo
               enddo
-            else if (methflag.eq.9) then
+            else if (methflag.eq.9 .or. methflag.eq.13) then
               do i=1,3
               do j=1,natoms
                 dvec2b2(i,j) = projected_sumgrad(i,j,k,nsurf)
@@ -1381,6 +1441,141 @@
       endif
 
  99   continue
+
+ 
+!     YS: The starting point of lifetime correction term
+      if (lifetime_correction.eq.1) then 
+        energy_deficit=pema(nsurf)-te
+        ! lifetime correction term only is non-zero when deficit is positive
+        if (energy_deficit>0) then 
+          ! compute decay time uses time uncertainty 
+          tau_lc=1.d0/energy_deficit
+          tdc_lc=0.d0
+          ! for repflag.eq.1: diabatic representation, coupling is diabatic coupling
+          if (repflag.eq.1) then
+            tdc_lc=pemd
+          ! for repflag.eq.0: adiabats, use tdc or ktdc
+          else if (repflag.eq.0) then
+            ! for methflag = 1 to 5: we use tdc; for methflag = 6 to 13: we use ktdc
+            if (methflag<6) then 
+              tdc_lc=vdotd
+            else if (methflag.ge.6 .and. methflag.le.13) then 
+              tdc_lc=ktdc
+            endif
+          endif
+          ! only states whose potential energy is lower than pointer
+          ! state can be considered 
+          nsurf_avail=nsurf-1
+          if (nsurf_avail>0) then 
+          ! compute the coupling strength
+          sum_tdc=0.d0
+          do i=1,nsurf_avail
+            sum_tdc=sum_tdc+abs(tdc_lc(i,nsurf))
+          enddo
+          if (sum_tdc>0.d0) then 
+            weight_tdc=0.d0
+            do i=1,nsurf_avail
+              weight_tdc(i)=abs(tdc_lc(i,nsurf))/sum_tdc
+            enddo
+          else if (sum_tdc==0.d0) then 
+            weight_tdc(:)=1.d0/nsurf_avail
+          endif 
+          !======
+          ! electronic EOM
+          !======
+          ! compute lifetime_corrected term for electronic coefficients
+          gcrelc=0.d0
+          gcimlc=0.d0
+          call getrho(cre,cim,rhor,rhoi,nsurft)
+          gcrelc(nsurf)=-0.5/tau_lc*cre(nsurf)
+          gcimlc(nsurf)=-0.5/tau_lc*cim(nsurf)
+          do i=1,nsurf_avail
+            gcrelc(i)=0.5/tau_lc*rhor(nsurf,nsurf)/rhor(i,nsurf)*weight_tdc(i)*cre(nsurf)
+            gcimlc(i)=0.5/tau_lc*rhor(nsurf,nsurf)/rhor(i,nsurf)*weight_tdc(i)*cim(nsurf)
+          enddo
+          ! add lifetime_corrected term to electronic eom
+          do i=1,nsurft
+            gcre(i) = gcre(i) + gcrelc(i)
+            gcim(i) = gcim(i) + gcimlc(i)
+          enddo
+          ! for CSDM or kCSDM methods, add to coherent coefficients EOM
+          if (methflag.eq.4 .or. (methflag.ge.6 .and. methflag.le.13)) then
+            ! Coherent densities use state indices 1:nsurft, not offsets.
+            call getrhocsdm(cre,cim,rhorc,rhoic,nsurft)
+            gcrelc(nsurf+nsurft)=-0.5d0/tau_lc*cre(nsurf+nsurft)
+            gcimlc(nsurf+nsurft)=-0.5d0/tau_lc*cim(nsurf+nsurft)
+            do i=1,nsurf_avail
+              i2=i+nsurft
+              gcrelc(i2)=0.5d0/tau_lc*rhorc(nsurf,nsurf)/rhorc(i,nsurf)* &
+                &weight_tdc(i)*cre(nsurf+nsurft)
+              gcimlc(i2)=0.5d0/tau_lc*rhorc(nsurf,nsurf)/rhorc(i,nsurf)* &
+                &weight_tdc(i)*cim(nsurf+nsurft)
+            enddo
+            ! Apply receiving gains and pointer loss to the coherent set.
+            do i=1,nsurf
+              i2=i+nsurft
+              gcre(i2)=gcre(i2)+gcrelc(i2)
+              gcim(i2)=gcim(i2)+gcimlc(i2)
+            enddo
+            ! Use the coherent-pointer TU source in BOTH switching paths.
+            i2=nsurf+nsurft
+            if (intflag.eq.6) then
+              do i=1,nsurf_avail
+                bfunc(i,nsurf)=bfunc(i,nsurf)-2.d0*weight_tdc(i)* &
+                  &(cre(i2)*gcrelc(i2)+cim(i2)*gcimlc(i2))
+              enddo
+            else
+              do i=1,nsurf_avail
+                phop(i)=phop(i)-2.d0*weight_tdc(i)* &
+                  &(cre(i2)*gcrelc(i2)+cim(i2)*gcimlc(i2)) &
+                  &/(cre(i2)**2+cim(i2)**2)
+              enddo
+            endif
+          endif
+          !=====
+          ! done electronic EOM
+          !=====
+
+          !=====
+          ! start nuclear EOM
+          !=====
+          ! first decide lc_vec
+          ! for methods with NAC, use NAC: methflag 1 - 5, 7, 11
+          if ( (methflag.ge.1 .and. methflag.le.5) .or. methflag.eq.7 .or. methflag.eq.11) then
+            lc_vec=dvec(:,:,:,nsurf)
+          else if (methflag.eq.6 .or. methflag.eq.10) then
+            lc_vec=nacgv(:,:,:,nsurf)
+          else if (methflag.eq.8 .or. methflag.eq.12) then
+            do i=1,nsurft
+              lc_vec(:,:,i)=vibrational_velocity
+            enddo
+          else if (methflag.eq.9 .or. methflag.eq.13) then
+            lc_vec=sumgrad(:,:,:,nsurf)
+          endif
+          vdotlc_vec=0.d0
+          do k=1,nsurft
+            if (k.ne.nsurf) then
+              do i=1,3
+              do j=1,natoms
+                vdotlc_vec(k)=vdotlc_vec(k)+lc_vec(i,j,k)*ppm(i,j)/mmm(j)
+              enddo
+              enddo
+            endif
+          enddo
+          lc_grad=0.d0
+          do i=1,nsurf_avail
+            lc_grad=lc_grad-rhor(nsurf,nsurf)/tau_lc*weight_tdc(i)* &
+              &(pema(i)-pema(nsurf))/vdotlc_vec(i)*lc_vec(:,:,i)
+          enddo
+          ! add to gradient
+          gv=gv-lc_grad        
+         
+          endif ! if (nsurf_avail>1) then
+
+        endif ! if (energy_deficit>0) then
+      endif ! if (lifetime_correction.eq.1) then
+!     lifetime correction is done. 
+
 !
 ! save PEM as the diagonal elements of whichever representation we are using
       do i=1,nsurft

@@ -27,6 +27,7 @@
 ! Surface
       repflag=0
       methflag=0
+      lifetime_correction=0
       frusmeth = 2
       nsurf0 = 1
       nsurfi = 1
@@ -37,7 +38,10 @@
       edcflag = 0
       cparam = 1.d0
       e0param = 0.1d0
+      decay_method = 0
       couplingdecay = 0
+! Coupling decay
+      decay_function=0
 ! Study of mode populations
       lmodpop = .false.
       ralpha = 1.0d0
@@ -133,8 +137,8 @@
 ! default values for t_nstep is based on: if each step is 2 fs, and the
 ! running time is 10000 fs, then t_nstep=5000
       termflag = 0
-      t_nstep = 5000
-      t_stime = 5000.0d0/autofs
+      t_nstep = 50000
+      t_stime = 50000.0d0/autofs
       t_gradmag = 1.d-4*autoang/autoev
       t_gradmax = 5.d-4*autoang/autoev
 ! Output
@@ -183,5 +187,3 @@
       admode=1
 ! Atom-diatom energy mode by input
       ademod=1
-! Coupling decay
-      decay_function=0

@@ -267,6 +267,9 @@
       integer :: npairs, ibond, jbond, ipair
       double precision :: distance(3,3)
       double precision :: rr(3)
+      double precision :: e_min, e_max
+      double precision :: geom_min(3,mnat), geom_max(3,mnat)
+      double precision :: momentum_min(3,mnat), momentum_max(3,mnat)
 
       integer :: nsurf_old
 
@@ -628,6 +631,8 @@
         write(6,*) 'Initial decay distance: ', r_in
         write(6,*) 'Initial decay function value: ', decay_value
       endif
+      e_max=0.d0
+      e_min=100000.d0
 
 ! trajectory output
       if (termflag.eq.2) then
@@ -825,7 +830,7 @@
           if(lchgw)  then
             weight = weight*wtmp
 ! YS added kappaCSDM option.
-            if (methflag.eq.3.or.methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9)  then
+            if (methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
               tautun = 0d0
               do k = 1, nsurft
                 if(k.ne.nsurf) tautun = tautun + taui(k)*rhortmp(k,k)
@@ -959,7 +964,7 @@
 !
 ! reinitialize CSDM
 ! YS added kappaCSDM option
-      if (methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
       if (istep.gt.2) then
         if( (dmag1-dmag2).lt.0.d0 .AND. (dmag-dmag1).gt.0.d0 ) then
           write(6,*)'Electronic reinitialization!'
@@ -1143,7 +1148,7 @@
 
 ! SCDM and CSDM, check for a decoherence state switch
 ! YS added kappaCSDM option
-      if (methflag.eq.3.or.methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
         lhop = .false.
         nsurf_old=nsurf
         call decocheck(phop,nsurf,lhop,kev,speck,step,time,phopmax,phopmin)
@@ -2188,6 +2193,21 @@
           endif
         endif ! if (lwrite(36) .and. natoms==3) then
 
+        ! perform analysis of minimal and maximal 
+        if (lwrite(37)) then
+          if (pe>e_max) then 
+            e_max=pe
+            geom_max=xxm
+            momentum_max=ppm
+          endif
+          if (pe<e_min) then
+            e_min=pe
+            geom_min=xxm
+            momentum_min=ppm
+          endif
+        endif
+
+
 ! JZ : write PES information every nprint step
         if (lwrite(221))  then
            write(221,'(i7, f10.2, es14.5e3, 50f10.3)')ithistraj,time*autofs &
@@ -2393,8 +2413,7 @@
 !     if (methflag.eq.3.or.methflag.eq.4) then
 ! If system has already decoherent to target state, we don't count the
 ! decoherence time in the time average
-      if (methflag.eq.3.or.methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9 &
-          .and.rhor(nsurf,nsurf).lt.0.98d0) then
+      if (methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13).and.rhor(nsurf,nsurf).lt.0.98d0) then
       do k=1,nsurft
 !     if (rhor(k,k).gt.0.02d0.and.rhor(k,k).lt.0.98d0  &
 !         .and. taui(k).gt.1.d-7) then
@@ -2517,6 +2536,30 @@
         endif
 
       endif
+
+! write highest and lowest energies
+      if (lwrite(37)) then
+        write(24,*) '#traj', ithistraj
+        write(24,*) 'minimal potential energy visited (eV)', e_min*autoev
+        write(24,*) 'geometry (angstrom)'
+        do i=1,natoms
+          write(35,1010) symbolm(i),(geom_min(j,i)*autoang,j=1,3)
+        enddo
+        write(24,*) 'momentum'
+        do i=1,natoms
+          write(35,1010) symbolm(i), mmm(i)/amutoau, (momentum_min(j,i),j=1,3)
+        enddo
+        write(24,*) 'maximum potential energy visited (eV)', e_max*autoev
+        write(24,*) 'geometry (angstrom)'
+        do i=1,natoms
+          write(35,1010) symbolm(i),(geom_max(j,i)*autoang,j=1,3)
+        enddo
+        write(24,*) 'momentum'
+        do i=1,natoms
+          write(35,1010) symbolm(i), mmm(i)/amutoau, (momentum_max(j,i),j=1,3)
+        enddo
+      endif
+
 !
 ! write final coordinates and momenta to output
       write(6,*)
@@ -2863,7 +2906,7 @@
 
       endif
 
-      if (methflag.eq.3.or.methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if (methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
 !       write(6,'(a,f10.2,a)')'Inverse of the time average of 1/tau ',
         if (atau.eq.0d0.or.tautim.eq.0d0) then
            tmp = 0d0

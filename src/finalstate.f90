@@ -39,7 +39,10 @@
                           rr(3),jp(9),jq(9),jm(9),xv,xj,rin,rout,&
                           erotm,evibm,evibrot,erottot,ediatot,kerel,kedia, &
                           xjx,xjy,xjz,eint, edisslimit
-
+!     used for initial condition recompute for non atom-diatom,
+!     diatom-diatom systems
+      integer :: ia, ib
+      double precision :: rmin, etmp 
 !     for unit 32, diatom-diatom final state analysis
       double precision :: rr_dd(6), jp_dd(12), jq_dd(12), jm_dd(12)
       double precision :: pe_dia1, pe_dia2
@@ -121,7 +124,7 @@
 !  correct the final electronic state for mean-field method
 !  Note that nsurf is not always the current state for mean-field method
       festate = 1
-      if(methflag.eq.2.or.methflag.eq.3.or.methflag.eq.4.or.methflag.eq.6.or.methflag.eq.7.or.methflag.eq.8.or.methflag.eq.9) then
+      if(methflag.eq.2.or.methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
         do i = 2, nsurft
           if(rhor(i,i).gt.rhor(festate,festate)) festate = i
         enddo
@@ -141,9 +144,24 @@
       endif
       write(6,*)
 
+      call frag
 !     for atom-diatom initial conditions, perform the following analyses, which follow NAT
 
-      if (initx(1).eq.4) then
+      if ((initx(1).eq.4) .or. (nfrag.eq.2 .and. natoms.eq.3)) then
+        write(6,*)'Perform atom-diatom final state analysis'
+        ! if initx(1).ne.4 then the initial condition is not
+        ! atom-diatom, so rasym and easym was not computed, so we compute it here 
+        if (initx(1).ne.4) then
+          write(6,*)'Asymptotic analysis'
+          write(6,*)' surf  arr      Emin (eV)      Rmin (A)'
+          do ib=1,3
+            do ia=1,nsurft
+              call diamin_max(rmin, etmp, 0.d0, ib, mmm, ia, 1)
+              easym(ia,ib) = etmp
+              rasym(ia,ib) = rmin
+            enddo
+          enddo
+        endif
         call rtox(xxf,rr,1)
         ! compute the arrangement that is used to compute other  quantities
         if (rr(1).lt.rr(2).and.rr(1).lt.rr(3)) arr=1
@@ -221,7 +239,21 @@
       endif
 
 ! diatom-diatom final state analysis
-      if (initx(1).eq.6) then
+      if (initx(1).eq.6 .or. (nfrag.eq.2 .and. natoms.eq.4)) then
+        write(6,*)'Perform diatom-diatom final state analysis'
+        ! if initx(1).ne.6 then the initial condition is not
+        ! diatom-diatom, so rasym and easym was not computed, so we compute it here 
+        if (initx(1).ne.6) then
+          write(6,*)'Asymptotic analysis'
+          write(6,*)' surf  arr      Emin (eV)      Rmin (A)'
+          do ib=1,3
+            do ia=1,nsurft
+              call diamin_max(rmin, etmp, 0.d0, ib, mmm, ia, 1)
+              easym(ia,ib) = etmp
+              rasym(ia,ib) = rmin
+            enddo
+          enddo
+        endif
         call rtox_dd(xxf,rr_dd,1)
         write(6,*)'arrdd', arrdd
         if (arrdd(1)==1 .and. arrdd(2)==6) then 
@@ -643,7 +675,8 @@
 !      if (termflag.ge.3 .and. termflag.le.5) then
       if (maxprint) then
        call rijmatr
-       call frag
+       ! Yinan moved this to top
+       !call frag
        write(6,*) 'Fragment analysis information'
        write(6,*) 'Number of fragments found: ',nfrag
        do ifrag=1,nfrag
@@ -692,7 +725,7 @@
            kefrag(ifrag) = kefrag(ifrag) + compfr(j,ifrag)**2
          enddo
          kefrag(ifrag) = kefrag(ifrag)/(2.d0*mmoffr(ifrag))
-       enddo
+       enddo ! do ifrag=1,nfrag
 !      Relative translation energy
        do i=1,nfrag
          do j=i+1,nfrag
