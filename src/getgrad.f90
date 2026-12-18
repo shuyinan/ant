@@ -692,10 +692,10 @@
               dsum2 = dsum2 + dvec(i,j,k,nsurf)**2
             enddo
             enddo
+            dsum2 = max(0.d0,dsum2)
+            dsum2 = sqrt(dsum2)
+            dmag = dmag + dsum2
           endif
-          dsum2 = max(0.d0,dsum2)
-          dsum2 = sqrt(dsum2)
-          dmag = dmag + dsum2
         enddo
       endif
 
@@ -705,8 +705,8 @@
         do k=1,nsurft
           if (k.ne.nsurf) then
             dsum2=abs(ktdc(k,nsurf))
+            dmag = dmag + dsum2
           endif
-          dmag = dmag + dsum2
         enddo
       endif
 
@@ -1160,7 +1160,7 @@
       endif 
 
 ! SPECIAL DM TERMS
-      dmag = 0.d0
+      if (repflag.eq.1) dmag = 0.d0
       if (methflag.eq.3.or.methflag.eq.4.or.(methflag.ge.6.and.methflag.le.13)) then
 !       DM methods
 !       compute pvib

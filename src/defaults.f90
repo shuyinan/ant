@@ -138,7 +138,7 @@
 ! running time is 10000 fs, then t_nstep=5000
       termflag = 0
       t_nstep = 50000
-      t_stime = 50000.0d0/autofs
+      t_stime = 500000.0d0/autofs
       t_gradmag = 1.d-4*autoang/autoev
       t_gradmax = 5.d-4*autoang/autoev
 ! Output
